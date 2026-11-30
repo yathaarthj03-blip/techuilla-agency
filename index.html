@@ -4637,6 +4637,102 @@ input, textarea, [contenteditable="true"] {
       .footer-container {
         grid-template-columns: 1fr;
       }
+      /* Enhanced Mobile & Tablet Responsiveness (Desktop > 1024px Untouched) */
+      html, body {
+        overflow-x: clip;
+        max-width: 100vw;
+      }
+      .nav-inner {
+        padding: 12px 18px !important;
+      }
+      .nav-brand-logo {
+        height: 38px !important;
+      }
+      .nav-brand-text {
+        font-size: 18px !important;
+      }
+      .btn-enquire {
+        padding: 9px 16px !important;
+        font-size: 12.5px !important;
+        gap: 6px !important;
+      }
+      .hero-section {
+        padding-top: 92px !important;
+      }
+      .hero-ctas {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .btn-primary-hero,
+      .btn-secondary-hero {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        padding: 15px 22px;
+        font-size: 13.5px;
+      }
+      .vintage-book-container {
+        transform: scale(0.74);
+        transform-origin: center top;
+        margin-bottom: -80px;
+      }
+      .vengeance-testimonials-grid {
+        grid-template-columns: 1fr !important;
+        gap: 32px !important;
+      }
+      .vengeance-tc-left-col,
+      .vengeance-tc-right-col {
+        grid-column: 1 !important;
+        min-height: auto !important;
+      }
+      .vengeance-tc-stack {
+        width: min(84vw, 320px) !important;
+        height: min(84vw, 320px) !important;
+        margin: 0 auto;
+      }
+      .vengeance-tc-title {
+        font-size: clamp(28px, 7.2vw, 40px) !important;
+      }
+      .vengeance-tc-desc {
+        font-size: clamp(15.5px, 4vw, 18.5px) !important;
+      }
+      .flagship-center-container {
+        flex-direction: column !important;
+        gap: 36px !important;
+        padding: 0 20px !important;
+      }
+      .flagship-char-wrap {
+        width: 32vw !important;
+        opacity: 0.28 !important;
+      }
+      .ascii-hand-wrap {
+        width: 34% !important;
+        min-width: 120px !important;
+        opacity: 0.55;
+      }
+      .cta-title {
+        font-size: clamp(32px, 8.8vw, 52px) !important;
+      }
+      .btn-cta-large {
+        padding: 16px 28px !important;
+        font-size: 13.5px !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-brand-text {
+        font-size: 16px !important;
+      }
+      .nav-brand-logo {
+        height: 32px !important;
+      }
+      .vintage-book-container {
+        transform: scale(0.62);
+        margin-bottom: -130px;
+      }
+      .flow-steps-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
