@@ -332,10 +332,10 @@
       ctx.restore();
     }
 
-    function update(stepP) {
+    function update(stepP, force) {
       const p = clamp(stepP, 0, 1);
       const q = Math.round(p * 400);
-      if (String(q) === lastKey) return;
+      if (!force && String(q) === lastKey) return;
       lastKey = String(q);
 
       const bg = ctx.createLinearGradient(0, 0, 0, H);
@@ -788,15 +788,25 @@
     const hourInlayMesh = new THREE.Mesh(hourInlayGeo, hourInlayMat);
     hourHandPivot.add(hourInlayMesh);
 
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => {
+    function ensureWatchFontsAndRedraw() {
+      if (!document.fonts) return;
+      Promise.all([
+        document.fonts.load('800 96px "Big Shoulders Display"'),
+        document.fonts.load('700 78px "Big Shoulders Display"'),
+        document.fonts.load('500 50px "Space Grotesk"'),
+        document.fonts.load('900 108px "Archivo Black"')
+      ]).then(() => {
         const freshTex = createHourHandInlayTexture(maxAniso);
         if (hourInlayMat.map) hourInlayMat.map.dispose();
         hourInlayMat.map = freshTex;
         hourInlayMat.needsUpdate = true;
-        stepperCtrl.update(clamp((currentWatchP - 0.16) / 0.18, 0, 1) + 0.0001);
+        stepperCtrl.update(clamp((currentWatchP - 0.16) / 0.18, 0, 1), true);
         updateScene(currentWatchP, 0);
       }).catch(() => {});
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(ensureWatchFontsAndRedraw).catch(() => {});
     }
 
     const hTipShape = new THREE.Shape();
@@ -1020,7 +1030,11 @@
 
     return {
       renderAtProgress: function (p, active) {
+        const wasActive = isSectionActive;
         isSectionActive = !!active;
+        if (!wasActive && isSectionActive) {
+          ensureWatchFontsAndRedraw();
+        }
         updateScene(p, 0);
       },
       resize

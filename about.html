@@ -53,7 +53,7 @@
   <!-- Three.js, CGI Cinema Camera Engine & CGI Luxury Watch Engine -->
   <script src="three.min.js"></script>
   <script src="aboutCameraCGI.js?v=20261128_macro_v3"></script>
-  <script src="aboutWatchCGI.js?v=20261128_watch_v6_projects"></script>
+  <script src="aboutWatchCGI.js?v=20261130_watch_v7_fontlock"></script>
 
   <style>
     /* ==========================================================================
@@ -3590,7 +3590,13 @@
           approachPillsStage.style.opacity = '1';
         }
 
+        // Re-sync baseWinMetrics cleanly right before zoom starts so SVG handoff is 0.00px pixel-locked!
+        if (!isZooming && middleRevealP >= 0.99) {
+          measureBaseMiddleWindow();
+        }
+
         // Exact pixel-locked SVG transparent cutout + matching vector 3D airplane window molding
+        //   Matches .approach-pill-object (border: 14px #EDE6DC, inner 5px #D8CFC3, outer 2px orange) 100% identically -> ZERO shape jump!
         const openRatio = easeOutCubic(middleRevealP);
         const cw = innerW * openRatio * stageScale;
         const ch = innerH * openRatio * stageScale;
@@ -3608,14 +3614,14 @@
           } else {
             middleWindowBezelGroup.setAttribute('opacity', '1');
             const bezelMult = Math.min(stageScale, 4.5);
-            const outerSW = 16 * bezelMult;
-            const innerSW = 6 * bezelMult;
-            const accentSW = 2.4 * bezelMult;
-            const shadowSW = 22 * bezelMult;
+            const outerSW = 14 * bezelMult;
+            const innerSW = 5 * bezelMult;
+            const accentSW = 2 * bezelMult;
+            const shadowSW = 18 * bezelMult;
             const padO = outerSW * 0.5;
             const padI = innerSW * 0.5;
             const padA = outerSW + accentSW * 0.5;
-            const padS = outerSW * 0.5 + 3 * bezelMult;
+            const padS = outerSW + 2 * bezelMult;
 
             setSvgRect(midBezelShadow, cx - padS, cy - padS, cw + padS * 2, ch + padS * 2, rad + padS, shadowSW);
             setSvgRect(midBezelOuter,  cx - padO, cy - padO, cw + padO * 2, ch + padO * 2, rad + padO, outerSW);
