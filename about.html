@@ -1319,6 +1319,8 @@
       background: transparent !important;
       padding: 0 !important;
       border: 15px solid #EDE6DC;
+      contain: layout style paint;
+      will-change: transform, opacity;
       box-shadow:
         0 30px 70px rgba(17, 17, 17, 0.18),
         0 0 0 2.5px rgba(255, 102, 0, 0.35),
@@ -1614,7 +1616,7 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      width: clamp(320px, 33vw, 500px);
+      width: clamp(390px, 41vw, 620px);
       aspect-ratio: 16 / 10.5;
       border-radius: 8px;
       overflow: hidden;
@@ -3650,7 +3652,7 @@
         approachPillsStage.style.transformOrigin = `${originInStageX.toFixed(2)}px ${originInStageY.toFixed(2)}px`;
       }
 
-      window.addEventListener('resize', measureBaseMiddleWindow, { passive: true });
+      window.addEventListener('resize', () => { lastApproachRenderKey = -1; measureBaseMiddleWindow(); }, { passive: true });
       setTimeout(measureBaseMiddleWindow, 60);
 
       // Springy Back-Out Easing for Poppy 3D Bottom-to-Top Feel
@@ -3677,6 +3679,8 @@
         if (sw !== undefined) el.setAttribute('stroke-width', sw.toFixed(2));
       }
 
+      let lastApproachRenderKey = -1;
+
       function renderApproach(P) {
         if (!approachTrack || !approachWallLayer) return;
         if (!baseWinMetrics || baseWinMetrics.w < 40) {
@@ -3684,10 +3688,14 @@
         }
 
         const safeP = clamp(P, 0, 1);
+        const renderKey = Math.round(safeP * 2500);
+        if (renderKey === lastApproachRenderKey) return;
+        lastApproachRenderKey = renderKey;
+
         const winW = window.innerWidth || 1600;
         const winH = window.innerHeight || 960;
 
-        // 1. Poppy 3D Bottom-to-Top Reveal for all 5 Airplane Windows (Bidirectional, Zero-Reflow, Glitch-Free on Reverse Scroll!)
+        // 1. Poppy 3D Bottom-to-Top Reveal for all 5 Airplane Windows (Bidirectional, 100% GPU-Cached, Zero Layout Reflow!)
         let middleRevealP = 0;
         const rawZoom = clamp((safeP - 0.52) / 0.40, 0, 1);
         const zoomE = easeInOutCubic(rawZoom);
@@ -3700,9 +3708,9 @@
         const maxClearScale = Math.max((winW * 1.14) / baseInnerW, (winH * 1.14) / straightH) * 1.08;
         const stageScale = 1.0 + Math.pow(zoomE, 1.65) * (maxClearScale - 1.0);
 
-        const outerW = baseWinMetrics.w * stageScale;
-        const outerH = baseWinMetrics.h * stageScale;
-        const borderW = 15 * Math.min(stageScale, 3.0);
+        const cwZoom = baseInnerW * stageScale;
+        const chZoom = baseInnerH * stageScale;
+        const isBezelOffscreen = isZooming && (rawZoom >= 0.99 || (cwZoom > winW * 1.06 && (chZoom - cwZoom) > winH * 1.04));
 
         // Track middle pill's exact reveal geometry so maskCutoutPill rises LOCKED INSIDE the middle bezel!
         let midRevealScale = 1;
@@ -3715,30 +3723,22 @@
           if (idx === 2) middleRevealP = localP;
 
           if (idx === 2 && isZooming) {
-            // Keep the EXACT SAME CSS .approach-middle-portal-window element during zoom (ZERO swap, ZERO shape change!)
-            if (rawZoom >= 0.995) {
+            // Pure GPU-cached transform: scale() on the single ~250x500px bezel — ZERO width/height layout or 70px shadow re-rasterization!
+            if (isBezelOffscreen) {
+              pill.style.visibility = 'hidden';
               pill.style.opacity = '0';
             } else {
-              pill.style.position = 'absolute';
-              pill.style.left = '50%';
-              pill.style.top = '50%';
-              pill.style.width = `${outerW.toFixed(1)}px`;
-              pill.style.height = `${outerH.toFixed(1)}px`;
-              pill.style.borderWidth = `${borderW.toFixed(1)}px`;
-              pill.style.transform = 'translate3d(-50%, -50%, 0)';
+              pill.style.visibility = 'visible';
+              pill.style.transformOrigin = 'center center';
+              pill.style.transform = `translate3d(0, 0, 0) scale(${stageScale.toFixed(4)})`;
               pill.style.opacity = '1';
             }
             return;
           }
 
-          // Reset middle pill inline geometry cleanly when not zooming
-          if (idx === 2 && pill.style.position === 'absolute') {
-            pill.style.position = '';
-            pill.style.left = '';
-            pill.style.top = '';
-            pill.style.width = '';
-            pill.style.height = '';
-            pill.style.borderWidth = '';
+          if (idx === 2) {
+            pill.style.visibility = 'visible';
+            pill.style.transformOrigin = 'center bottom';
           }
 
           if (localP <= 0.001) {
@@ -3770,7 +3770,7 @@
         // Exact pixel-locked SVG transparent cutout:
         //   - During reveal (0.36 -> 0.48): rises LOCKED INSIDE #approachPill2 (with matching scale & bottom-origin Y shift)
         //     so the background inside the middle bezel appears together WITH the bezel — never popping from the middle!
-        //   - During zoom (0.52 -> 0.92): expands pixel-locked 1px inside #approachPill2's solid border!
+        //   - During zoom (0.52 -> 0.92): expands pixel-locked 1px inside #approachPill2's scaled solid border!
         if (maskCutoutPill) {
           if (middleRevealP <= 0.001) {
             setSvgRect(maskCutoutPill, baseWinMetrics.centerX, baseWinMetrics.y + baseWinMetrics.h, 0, 0, 0);
@@ -3782,8 +3782,8 @@
             const cyR = bottomY - chR - 14 * midRevealScale;
             setSvgRect(maskCutoutPill, cxR, cyR, cwR, chR, Math.min(cwR, chR) / 2);
           } else {
-            const cw = Math.max(0, outerW - borderW * 2 + 2);
-            const ch = Math.max(0, outerH - borderW * 2 + 2);
+            const cw = Math.max(0, cwZoom + 2);
+            const ch = Math.max(0, chZoom + 2);
             const cx = baseWinMetrics.centerX - cw / 2;
             const cy = baseWinMetrics.centerY - ch / 2;
             setSvgRect(maskCutoutPill, cx, cy, cw, ch, Math.min(cw, ch) / 2);
@@ -4006,11 +4006,11 @@
 
         const total = craftCardEls.length;
         const travelFloat = lerp(-1.2, total + 0.2, galleryP);
-        const cylRadius = clamp(winW * 0.68, 560, 1080);
+        const cylRadius = clamp(winW * 0.78, 640, 1240);
 
         craftCardEls.forEach((card, idx) => {
           const delta = idx - travelFloat;
-          if (Math.abs(delta) > 2.5 || P < 0.45) {
+          if (Math.abs(delta) > 2.6 || P < 0.45) {
             card.style.opacity = '0';
             card.style.visibility = 'hidden';
             const vid = card.querySelector('video');
@@ -4023,7 +4023,8 @@
           const x = Math.sin(theta) * cylRadius;
           const z = -(Math.cos(theta) - 1) * cylRadius * 0.85;
           const rotY = -theta * (180 / Math.PI) * 0.92;
-          const op = clamp(1.25 - Math.abs(delta) * 0.42, 0, 1);
+          // 100% solid opacity across the entire visible cylinder arc (only fades cleanly at far offscreen edge > 2.2)
+          const op = Math.abs(delta) <= 2.2 ? 1.0 : clamp(1.0 - (Math.abs(delta) - 2.2) / 0.4, 0, 1);
 
           card.style.opacity = op.toFixed(3);
           card.style.zIndex = String(30 - Math.round(Math.abs(delta) * 6));
