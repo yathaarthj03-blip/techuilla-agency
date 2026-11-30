@@ -1318,14 +1318,14 @@
     .approach-middle-portal-window {
       background: transparent !important;
       padding: 0 !important;
-      border: 15px solid #EDE6DC !important;
+      border: 15px solid #EDE6DC;
       box-shadow:
         0 30px 70px rgba(17, 17, 17, 0.18),
         0 0 0 2.5px rgba(255, 102, 0, 0.35),
         inset 0 14px 28px rgba(0, 0, 0, 0.24),
         inset 0 -10px 22px rgba(255, 255, 255, 0.78),
         inset 0 0 0 6px #D6CCC0,
-        inset 0 0 0 9px rgba(17, 17, 17, 0.14) !important;
+        inset 0 0 0 9px rgba(17, 17, 17, 0.14);
     }
 
     /* Big Vertical One-Letter-Each Typography inside Cards 1, 2, 4, 5 */
@@ -3494,7 +3494,8 @@
         };
 
         if (approachFuselageSvg) {
-          approachFuselageSvg.setAttribute('viewBox', `0 0 ${winW} ${winH}`);
+          approachFuselageSvg.setAttribute('viewBox', `0 0 ${wr.width || winW} ${wr.height || winH}`);
+          approachFuselageSvg.setAttribute('preserveAspectRatio', 'none');
         }
         // Pin approachPillsStage transformOrigin to the EXACT pixel center of the middle window!
         const originInStageX = (r.left - sr.left) + r.width / 2;
@@ -3545,17 +3546,56 @@
         const zoomE = easeInOutCubic(rawZoom);
         const isZooming = rawZoom > 0.001;
 
+        // Re-sync baseWinMetrics right before zoom starts so resting -> zoom handoff is 0.00px exact!
+        if (!isZooming) {
+          measureBaseMiddleWindow();
+        }
+
+        // Compute zoom scale so inner straight cutout clears the entire viewport
+        const baseInnerW = Math.max(10, baseWinMetrics.w - 30);
+        const baseInnerH = Math.max(10, baseWinMetrics.h - 30);
+        const straightH = Math.max(10, baseInnerH - baseInnerW);
+        const maxClearScale = Math.max((winW * 1.14) / baseInnerW, (winH * 1.14) / straightH) * 1.08;
+        const stageScale = 1.0 + Math.pow(zoomE, 1.65) * (maxClearScale - 1.0);
+
+        const outerW = baseWinMetrics.w * stageScale;
+        const outerH = baseWinMetrics.h * stageScale;
+        const borderW = 15 * Math.min(stageScale, 3.0);
+
         PILL_REVEAL_WINDOWS.forEach((win, idx) => {
           const pill = approachPills[idx];
           if (!pill) return;
           const localP = clamp((safeP - win.start) / (win.end - win.start), 0, 1);
           if (idx === 2) middleRevealP = localP;
+
           if (idx === 2 && isZooming) {
-            // Hand off seamlessly to 1x pure-vector SVG middle window molding (zero 10,000px GPU layer bloat!)
-            pill.style.opacity = '0';
-            pill.style.transform = 'none';
+            // Keep the EXACT SAME CSS .approach-middle-portal-window element during zoom (ZERO swap, ZERO shape change!)
+            // Expands via width/height/borderWidth at 1x scale (no scale(7.9) GPU VRAM bloat!)
+            if (rawZoom >= 0.995) {
+              pill.style.opacity = '0';
+            } else {
+              pill.style.position = 'absolute';
+              pill.style.left = '50%';
+              pill.style.top = '50%';
+              pill.style.width = `${outerW.toFixed(1)}px`;
+              pill.style.height = `${outerH.toFixed(1)}px`;
+              pill.style.borderWidth = `${borderW.toFixed(1)}px`;
+              pill.style.transform = 'translate3d(-50%, -50%, 0)';
+              pill.style.opacity = '1';
+            }
             return;
           }
+
+          // Reset middle pill inline geometry cleanly when not zooming
+          if (idx === 2) {
+            pill.style.position = '';
+            pill.style.left = '';
+            pill.style.top = '';
+            pill.style.width = '';
+            pill.style.height = '';
+            pill.style.borderWidth = '';
+          }
+
           if (localP <= 0.001) {
             pill.style.transform = 'translate3d(0, 118%, 0) scale(0.86) rotateX(18deg)';
             pill.style.opacity = '0';
@@ -3572,17 +3612,6 @@
           }
         });
 
-        // 2. 100% Vector-Locked Zoom THROUGH the Middle Airplane Window (P: 0.52 -> 0.92)
-        //    - ZERO DOM scale(7.9) anywhere! approachWallLayer & approachPillsStage stay strictly at 1x!
-        //    - NO fade-out on the middle window! The pure-vector 3D molded frame physically expands past all 4 screen edges.
-        //    - SVG cutout & SVG molded bezel share the EXACT SAME (cx, cy, cw, ch, rad) -> ZERO leak outside frame!
-        //    - Motion blur applies ONLY to the 4 side windows while gliding outward off-screen, then resets cleanly!
-        const innerW = Math.max(10, baseWinMetrics.w - 28);
-        const innerH = Math.max(10, baseWinMetrics.h - 28);
-        const straightH = Math.max(10, innerH - innerW);
-        const maxClearScale = Math.max((winW * 1.16) / innerW, (winH * 1.16) / straightH) * 1.10;
-        const stageScale = 1.0 + Math.pow(zoomE, 1.65) * (maxClearScale - 1.0);
-
         approachWallLayer.style.transform = 'none';
         approachWallLayer.style.opacity = '1';
         if (approachPillsStage) {
@@ -3590,16 +3619,10 @@
           approachPillsStage.style.opacity = '1';
         }
 
-        // Re-sync baseWinMetrics cleanly right before zoom starts so SVG handoff is 0.00px pixel-locked!
-        if (!isZooming && middleRevealP >= 0.99) {
-          measureBaseMiddleWindow();
-        }
-
-        // Exact pixel-locked SVG transparent cutout + matching vector 3D airplane window molding
-        //   Matches .approach-pill-object (border: 14px #EDE6DC, inner 5px #D8CFC3, outer 2px orange) 100% identically -> ZERO shape jump!
+        // Exact pixel-locked SVG transparent cutout tucked 1px inside #approachPill2's solid 15px border (ZERO leak, ZERO swap!)
         const openRatio = easeOutCubic(middleRevealP);
-        const cw = innerW * openRatio * stageScale;
-        const ch = innerH * openRatio * stageScale;
+        const cw = Math.max(0, (outerW - borderW * 2 + 2) * openRatio);
+        const ch = Math.max(0, (outerH - borderW * 2 + 2) * openRatio);
         const cx = baseWinMetrics.centerX - cw / 2;
         const cy = baseWinMetrics.centerY - ch / 2;
         const rad = Math.min(cw, ch) / 2;
@@ -3608,26 +3631,9 @@
           setSvgRect(maskCutoutPill, cx, cy, cw, ch, rad);
         }
 
+        // Keep legacy SVG bezel permanently hidden — #approachPill2 itself handles both resting & zoom seamlessly!
         if (middleWindowBezelGroup) {
-          if (!isZooming || rawZoom >= 0.999) {
-            middleWindowBezelGroup.setAttribute('opacity', '0');
-          } else {
-            middleWindowBezelGroup.setAttribute('opacity', '1');
-            const bezelMult = Math.min(stageScale, 4.5);
-            const outerSW = 14 * bezelMult;
-            const innerSW = 5 * bezelMult;
-            const accentSW = 2 * bezelMult;
-            const shadowSW = 18 * bezelMult;
-            const padO = outerSW * 0.5;
-            const padI = innerSW * 0.5;
-            const padA = outerSW + accentSW * 0.5;
-            const padS = outerSW + 2 * bezelMult;
-
-            setSvgRect(midBezelShadow, cx - padS, cy - padS, cw + padS * 2, ch + padS * 2, rad + padS, shadowSW);
-            setSvgRect(midBezelOuter,  cx - padO, cy - padO, cw + padO * 2, ch + padO * 2, rad + padO, outerSW);
-            setSvgRect(midBezelInner,  cx - padI, cy - padI, cw + padI * 2, ch + padI * 2, rad + padI, innerSW);
-            setSvgRect(midBezelAccent, cx - padA, cy - padA, cw + padA * 2, ch + padA * 2, rad + padA, accentSW);
-          }
+          middleWindowBezelGroup.setAttribute('opacity', '0');
         }
 
         // Side Windows (0, 1, 3, 4): Glide radially outward off-screen with motion blur ONLY while visible!
