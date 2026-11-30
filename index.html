@@ -5050,7 +5050,7 @@ input, textarea, [contenteditable="true"] {
               </p>
 
               <div class="hero-ctas">
-                <a href="#services" class="btn-primary-hero">EXPLORE OUR SERVICES →</a>
+                <a href="services.html" class="btn-primary-hero" id="heroExploreServicesBtn">EXPLORE OUR SERVICES →</a>
                 <a href="#work" class="btn-secondary-hero">VIEW OUR WORK →</a>
               </div>
 
@@ -7849,6 +7849,12 @@ Best regards,
           return;
         }
 
+        // 1B. Top-of-page Hero guard: always keep orange logo & Enquire button on the light Hero (prevents brush overlay turning them black!)
+        if (window.scrollY < 120) {
+          setTheme('normal');
+          return;
+        }
+
         // 2. Curtain transition check (orange)
         const curtain = document.getElementById('enquireCurtain');
         if (curtain && curtain.classList.contains('is-animating')) {
@@ -7896,7 +7902,7 @@ Best regards,
           const elements = document.elementsFromPoint(60, 35);
           for (let i = 0; i < elements.length; i++) {
             const el = elements[i];
-            if (!el || el.closest('.site-nav') || el.closest('.cursor-follower') || el.id === 'smoothCursor') continue;
+            if (!el || el.closest('.site-nav') || el.closest('.cursor-follower') || el.closest('.enquire-transition-overlay') || el.closest('#preloader') || el.id === 'smoothCursor' || el.id === 'enquireTransitionOverlay') continue;
 
             const style = window.getComputedStyle(el);
             const bg = style.backgroundColor;
@@ -7935,7 +7941,24 @@ Best regards,
       window.updateNavBrandTheme = updateNavTheme;
       window.addEventListener('scroll', updateNavTheme, { passive: true });
       window.addEventListener('resize', updateNavTheme, { passive: true });
+      window.addEventListener('pageshow', updateNavTheme);
       updateNavTheme();
+      setTimeout(updateNavTheme, 1100);
+
+      // Wire Hero "EXPLORE OUR SERVICES" CTA to Services page with signature brush transition
+      const heroExploreBtn = document.getElementById('heroExploreServicesBtn');
+      if (heroExploreBtn) {
+        heroExploreBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          if (window.TechuillaBrushTransition && typeof window.TechuillaBrushTransition.cover === 'function') {
+            window.TechuillaBrushTransition.cover(() => {
+              window.location.href = `services.html?transition=brush&t=${Date.now()}`;
+            });
+          } else {
+            window.location.href = 'services.html';
+          }
+        });
+      }
     })();
 
       // Expose to window for external/testing access
