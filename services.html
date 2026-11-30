@@ -2678,7 +2678,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 88px 64px 40px 64px;
+      padding: 96px 64px 32px 64px;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -2696,18 +2696,20 @@
       max-width: 1520px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: minmax(340px, 40%) minmax(480px, 60%);
-      gap: 64px;
-      align-items: stretch;
+      grid-template-columns: minmax(340px, 42%) minmax(480px, 58%);
+      gap: 56px;
+      align-items: center;
     }
 
-    /* Left Panel: Small low-opacity back button ABOVE the title; Title top-aligned with carousel top */
+    /* Left Panel: Clean Single-Viewport Layout (No Top Back Button; Actions at Bottom) */
     .service-detail-left {
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      justify-content: space-between;
+      justify-content: center;
+      gap: 22px;
+      min-width: 0;
       padding: 0;
       opacity: 0;
       transform: translateY(18px);
@@ -2766,57 +2768,101 @@
       transform: translateX(-2px);
     }
 
-    /* Title & Longer Paragraph Block — Title starts on the exact same top line as the Carousel */
+    /* Title & Subtitle Block — Compact Single-Page Fit Below Navbar */
     .service-detail-body {
       margin: 0;
       padding-top: 0;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 16px;
       max-width: 600px;
+      width: 100%;
     }
 
     .service-detail-title {
       font-family: var(--font-hero);
-      font-size: clamp(54px, 6.0vw, 90px);
+      font-size: clamp(50px, 5.4vw, 84px);
       font-weight: 900;
-      line-height: 0.98;
+      line-height: 0.96;
       letter-spacing: -0.04em;
       color: #111111;
       margin: 0;
       padding: 0;
+      overflow-wrap: break-word;
     }
 
     .service-detail-desc {
       font-family: var(--font-hero);
-      font-size: clamp(17.4px, 1.30vw, 19.8px);
+      font-size: clamp(16.5px, 1.22vw, 19px);
       font-weight: 400;
-      line-height: 1.65;
+      line-height: 1.56;
       color: #454545;
       margin: 0;
     }
 
-    /* Bottom Action Buttons: Enlarged Book an Enquiry Button (View Work Removed) */
+    /* Bottom Action Buttons: Browse Other Services (Left) + Book an Enquiry (Right) */
     .service-detail-actions {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 16px;
-      margin-top: 28px;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .btn-detail-browse {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 26px;
+      border-radius: 999px;
+      background: transparent;
+      color: #111111;
+      border: 2px solid rgba(17, 17, 17, 0.24);
+      font-family: var(--font-hero);
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer !important;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.28s ease;
+    }
+
+    .btn-detail-browse * {
+      cursor: pointer !important;
+    }
+
+    .btn-detail-browse svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 2.3;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-detail-browse:hover {
+      background: #111111;
+      border-color: #111111;
+      color: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(17, 17, 17, 0.18);
+    }
+
+    .btn-detail-browse:hover svg {
+      transform: translateX(-3px);
     }
 
     .btn-detail-inquiry {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      padding: 19px 44px;
+      gap: 12px;
+      padding: 16px 32px;
       border-radius: 999px;
       background: #FF6600;
       color: #111111;
       border: 2px solid #FF6600;
       font-family: var(--font-hero);
-      font-size: 16px;
+      font-size: 14.5px;
       font-weight: 700;
       letter-spacing: -0.01em;
       text-decoration: none;
@@ -2841,13 +2887,13 @@
     .service-detail-lifetime-views {
       display: none;
       flex-direction: column;
-      gap: 8px;
-      margin-top: 8px;
-      padding: 18px 22px;
-      border-radius: 18px;
+      gap: 4px;
+      margin-top: 4px;
+      padding: 14px 18px;
+      border-radius: 16px;
       background: #111111;
       border: 1.5px solid rgba(255, 102, 0, 0.45);
-      box-shadow: 0 16px 36px rgba(17, 17, 17, 0.14);
+      box-shadow: 0 14px 32px rgba(17, 17, 17, 0.14);
       color: #FAF8F5;
       max-width: 520px;
     }
@@ -2904,7 +2950,7 @@
 
     .lifetime-views-count {
       font-family: var(--font-hero);
-      font-size: clamp(30px, 2.9vw, 44px);
+      font-size: clamp(26px, 2.3vw, 36px);
       font-weight: 900;
       letter-spacing: -0.03em;
       line-height: 1.05;
@@ -2924,14 +2970,14 @@
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      justify-content: flex-start;
-      gap: 14px;
+      justify-content: center;
+      gap: 12px;
     }
 
     .service-detail-carousel-viewport {
       position: relative;
       width: 100%;
-      height: clamp(410px, 60vh, 550px);
+      height: clamp(380px, 54vh, 510px);
       border-radius: 24px;
       overflow: hidden;
       background: #050202;
@@ -4238,7 +4284,7 @@
           <!-- #10: Meta Marketing -->
           <article class="service-area-card" data-category="growth" data-card-id="11">
             <div class="card-petal-visual" aria-hidden="true">
-              <img src="assets/service_meta_ads.jpg" alt="Meta Marketing" class="card-bg-img" decoding="async" />
+              <img src="service_card_11.jpg" alt="Meta Marketing" class="card-bg-img" decoding="async" />
             </div>
             <div class="card-bottom-scrim" aria-hidden="true"></div>
             <div class="service-card-top">
@@ -4257,7 +4303,7 @@
           <!-- #11: Google Ads Marketing -->
           <article class="service-area-card is-staggered-col" data-category="growth" data-card-id="12">
             <div class="card-petal-visual" aria-hidden="true">
-              <img src="assets/service_google_ads.png" alt="Google Ads Marketing" class="card-bg-img" decoding="async" />
+              <img src="service_card_12.jpg" alt="Google Ads Marketing" class="card-bg-img" decoding="async" />
             </div>
             <div class="card-bottom-scrim" aria-hidden="true"></div>
             <div class="service-card-top">
@@ -4387,14 +4433,6 @@
       <div class="service-detail-inner">
         <!-- Left Side: Small Low-Opacity Back Button Above Title, Title Aligned with Carousel Top, Longer Paragraph, Lifetime Views (3D), Enlarged Book an Enquiry Button -->
         <div class="service-detail-left">
-          <button type="button" class="btn-detail-back" id="btnDetailBack" aria-label="Back to services grid">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="19" y1="12" x2="5" y2="12"></line>
-              <polyline points="12 19 5 12 12 5"></polyline>
-            </svg>
-            <span>Back</span>
-          </button>
-
           <div class="service-detail-body">
             <h2 class="service-detail-title" id="serviceDetailTitle">Web Development</h2>
             <p class="service-detail-desc" id="serviceDetailDesc">
@@ -4416,6 +4454,13 @@
           </div>
 
           <div class="service-detail-actions">
+            <button type="button" class="btn-detail-browse" id="btnDetailBack" aria-label="Browse other services">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+              <span>Browse Other Services</span>
+            </button>
             <a href="contact.html" class="btn-detail-inquiry" id="btnDetailInquiry">
               <span>Book an Enquiry</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -6200,6 +6245,7 @@ Best regards,
             num: '06',
             category: 'CREATE',
             title: 'Cinematography',
+            titleHtml: 'Cinemato-<br>graphy',
             desc: 'We bring stories to life through intentional camera work, visual composition, lighting, and cinematic storytelling. From commercial productions and brand films to promotional campaigns and creative projects, we focus on creating visually immersive content that captures attention, establishes atmosphere, and communicates a distinct visual identity.',
             cardImg: 'service_card_7.jpg',
             hasVideos: true,
@@ -6224,7 +6270,7 @@ Best regards,
             num: '08',
             category: 'CREATE',
             title: '3D Animations',
-            desc: 'We create immersive 3D visual experiences through character animation, camera movement, lighting, and detailed scene development. Our work spans YouTube productions, commercial projects, stylized storytelling, and cinematic animation, with experience across projects associated with History, Herystory, Capybluh, and more. We focus on combining technical precision with creative execution to produce visually compelling results.',
+            desc: 'We create immersive 3D visual experiences through character animation, camera movement, lighting, and detailed scene development. Our work spans YouTube productions, commercial projects, stylized storytelling, and cinematic animation, with experience across projects associated with History, Herystory, Capybluh, and more.',
             cardImg: 'service_card_9.jpg',
             hasVideos: true,
             isYouTube3D: true,
@@ -6257,13 +6303,10 @@ Best regards,
             category: 'GROWTH',
             title: 'Meta Marketing',
             desc: 'We plan, execute, and optimize performance-driven advertising campaigns across Facebook and Instagram. From audience research and campaign strategy to creative development, targeting, and performance optimization, we help businesses reach relevant audiences, generate qualified leads, and drive conversions through data-backed advertising strategies.',
-            cardImg: 'assets/service_meta_ads.jpg',
+            cardImg: 'service_card_11.jpg',
             samples: [
-              { type: 'image', src: 'assets/service_meta_ads.jpg', title: 'Full-Funnel Meta Acquisition & ROAS Engine', tag: '01 / OVERVIEW' },
-              { type: 'image', src: 'card_untitled_clothing.png', title: 'D2C Apparel 4.8x ROAS Creative Testing Matrix', tag: '02 / D2C SCALING' },
-              { type: 'image', src: 'card_rama_trichology.jpg', title: 'High-Intent Lead Generation & Funnel System', tag: '03 / LEAD ENGINE' },
-              { type: 'image', src: 'card_audio_king.png', title: 'Dynamic Catalog Retargeting & Video Hook Suite', tag: '04 / CREATIVE ADS' },
-              { type: 'image', src: 'services_project_2.jpg', title: 'Real-Time Attribution & Cohort ROAS Dashboard', tag: '05 / ANALYTICS' }
+              { type: 'image', src: 'service_card_11.jpg', title: 'Meta Marketing Overview', tag: '01 / COVER' },
+              { type: 'image', src: 'assets/service_meta_ads.jpg', title: 'Meta Ads Campaign Results', tag: '02 / META ADS' }
             ]
           },
           '12': {
@@ -6271,13 +6314,10 @@ Best regards,
             category: 'GROWTH',
             title: 'Google Ads Marketing',
             desc: 'We help businesses capture high-intent audiences through strategically planned Google advertising campaigns. From search and display advertising to YouTube campaigns and conversion tracking, we focus on reaching potential customers at the right moment. Through continuous monitoring, keyword optimization, and performance analysis, we work towards improving campaign efficiency and maximizing advertising returns.',
-            cardImg: 'assets/service_google_ads.png',
+            cardImg: 'service_card_12.jpg',
             samples: [
-              { type: 'image', src: 'assets/service_google_ads.png', title: 'High-Intent Search, PMax & YouTube Architecture', tag: '01 / OVERVIEW' },
-              { type: 'image', src: 'card_hindustan_tyre.jpg', title: 'National Search & Dealer Demand Capture System', tag: '02 / SEARCH ENGINE' },
-              { type: 'image', src: 'card_soap_dispenser.jpg', title: 'Google Shopping & Performance Max Feed Scaling', tag: '03 / PMAX E-COM' },
-              { type: 'image', src: 'services_project_1.jpg', title: 'YouTube In-Stream Direct-Response Video Funnel', tag: '04 / YOUTUBE ADS' },
-              { type: 'image', src: 'services_project_3.jpg', title: 'Conversion Rate & Bid Strategy Telemetry', tag: '05 / CPA OPTIMIZATION' }
+              { type: 'image', src: 'service_card_12.jpg', title: 'Google Ads Marketing Overview', tag: '01 / COVER' },
+              { type: 'image', src: 'assets/service_google_ads.png', title: 'Google Ads Campaign Results', tag: '02 / GOOGLE ADS' }
             ]
           }
         };
@@ -6742,7 +6782,13 @@ Best regards,
         function populateDetailStage(cardId) {
           destroyYouTubePlayers();
           const data = SERVICE_DETAILS[cardId] || SERVICE_DETAILS['1'];
-          if (elTitle) elTitle.textContent = data.title;
+          if (elTitle) {
+            if (data.titleHtml) {
+              elTitle.innerHTML = data.titleHtml;
+            } else {
+              elTitle.textContent = data.title;
+            }
+          }
           if (elDesc) {
             if (data.descHtml) {
               elDesc.innerHTML = data.descHtml;
