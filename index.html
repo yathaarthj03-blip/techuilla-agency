@@ -4741,16 +4741,20 @@ input, textarea, [contenteditable="true"] {
         font-size: 13.5px !important;
       }
 
-      /* 2 & 3. SELECTED WORK + 3-IN-A-ROW COUNTER + INFINITE CAROUSEL */
+      /* 2 & 3. SELECTED WORK (No Top Eyebrow, +25% Title, +20% Numbers) + INFINITE CAROUSEL */
       .portal-scene-next {
         padding: 96px 16px 32px 16px !important;
+      }
+      .portal-next-header .hero-eyebrow {
+        display: none !important;
       }
       .portal-next-inner {
         width: 100% !important;
         gap: 20px !important;
       }
       .portal-next-title {
-        font-size: clamp(32px, 9.5vw, 48px) !important;
+        font-size: clamp(40px, 11.9vw, 60px) !important;
+        line-height: 1.02 !important;
       }
       .portal-next-subline {
         font-size: 14.5px !important;
@@ -4774,7 +4778,7 @@ input, textarea, [contenteditable="true"] {
         border-right: none !important;
       }
       .portal-stats-embed .stat-number {
-        font-size: clamp(24px, 7.2vw, 34px) !important;
+        font-size: clamp(29px, 8.6vw, 41px) !important;
         line-height: 1.05 !important;
       }
       .portal-stats-embed .stat-label {
@@ -4895,8 +4899,12 @@ input, textarea, [contenteditable="true"] {
         margin: 14px auto 0 auto !important;
       }
       .about-section {
-        padding: 48px 18px 24px 18px !important;
+        padding: 40px 18px 10px 18px !important;
         margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        border-bottom: none !important;
+      }
+      .system-flow-box {
         margin-bottom: 0 !important;
       }
 
@@ -4910,10 +4918,10 @@ input, textarea, [contenteditable="true"] {
         display: none !important;
       }
 
-      /* 8. WHAT WE DO — SMOOTH GPU-ISOLATED HORIZONTAL SCROLL GALLERY ON MOBILE (-60% GAP ABOVE) */
+      /* 8. WHAT WE DO — SMOOTH 60FPS GPU HORIZONTAL SCROLL GALLERY ON MOBILE (-50% GAP ABOVE) */
       .gallery-pin-track {
-        height: 290vh !important;
-        margin-top: 0 !important;
+        height: 270vh !important;
+        margin-top: -8px !important;
       }
       .gallery-horizontal-rail {
         will-change: transform;
@@ -4978,8 +4986,8 @@ input, textarea, [contenteditable="true"] {
         text-align: center !important;
       }
       .statement-headline {
-        font-size: clamp(29px, 8.3vw, 47px) !important;
-        line-height: 1.15 !important;
+        font-size: clamp(36px, 10.4vw, 58px) !important;
+        line-height: 1.12 !important;
         text-align: center !important;
         width: 100% !important;
         padding: 0 8px !important;
@@ -5000,9 +5008,9 @@ input, textarea, [contenteditable="true"] {
         padding: 64px 20px !important;
       }
       .ascii-hand-wrap {
-        width: 34% !important;
-        min-width: 115px !important;
-        opacity: 0.52;
+        width: 38% !important;
+        min-width: 128px !important;
+        opacity: 0.85;
       }
       .cta-title {
         font-size: clamp(32px, 8.8vw, 50px) !important;
@@ -7989,52 +7997,71 @@ Best regards,
           });
         }
 
+        // Cached gallery layout metrics (eliminates per-frame offsetLeft / scrollWidth forced reflows -> 60fps mobile!)
+        let gCachedWinW = window.innerWidth;
+        let gCachedWinH = window.innerHeight;
+        let gCachedMaxDist = 1;
+        let gCachedMaxScrollX = 0;
+        let gCachedCenterOffsetX = 0;
+        let gCachedEntryGlide = 0;
+        let gCachedStartPinnedOffset = 0;
+
+        function measureGalleryMetrics() {
+          gCachedWinW = window.innerWidth;
+          gCachedWinH = window.innerHeight;
+          const trackH = track.offsetHeight;
+          gCachedMaxDist = Math.max(1, trackH - gCachedWinH);
+          const railW = rail.scrollWidth;
+          const lastCard = rail.querySelector('.gallery-card-item:last-of-type');
+          const lastCardCenter = lastCard ? (lastCard.offsetLeft + lastCard.offsetWidth / 2) : (railW - gCachedWinW * 0.45);
+          gCachedMaxScrollX = Math.max(0, lastCardCenter - (gCachedWinW / 2));
+          const introCol = rail.querySelector('.gallery-intro-col');
+          const introCenter = introCol ? (introCol.offsetLeft + introCol.offsetWidth / 2) : (gCachedWinW * 0.10 + 180);
+          gCachedCenterOffsetX = (gCachedWinW / 2) - introCenter;
+          gCachedEntryGlide = Math.min(gCachedCenterOffsetX, gCachedWinW * 0.18);
+          gCachedStartPinnedOffset = gCachedCenterOffsetX - gCachedEntryGlide;
+        }
+        measureGalleryMetrics();
+        window.addEventListener('resize', measureGalleryMetrics, { passive: true });
+        window.addEventListener('load', measureGalleryMetrics);
+
         function updateGallery() {
           const rect = track.getBoundingClientRect();
-          const winH = window.innerHeight;
-          const winW = window.innerWidth;
-          const trackH = track.offsetHeight;
-          const maxDist = trackH - winH;
+          const winH = gCachedWinH || window.innerHeight;
+          const winW = gCachedWinW || window.innerWidth;
+          const isMobile = winW <= 768;
+          const maxDist = gCachedMaxDist;
           if (maxDist <= 0) return;
 
-          const railW = rail.scrollWidth;
-          // Calculate maxScrollX so that the finale Card 10 stops precisely in the center of the viewport (winW / 2)
-          const lastCard = rail.querySelector('.gallery-card-item:last-of-type');
-          const lastCardCenter = lastCard ? (lastCard.offsetLeft + lastCard.offsetWidth / 2) : (railW - winW * 0.45);
-          const maxScrollX = Math.max(0, lastCardCenter - (winW / 2));
-
-          // Position WHAT WE DO starting from 50% of the screen (horizontal center)
-          const introCol = rail.querySelector('.gallery-intro-col');
-          const introCenter = introCol ? (introCol.offsetLeft + introCol.offsetWidth / 2) : (winW * 0.10 + 180);
-          const centerOffsetX = (winW / 2) - introCenter;
-
-          // How much the rail smoothly glides during entry from 10% visible to pinned (top = 0)
-          const entryGlideDistance = Math.min(centerOffsetX, winW * 0.18);
-          const startPinnedOffset = centerOffsetX - entryGlideDistance;
+          const maxScrollX = gCachedMaxScrollX;
+          const centerOffsetX = gCachedCenterOffsetX;
+          const entryGlideDistance = gCachedEntryGlide;
+          const startPinnedOffset = gCachedStartPinnedOffset;
 
           // 1. As section approaches viewport from below:
-          // Starts from 50% of the screen and begins scrolling as 10% of the section is visible
           if (rect.top > 0) {
-            const triggerH = winH * 0.90; // When 10% of section is visible
+            const triggerH = winH * 0.90;
             if (rect.top < triggerH) {
               const entryProgress = (triggerH - rect.top) / triggerH;
-              // Smoothly scrolls from centerOffsetX towards startPinnedOffset
               const currentX = centerOffsetX - (entryProgress * entryGlideDistance);
               rail.style.transform = `translate3d(${currentX.toFixed(2)}px, 0, 0)`;
               updateGalleryVeilAnimations(entryProgress);
 
               const orangeRatio = Math.min(1, Math.max(0, entryProgress * 1.4));
               bgOrange.style.opacity = orangeRatio.toFixed(3);
-              const col = interpolateColor(orangeRatio);
-              document.body.style.backgroundColor = col;
-              if (prevSec) prevSec.style.backgroundColor = col;
+              if (!isMobile) {
+                const col = interpolateColor(orangeRatio);
+                document.body.style.backgroundColor = col;
+                if (prevSec) prevSec.style.backgroundColor = col;
+              }
               applyAdaptiveGalleryColors(orangeRatio);
             } else {
-              // Not yet 10% visible: starts at 50% of the screen
               rail.style.transform = `translate3d(${centerOffsetX.toFixed(2)}px, 0, 0)`;
               bgOrange.style.opacity = '0';
-              document.body.style.backgroundColor = '';
-              if (prevSec) prevSec.style.backgroundColor = '';
+              if (!isMobile) {
+                document.body.style.backgroundColor = '';
+                if (prevSec) prevSec.style.backgroundColor = '';
+              }
               applyAdaptiveGalleryColors(0);
               updateGalleryVeilAnimations(0);
             }
@@ -8047,15 +8074,16 @@ Best regards,
           if (rect.top < -maxDist) {
             rail.style.transform = `translate3d(-${maxScrollX.toFixed(2)}px, 0, 0)`;
             bgOrange.style.opacity = '0';
-            document.body.style.backgroundColor = '';
-            if (prevSec) prevSec.style.backgroundColor = '';
+            if (!isMobile) {
+              document.body.style.backgroundColor = '';
+              if (prevSec) prevSec.style.backgroundColor = '';
+            }
             if (counterNum) counterNum.textContent = '10';
             applyAdaptiveGalleryColors(0);
             return;
           }
 
           // 3. Inside pinned horizontal scroll:
-          // Smooth scrub until progress = 0.88, then hold Card 10 centered on screen as finale plateau from 0.88 to 1.00
           const scrolled = -rect.top;
           const progress = Math.max(0, Math.min(1, scrolled / maxDist));
 
@@ -8063,38 +8091,34 @@ Best regards,
           const currentX = startPinnedOffset - (scrubProgress * (startPinnedOffset + maxScrollX));
           rail.style.transform = `translate3d(${currentX.toFixed(2)}px, 0, 0)`;
           updateGalleryVeilAnimations(1.0);
-          if (typeof ensureGalleryVideosPlaying === 'function') {
+          // On desktop keep all videos warm; on mobile let IntersectionObserver play ONLY the visible video (eliminates 10-video decode lag!)
+          if (!isMobile && typeof ensureGalleryVideosPlaying === 'function') {
             ensureGalleryVideosPlaying();
           }
 
-          // Active photo counter 1 to 10 (Image 6 begins around progress = 0.50)
           const activeIdx = Math.min(10, Math.max(1, Math.floor(progress * 10) + 1));
           if (counterNum) counterNum.textContent = activeIdx;
-          updateGalleryVeilAnimations(1.0);
 
-          // Entire website background color shift:
-          // Remains orange for cards 1 to 5, transitions smoothly back to normal background when reaching card 6
           let orangeRatio = 1.0;
           if (progress < 0.45) {
-            // Cards 1 through 5: full orange across the entire website
             orangeRatio = 1.0;
           } else if (progress <= 0.55) {
-            // When reaching card 6 (progress 0.45 -> 0.55): smoothly transition back to normal style
             const fade = (progress - 0.45) / (0.55 - 0.45);
             orangeRatio = Math.max(0, Math.min(1, 1 - fade));
           } else {
-            // From card 6 onwards: normal background style as before
             orangeRatio = 0.0;
           }
 
           bgOrange.style.opacity = orangeRatio.toFixed(3);
-          if (orangeRatio > 0.005) {
-            const col = interpolateColor(orangeRatio);
-            document.body.style.backgroundColor = col;
-            if (prevSec) prevSec.style.backgroundColor = col;
-          } else {
-            document.body.style.backgroundColor = '';
-            if (prevSec) prevSec.style.backgroundColor = '';
+          if (!isMobile) {
+            if (orangeRatio > 0.005) {
+              const col = interpolateColor(orangeRatio);
+              document.body.style.backgroundColor = col;
+              if (prevSec) prevSec.style.backgroundColor = col;
+            } else {
+              document.body.style.backgroundColor = '';
+              if (prevSec) prevSec.style.backgroundColor = '';
+            }
           }
           applyAdaptiveGalleryColors(orangeRatio);
         }
@@ -8541,7 +8565,7 @@ Best regards,
         const parallaxStrength = 22;
         const hoverRadius = 8;
 
-        const charColor = "#803500";       // light orange / warm copper
+        const charColor = window.innerWidth <= 768 ? "#3A3A3E" : "#803500"; // Darker grey on mobile for crisp visibility; desktop unchanged!
         const hoverColor = "#FF6600";      // brand vibrant orange
         const hoverCharColor = "#111111";  // dark glyph on hover cell
 

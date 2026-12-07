@@ -3509,6 +3509,11 @@
       }
     }
 
+    /* Mobile-only line break helper (hidden on desktop/laptop!) */
+    .mobile-only-br {
+      display: none;
+    }
+
     /* Mobile-Only Filter Icon Button (Hidden on Desktop/Laptop > 768px!) */
     .mobile-filter-icon-btn {
       display: none;
@@ -3599,7 +3604,11 @@
         display: none !important;
       }
 
-      /* 2. HERO TITLE ("A MODERN APPROACH TO CREATIVES AND GROWTH") +20% LARGER, STRICTLY CENTERED, ZERO BOTTOM CROP */
+      .mobile-only-br {
+        display: inline !important;
+      }
+
+      /* 2. HERO TITLE ("A Modern / Approach To / Creatives And Growth") +25% LARGER, STRICTLY CENTERED, ZERO BOTTOM CROP */
       .hero-text-container {
         left: 0 !important;
         right: 0 !important;
@@ -3624,13 +3633,13 @@
         padding: 2px 0 8px 0 !important;
       }
       .hero-line-wrap .kinetic-veil-text {
-        font-size: clamp(31px, 9.1vw, 50px) !important;
+        font-size: clamp(38px, 11.2vw, 62px) !important;
         white-space: normal !important;
         text-align: center !important;
-        line-height: 1.18 !important;
+        line-height: 1.12 !important;
       }
 
-      /* 3. OPTIMIZED 9:16 FULL-SCREEN POP-IN TRANSITION IMAGES (Never Disappear Early!) */
+      /* 3. OPTIMIZED 9:16 FULL-SCREEN POP-IN TRANSITION IMAGES + BOLD +25% "IDEAS WITHOUT LIMITS" */
       .project-zoom-card {
         width: 100vw !important;
         height: 100dvh !important;
@@ -3645,7 +3654,9 @@
         object-position: center center !important;
       }
       .orange-card-headline {
-        font-size: clamp(24px, 6.8vw, 38px) !important;
+        font-size: clamp(30px, 8.6vw, 48px) !important;
+        font-weight: 900 !important;
+        line-height: 1.12 !important;
         padding: 0 20px !important;
         text-align: center !important;
       }
@@ -4062,6 +4073,120 @@
     .btn-cta-large:hover .btn-arrow-icon {
       animation: quickArrowSlideAcross 0.4s cubic-bezier(0.7, 0, 0.2, 1) forwards;
     }
+
+    /* FINAL-PRIORITY UNIFIED MOBILE NAVBAR & NAVPANEL (100% Identical to Home Page Across All Sections!) */
+    @media (max-width: 768px) {
+      .site-nav {
+        padding: 0 !important;
+        background: transparent !important;
+      }
+      .site-nav .nav-inner {
+        padding: 10px 16px !important;
+        height: auto !important;
+        min-height: 68px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+      }
+      .site-nav .nav-brand {
+        gap: 8px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+      }
+      .site-nav .nav-brand-logo {
+        height: 56px !important;
+        width: auto !important;
+      }
+      .site-nav .nav-brand-text {
+        font-family: var(--font-sans, "Inter", sans-serif) !important;
+        font-size: 21px !important;
+        font-weight: 800 !important;
+        letter-spacing: -0.02em !important;
+      }
+      body.menu-open .site-nav .nav-brand-text {
+        color: #FF6600 !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+      }
+      body.menu-open .site-nav .nav-brand-logo {
+        filter: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+      }
+      .site-nav .nav-actions {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+      }
+      .site-nav .btn-enquire {
+        padding: 0 16px !important;
+        min-height: 44px !important;
+        height: 44px !important;
+        line-height: 1 !important;
+        font-size: 18.5px !important;
+        font-weight: 700 !important;
+        border-radius: 9999px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 6px !important;
+      }
+      .site-nav .btn-menu {
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        min-height: 44px !important;
+        border-radius: 50% !important;
+      }
+      #fullscreen-menu .menu-body-split {
+        grid-template-columns: 1fr !important;
+      }
+      #fullscreen-menu .reel-carousel-container,
+      #fullscreen-menu .menu-reel-left-col {
+        display: none !important;
+      }
+      #fullscreen-menu .menu-nav-right-col {
+        width: 100% !important;
+        padding: 84px 20px 32px 20px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border-left: none !important;
+      }
+      #fullscreen-menu .menu-nav-inner {
+        align-items: center !important;
+        text-align: center !important;
+        width: 100% !important;
+      }
+      #fullscreen-menu .menu-nav-list {
+        align-items: center !important;
+        gap: 16px !important;
+      }
+      #fullscreen-menu .menu-nav-link {
+        font-size: clamp(32px, 9.4vw, 48px) !important;
+        justify-content: center !important;
+      }
+      #fullscreen-menu .menu-socials-row {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 10px 14px !important;
+        width: 100% !important;
+      }
+      #fullscreen-menu .menu-channel-item {
+        white-space: nowrap !important;
+        font-size: 13.8px !important;
+        flex-shrink: 0 !important;
+      }
+      #fullscreen-menu .menu-channel-sep {
+        display: none !important;
+      }
+    }
+    @media (max-width: 480px) {
+      .site-nav .nav-brand-logo { height: 48px !important; }
+      .site-nav .nav-brand-text { font-size: 18.5px !important; }
+      .site-nav .btn-enquire { height: 44px !important; padding: 0 14px !important; font-size: 17px !important; }
+    }
   </style>
 </head>
 
@@ -4386,7 +4511,7 @@
           <div class="hero-line-wrap line-1">
             <span class="kinetic-veil-wrap">
               <span class="kinetic-veil-mask" aria-hidden="true"></span>
-              <span class="kinetic-veil-text" id="heroTextLine1">A Modern Approach To</span>
+              <span class="kinetic-veil-text" id="heroTextLine1">A Modern<br class="mobile-only-br" /> Approach To</span>
             </span>
           </div>
           <div class="hero-line-wrap line-2">
