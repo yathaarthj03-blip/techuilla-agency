@@ -7,14 +7,17 @@
    - Fonts & Images (including ASCII Hands & Services Zoom Images)
    ========================================================================== */
 
-const CACHE_NAME = 'techuilla-media-cache-v3';
+const CACHE_NAME = 'techuilla-media-cache-v4';
 
 // Priority static assets to pre-cache immediately upon activation
 const PRECACHE_ASSETS = [
   'three.min.js',
   'fflate.min.js',
   'FBXLoader.js',
+  'aboutCameraCGI.js',
+  'aboutWatchCGI.js',
   'assets/character_frank/FBX/Frank.fbx',
+  'assets/about_hero_center_brand.jpg',
   'Techuilla_logo.png',
   'Techuilla_logo_extreme.png',
   'favicon-32x32.png',
@@ -65,25 +68,29 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const url = event.request.url;
+  let pathname = url;
+  try { pathname = new URL(url).pathname.toLowerCase(); } catch (e) {}
 
-  // 1. Handle HTTP Range Requests (Critical for large .mp4 video seeking)
+  // 1. Handle HTTP Range Requests (Critical for large .mp4 video seeking & smooth mobile playback)
   const rangeHeader = event.request.headers.get('range');
-  if (rangeHeader && url.endsWith('.mp4')) {
+  if (rangeHeader && pathname.endsWith('.mp4')) {
     event.respondWith(handleRangeRequest(event.request));
     return;
   }
 
-  // 2. Cache-First Strategy for Images, Fonts, Scripts, 3D Assets
+  // 2. Cache-First Strategy for Images, Fonts, Scripts, Videos, 3D Assets (supports ?v= query strings!)
   if (
-    url.endsWith('.jpg') ||
-    url.endsWith('.jpeg') ||
-    url.endsWith('.png') ||
-    url.endsWith('.webp') ||
-    url.endsWith('.woff2') ||
-    url.endsWith('.woff') ||
-    url.endsWith('.fbx') ||
-    url.endsWith('.obj') ||
-    url.endsWith('.js')
+    pathname.endsWith('.jpg') ||
+    pathname.endsWith('.jpeg') ||
+    pathname.endsWith('.png') ||
+    pathname.endsWith('.webp') ||
+    pathname.endsWith('.svg') ||
+    pathname.endsWith('.woff2') ||
+    pathname.endsWith('.woff') ||
+    pathname.endsWith('.fbx') ||
+    pathname.endsWith('.obj') ||
+    pathname.endsWith('.js') ||
+    pathname.endsWith('.mp4')
   ) {
     event.respondWith(
       caches.match(event.request).then((cachedResponse) => {
@@ -102,8 +109,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 3. Stale-While-Revalidate for HTML Documents
-  if (event.request.mode === 'navigate' || url.endsWith('.html')) {
+  // 3. Network-First with Instant Cache Fallback for HTML Documents
+  if (event.request.mode === 'navigate' || pathname.endsWith('.html')) {
     event.respondWith(
       fetch(event.request)
         .then((networkResponse) => {

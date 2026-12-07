@@ -4601,7 +4601,7 @@ input, textarea, [contenteditable="true"] {
         max-width: 100vw;
       }
 
-      /* 1. MOBILE NAVBAR: +50% Logo & Brand Name, Shorter & Bolder Enquire Button */
+      /* 1. MOBILE NAVBAR: +50% Logo & Brand Name, Enquire Button (+10% Font & Exact Menu Button Height) */
       .nav-inner {
         padding: 10px 16px !important;
       }
@@ -4614,16 +4614,32 @@ input, textarea, [contenteditable="true"] {
       .nav-brand-text {
         font-size: 21px !important;
       }
+      body.menu-open .site-nav .nav-brand-text {
+        color: #FF6600 !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+      }
+      body.menu-open .site-nav .nav-brand-logo {
+        filter: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+      }
       .btn-enquire {
-        padding: 6px 14px !important;
-        min-height: 0 !important;
-        height: auto !important;
-        line-height: 1.15 !important;
-        font-size: 16.8px !important;
+        padding: 0 16px !important;
+        min-height: 44px !important;
+        height: 44px !important;
+        line-height: 1 !important;
+        font-size: 18.5px !important;
+        display: inline-flex !important;
+        align-items: center !important;
         gap: 6px !important;
       }
+      .btn-menu {
+        width: 44px !important;
+        height: 44px !important;
+      }
 
-      /* 1A. MOBILE FULLSCREEN NAVPANEL: Centered Options + Clean Non-Wrapping Social Links */
+      /* 1A. MOBILE FULLSCREEN NAVPANEL: Centered Options (+15% Font) + Clean Non-Wrapping Social Links (+15% Font) */
       .menu-nav-right-col {
         padding: 84px 20px 32px 20px !important;
         align-items: center !important;
@@ -4640,7 +4656,7 @@ input, textarea, [contenteditable="true"] {
         gap: 16px !important;
       }
       .menu-nav-link {
-        font-size: clamp(28px, 8.2vw, 42px) !important;
+        font-size: clamp(32px, 9.4vw, 48px) !important;
         justify-content: center !important;
       }
       .menu-socials-row {
@@ -4648,12 +4664,12 @@ input, textarea, [contenteditable="true"] {
         flex-wrap: wrap !important;
         align-items: center !important;
         justify-content: center !important;
-        gap: 8px 12px !important;
+        gap: 10px 14px !important;
         width: 100% !important;
       }
       .menu-channel-item {
         white-space: nowrap !important;
-        font-size: 12px !important;
+        font-size: 13.8px !important;
         flex-shrink: 0 !important;
       }
       .menu-channel-sep {
@@ -4775,28 +4791,63 @@ input, textarea, [contenteditable="true"] {
         margin-top: 18px !important;
       }
 
-      /* 4 & 5. GROWTH DOESN'T STALL IT LEAKS — TIGHTER GAPS (-60% BETWEEN CARDS, -50% BEFORE 3 MAJOR PROBLEMS) */
+      /* 4 & 5. GROWTH DOESN'T STALL IT LEAKS — STRICTLY CENTERED, ZERO RIGHT-SHIFT/CROP, TIGHTER GAPS */
       .growth-leaks-section {
-        padding: 56px 18px 36px 18px !important;
+        padding: 56px 16px 36px 16px !important;
+        width: 100% !important;
+        max-width: 100vw !important;
+        overflow-x: clip !important;
+      }
+      .growth-leaks-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 auto !important;
       }
       .growth-leaks-header {
         margin-bottom: 24px !important;
+        padding: 0 4px !important;
+        width: 100% !important;
       }
       .growth-leaks-subline {
         margin-top: 12px !important;
         font-size: 14.5px !important;
+        max-width: 100% !important;
       }
       .problem-statements-list {
         gap: 44px !important;
         margin-top: 0 !important;
         padding: 0 !important;
+        width: 100% !important;
       }
       .problem-card,
       .problem-card.problem-card-reversed {
-        grid-template-columns: 1fr !important;
+        grid-template-columns: minmax(0, 1fr) !important;
         gap: 18px !important;
         margin: 0 !important;
+        padding: 24px 0 0 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .problem-visual-block,
+      .problem-caption-block {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
         padding: 0 !important;
+        transform: none !important;
+      }
+      .problem-title {
+        font-size: clamp(24px, 7.2vw, 34px) !important;
+        line-height: 1.12 !important;
+        word-break: break-word !important;
+      }
+      .problem-caption-text {
+        font-size: 14.5px !important;
+        line-height: 1.6 !important;
+        width: 100% !important;
+        max-width: 100% !important;
       }
       .problem-card.problem-card-reversed .problem-visual-block {
         order: 1 !important;
@@ -4806,11 +4857,13 @@ input, textarea, [contenteditable="true"] {
       }
       .problem-image-wrapper {
         width: 100% !important;
+        max-width: 100% !important;
         height: auto !important;
         aspect-ratio: 16 / 10 !important;
         padding: 8px !important;
         background: #111111 !important;
         overflow: hidden !important;
+        margin: 0 !important;
       }
       .problem-image {
         width: 100% !important;
@@ -4842,8 +4895,9 @@ input, textarea, [contenteditable="true"] {
         margin: 14px auto 0 auto !important;
       }
       .about-section {
-        padding: 56px 18px 64px 18px !important;
+        padding: 48px 18px 24px 18px !important;
         margin-top: 0 !important;
+        margin-bottom: 0 !important;
       }
 
       /* 7. WE BUILD MORE THAN CAMPAIGNS — 2x2 FEATURES BOX ON MOBILE */
@@ -4856,9 +4910,21 @@ input, textarea, [contenteditable="true"] {
         display: none !important;
       }
 
-      /* 8. WHAT WE DO — PINNED HORIZONTAL SCROLL GALLERY ON MOBILE */
+      /* 8. WHAT WE DO — SMOOTH GPU-ISOLATED HORIZONTAL SCROLL GALLERY ON MOBILE (-60% GAP ABOVE) */
       .gallery-pin-track {
-        height: 310vh !important;
+        height: 290vh !important;
+        margin-top: 0 !important;
+      }
+      .gallery-horizontal-rail {
+        will-change: transform;
+        contain: layout style;
+      }
+      .gallery-card-frame {
+        contain: layout style paint;
+      }
+      .gallery-video {
+        transform: translateZ(0);
+        backface-visibility: hidden;
       }
 
       /* 9. TESTIMONIALS — FIXED HEIGHT AREA SO PAGE BELOW NEVER JUMPS */
@@ -4912,10 +4978,11 @@ input, textarea, [contenteditable="true"] {
         text-align: center !important;
       }
       .statement-headline {
-        font-size: clamp(22px, 6.4vw, 36px) !important;
-        line-height: 1.18 !important;
+        font-size: clamp(29px, 8.3vw, 47px) !important;
+        line-height: 1.15 !important;
         text-align: center !important;
         width: 100% !important;
+        padding: 0 8px !important;
       }
       .kinetic-mask-line {
         max-width: 100% !important;
@@ -7229,6 +7296,9 @@ Best regards,
       }
       window.renderPortalProgress = renderPortalProgress;
       window.updatePortalScrub = updatePortalScrub;
+      // Bind native scroll & resize listeners so LETS EXPLORE AHEAD / VISIT US BACK SOON work on mobile touch scroll!
+      window.addEventListener('scroll', updatePortalScrub, { passive: true });
+      window.addEventListener('resize', updatePortalScrub, { passive: true });
 
       // ----------------------------------------------------------------------
       // 4. CUSTOM FLOATING ORANGE SCROLLER (Active ONLY when actively scrolling)
@@ -7891,7 +7961,17 @@ Best regards,
           }
 
           // 2. Animate all card eyebrows and quotes as they scroll across the screen
+          // On mobile (<= 768px), skip per-frame getBoundingClientRect() layout thrash for silky 60fps horizontal video scroll!
           const cardVeilWraps = Array.from(rail.querySelectorAll('.gallery-card-item .kinetic-veil-wrap, .gallery-quote-block .kinetic-veil-wrap'));
+          if (winW <= 768) {
+            if (!rail.dataset.mobileVeilsRevealed) {
+              rail.dataset.mobileVeilsRevealed = '1';
+              cardVeilWraps.forEach(wrap => {
+                applyKineticVeilReveal(wrap.querySelector('.kinetic-veil-mask'), wrap.querySelector('.kinetic-veil-text'), 1);
+              });
+            }
+            return;
+          }
           cardVeilWraps.forEach(wrap => {
             const mask = wrap.querySelector('.kinetic-veil-mask');
             const text = wrap.querySelector('.kinetic-veil-text');
