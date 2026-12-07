@@ -4619,8 +4619,67 @@ input, textarea, [contenteditable="true"] {
         min-height: 0 !important;
         height: auto !important;
         line-height: 1.15 !important;
-        font-size: 14px !important;
+        font-size: 16.8px !important;
         gap: 6px !important;
+      }
+
+      /* 1A. MOBILE FULLSCREEN NAVPANEL: Centered Options + Clean Non-Wrapping Social Links */
+      .menu-nav-right-col {
+        padding: 84px 20px 32px 20px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+      }
+      .menu-nav-inner {
+        align-items: center !important;
+        text-align: center !important;
+        width: 100% !important;
+      }
+      .menu-nav-list {
+        align-items: center !important;
+        gap: 16px !important;
+      }
+      .menu-nav-link {
+        font-size: clamp(28px, 8.2vw, 42px) !important;
+        justify-content: center !important;
+      }
+      .menu-socials-row {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 8px 12px !important;
+        width: 100% !important;
+      }
+      .menu-channel-item {
+        white-space: nowrap !important;
+        font-size: 12px !important;
+        flex-shrink: 0 !important;
+      }
+      .menu-channel-sep {
+        display: none !important;
+      }
+
+      /* 1C. LETS EXPLORE AHEAD PORTAL TEXT: Fully Visible & Centered on Mobile */
+      .portal-transition-layer {
+        position: fixed !important;
+        inset: 0 !important;
+        left: 50% !important;
+        width: 100vw !important;
+        height: 100dvh !important;
+        z-index: 15000 !important;
+      }
+      .portal-explore-wrap {
+        width: 100vw !important;
+        height: 100dvh !important;
+        padding: 0 20px !important;
+      }
+      .portal-explore-text {
+        font-size: clamp(24px, 7.2vw, 38px) !important;
+        white-space: normal !important;
+        line-height: 1.12 !important;
+        text-align: center !important;
+        padding: 0 16px !important;
       }
 
       /* 1B. MOBILE HERO: Exclude Book, Push Content Cleanly Below Navbar */
@@ -4745,6 +4804,20 @@ input, textarea, [contenteditable="true"] {
       .problem-card.problem-card-reversed .problem-caption-block {
         order: 2 !important;
       }
+      .problem-image-wrapper {
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 16 / 10 !important;
+        padding: 8px !important;
+        background: #111111 !important;
+        overflow: hidden !important;
+      }
+      .problem-image {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: contain !important;
+        object-position: center center !important;
+      }
 
       /* 5 & 6. THREE MAJOR PROBLEMS + TECHUILLA ABOVE / AGENCY BELOW + ZERO WHITE GAP BEFORE CAMPAIGNS */
       .solution-stage-track {
@@ -4761,6 +4834,12 @@ input, textarea, [contenteditable="true"] {
       .brand-word-right {
         font-size: clamp(2.8rem, 12vw, 4.4rem) !important;
         line-height: 0.98 !important;
+      }
+      .solution-brand-sub {
+        text-align: center !important;
+        width: 100% !important;
+        padding: 0 20px !important;
+        margin: 14px auto 0 auto !important;
       }
       .about-section {
         padding: 56px 18px 64px 18px !important;
@@ -4821,9 +4900,31 @@ input, textarea, [contenteditable="true"] {
         gap: 32px !important;
         padding: 0 20px !important;
       }
+      .pullup-sheet-inner {
+        padding: 0 16px !important;
+        width: 100% !important;
+        text-align: center !important;
+      }
+      .statement-editorial-wrap {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+        text-align: center !important;
+      }
       .statement-headline {
-        font-size: clamp(26px, 7.6vw, 44px) !important;
-        line-height: 1.15 !important;
+        font-size: clamp(22px, 6.4vw, 36px) !important;
+        line-height: 1.18 !important;
+        text-align: center !important;
+        width: 100% !important;
+      }
+      .kinetic-mask-line {
+        max-width: 100% !important;
+        text-align: center !important;
+        margin: 0 auto !important;
+      }
+      .kinetic-text-line {
+        white-space: normal !important;
+        text-align: center !important;
       }
 
       /* 12. SHORTENED CTA / HANDS SECTION CROPPED TO CONTENT */
@@ -4901,7 +5002,7 @@ input, textarea, [contenteditable="true"] {
       }
       .btn-enquire {
         padding: 5px 12px !important;
-        font-size: 13px !important;
+        font-size: 15.6px !important;
       }
       .flow-steps-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;

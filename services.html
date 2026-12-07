@@ -3509,26 +3509,264 @@
       }
     }
 
+    /* Mobile-Only Filter Icon Button (Hidden on Desktop/Laptop > 768px!) */
+    .mobile-filter-icon-btn {
+      display: none;
+    }
+
     @media (max-width: 768px) {
       html, body {
-        overflow-x: clip;
+        overflow-x: clip !important;
+        overflow-y: visible !important;
         max-width: 100vw;
       }
+      /* 1. NAVBAR & NAVPANEL: Exact Match to Home Page Mobile */
       .nav-inner {
-        padding: 12px 18px !important;
+        padding: 10px 16px !important;
+      }
+      .nav-brand {
+        gap: 8px !important;
       }
       .nav-brand-logo {
-        height: 38px !important;
+        height: 56px !important;
       }
       .nav-brand-text {
-        font-size: 18px !important;
+        font-size: 21px !important;
       }
       .btn-enquire {
-        padding: 9px 16px !important;
-        font-size: 12.5px !important;
+        padding: 6px 14px !important;
+        min-height: 0 !important;
+        height: auto !important;
+        line-height: 1.15 !important;
+        font-size: 16.8px !important;
+        gap: 6px !important;
       }
+      .menu-body-split {
+        grid-template-columns: 1fr !important;
+      }
+      .reel-carousel-container {
+        display: none !important;
+      }
+      .menu-nav-right-col {
+        padding: 84px 20px 32px 20px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+      }
+      .menu-nav-inner {
+        align-items: center !important;
+        text-align: center !important;
+        width: 100% !important;
+      }
+      .menu-nav-list {
+        align-items: center !important;
+        gap: 16px !important;
+      }
+      .menu-nav-link {
+        font-size: clamp(28px, 8.2vw, 42px) !important;
+        justify-content: center !important;
+      }
+      .menu-socials-row {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 8px 12px !important;
+        width: 100% !important;
+      }
+      .menu-channel-item {
+        white-space: nowrap !important;
+        font-size: 12px !important;
+        flex-shrink: 0 !important;
+      }
+      .menu-channel-sep {
+        display: none !important;
+      }
+
+      /* 2. HERO TITLE ("A MODERN APPROACH TO CREATIVES AND GROWTH") CENTERED WITH ZERO CROPPING */
+      .hero-text-container {
+        width: 100% !important;
+        max-width: 100vw !important;
+        padding: 0 18px !important;
+        text-align: center !important;
+        align-items: center !important;
+        box-sizing: border-box !important;
+      }
+      .hero-line-wrap {
+        width: 100% !important;
+        text-align: center !important;
+        justify-content: center !important;
+      }
+      .hero-line-wrap .kinetic-veil-wrap {
+        max-width: 100% !important;
+      }
+      .hero-line-wrap .kinetic-veil-text {
+        font-size: clamp(26px, 7.6vw, 42px) !important;
+        white-space: normal !important;
+        text-align: center !important;
+        line-height: 1.12 !important;
+      }
+
+      /* 3. OPTIMIZED POP-IN TRANSITION IMAGES ASPECT RATIO */
+      .project-zoom-card {
+        width: min(88vw, 420px) !important;
+        height: auto !important;
+        aspect-ratio: 16 / 10 !important;
+        max-height: 52vh !important;
+        border-radius: 18px !important;
+      }
+      .project-zoom-img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: center center !important;
+      }
+      .orange-card-headline {
+        font-size: clamp(22px, 6.2vw, 34px) !important;
+        padding: 0 18px !important;
+        text-align: center !important;
+      }
+
+      /* 4. "SERVICES" MASSIVE TITLE CLEANLY IN ONE SINGLE LINE */
+      .services-title-wrap {
+        padding: 28px 16px 16px 16px !important;
+        text-align: center !important;
+      }
+      .services-massive-title {
+        font-size: clamp(44px, 14.2vw, 76px) !important;
+        white-space: nowrap !important;
+        justify-content: center !important;
+        letter-spacing: -0.04em !important;
+        line-height: 1.0 !important;
+      }
+
+      /* 5. "OUR MAIN AREAS OF WORK" + SUBTITLE CENTERED + EXTREME-RIGHT FILTER ICON WITH DROPDOWN */
+      .services-areas-section {
+        padding: 0 16px !important;
+        gap: 24px !important;
+      }
+      .services-areas-sidebar,
+      .services-areas-sidebar-sticky,
+      .services-areas-intro {
+        width: 100% !important;
+        align-items: center !important;
+        text-align: center !important;
+        position: relative !important;
+      }
+      .services-areas-title-row {
+        position: relative !important;
+        width: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 0 48px !important;
+      }
+      .services-areas-heading {
+        text-align: center !important;
+        font-size: clamp(28px, 7.8vw, 40px) !important;
+        margin: 0 auto !important;
+      }
+      .services-areas-heading br {
+        display: none;
+      }
+      .services-areas-subtext {
+        text-align: center !important;
+        margin: 10px auto 0 auto !important;
+        max-width: 92% !important;
+        font-size: 14.5px !important;
+      }
+      .mobile-filter-icon-btn {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        background: #FFFFFF;
+        border: 1.5px solid rgba(17, 17, 17, 0.14);
+        color: #111111;
+        box-shadow: 0 6px 18px rgba(17, 17, 17, 0.08);
+        cursor: pointer;
+        z-index: 40;
+      }
+      .mobile-filter-icon-btn.is-open {
+        background: #FF6600;
+        border-color: #FF6600;
+        color: #FFFFFF;
+      }
+      .services-filter-nav {
+        display: none !important;
+        position: absolute !important;
+        top: 54px !important;
+        right: 0 !important;
+        width: 220px !important;
+        background: #FFFFFF !important;
+        border: 1.5px solid rgba(17, 17, 17, 0.12) !important;
+        border-radius: 16px !important;
+        padding: 8px !important;
+        box-shadow: 0 18px 44px rgba(17, 17, 17, 0.16) !important;
+        z-index: 60 !important;
+        flex-direction: column !important;
+        gap: 4px !important;
+        text-align: left !important;
+      }
+      .services-filter-nav.is-mobile-dropdown-open {
+        display: flex !important;
+      }
+
+      /* 6. SERVICE CARDS: 2 IN A ROW ON MOBILE */
+      .services-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+      }
+      .service-area-card {
+        min-height: 210px !important;
+        height: 210px !important;
+        border-radius: 16px !important;
+        margin-top: 0 !important;
+      }
+      .service-card-bottom {
+        padding: 12px !important;
+      }
+      .service-card-title {
+        font-size: 14.5px !important;
+        line-height: 1.15 !important;
+      }
+      .service-card-desc {
+        display: none !important;
+      }
+
+      /* 7. SERVICE DETAIL POPUP: CAROUSEL ON TOP, TITLE/SUBTITLE/BUTTONS BELOW, 100% SCROLLABLE! */
       .service-detail-stage {
-        padding: 78px 18px 28px 18px;
+        position: fixed !important;
+        inset: 0 !important;
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        touch-action: pan-y !important;
+        padding: 80px 18px 40px 18px !important;
+        align-items: flex-start !important;
+        justify-content: flex-start !important;
+      }
+      .service-detail-inner {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 22px !important;
+        width: 100% !important;
+        padding-bottom: 48px !important;
+      }
+      .service-detail-right {
+        order: -1 !important;
+        width: 100% !important;
+      }
+      .service-detail-left {
+        order: 2 !important;
+        width: 100% !important;
       }
       .service-detail-title {
         font-size: clamp(32px, 8.8vw, 48px);
@@ -3551,7 +3789,7 @@
         font-size: 14px;
       }
       .service-detail-carousel-viewport {
-        height: clamp(220px, 32vh, 300px);
+        height: clamp(220px, 34vh, 300px);
         border-radius: 16px;
       }
       .ascii-hand-wrap {
@@ -3565,6 +3803,19 @@
       .footer-container {
         grid-template-columns: 1fr !important;
         gap: 32px !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-brand-logo {
+        height: 48px !important;
+      }
+      .nav-brand-text {
+        font-size: 18.5px !important;
+      }
+      .btn-enquire {
+        padding: 5px 12px !important;
+        font-size: 15.6px !important;
       }
     }
 
@@ -3606,10 +3857,11 @@
 
     @media (max-width: 640px) {
       .services-areas-section {
-        padding: 0 24px;
+        padding: 0 16px;
       }
       .services-cards-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
       }
       .service-area-card:nth-child(2n),
       .service-area-card:nth-child(3n + 2) {
@@ -4132,9 +4384,16 @@
         <aside class="services-areas-sidebar">
           <div class="services-areas-sidebar-sticky">
             <div class="services-areas-intro">
-              <h2 class="services-areas-heading">
-                Our<br>main areas<br>of work
-              </h2>
+              <div class="services-areas-title-row">
+                <h2 class="services-areas-heading">
+                  Our<br>main areas<br>of work
+                </h2>
+                <button type="button" class="mobile-filter-icon-btn" id="mobileFilterToggleBtn" aria-label="Filter services" aria-expanded="false">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                  </svg>
+                </button>
+              </div>
               <p class="services-areas-subtext">
                 From strategy and design to delivery and support, we provide tailored services that help your business grow.
               </p>
@@ -5417,7 +5676,7 @@ Best regards,
 
       window.addEventListener('wheel', (e) => {
         if (document.body.classList.contains('menu-open') || document.body.classList.contains('detail-popup-open')) {
-          if (document.body.classList.contains('detail-popup-open')) e.preventDefault();
+          if (document.body.classList.contains('detail-popup-open') && window.innerWidth > 1100) e.preventDefault();
           return;
         }
 
@@ -6130,10 +6389,36 @@ Best regards,
           });
         }
 
+        const mobileFilterBtn = document.getElementById('mobileFilterToggleBtn');
+        const servicesFilterNav = document.getElementById('servicesFilterNav');
+
+        function closeMobileFilterDropdown() {
+          if (servicesFilterNav) servicesFilterNav.classList.remove('is-mobile-dropdown-open');
+          if (mobileFilterBtn) {
+            mobileFilterBtn.classList.remove('is-open');
+            mobileFilterBtn.setAttribute('aria-expanded', 'false');
+          }
+        }
+
+        if (mobileFilterBtn && servicesFilterNav) {
+          mobileFilterBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = servicesFilterNav.classList.toggle('is-mobile-dropdown-open');
+            mobileFilterBtn.classList.toggle('is-open', isOpen);
+            mobileFilterBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          });
+          document.addEventListener('click', (e) => {
+            if (!servicesFilterNav.contains(e.target) && !mobileFilterBtn.contains(e.target)) {
+              closeMobileFilterDropdown();
+            }
+          });
+        }
+
         filterBtns.forEach(btn => {
           btn.addEventListener('click', () => {
             const targetFilter = btn.getAttribute('data-filter') || 'all';
             applyServiceFilter(targetFilter);
+            closeMobileFilterDropdown();
           });
         });
       }
