@@ -1241,13 +1241,15 @@
       const easeZ = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
 
       if (isMobileMode) {
-        // Smartphone stands DEAD-CENTER horizontally at p=0 (0, PHONE_CENTER_Y), then aligns dead-on
-        // (PHONE_LENS_WORLD_X, PHONE_LENS_WORLD_Y) by zoomP = 0.32 (BEFORE the 50%/50% circular portal opens!)
-        const alignT = Math.max(0, Math.min(1, p / 0.32));
-        const alignEase = 1 - Math.pow(1 - alignT, 3);
+        // Phase-matched optical push: phone holds steady during initial zoom-in (p: 0 -> 0.06),
+        // then smoothly locks dead-on (PHONE_LENS_WORLD_X, PHONE_LENS_WORLD_Y) by p = 0.50 (BEFORE mobile circular portal opens!)
+        const zoomT = Math.max(0, Math.min(1, p / 0.88));
+        const zoomPush = 1 - Math.pow(1 - zoomT, 1.75);
+        const alignRaw = Math.max(0, Math.min(1, (p - 0.06) / 0.44));
+        const alignEase = alignRaw * alignRaw * (3 - 2 * alignRaw);
         const camX = PHONE_LENS_WORLD_X * alignEase;
         const camY = PHONE_CENTER_Y + (PHONE_LENS_WORLD_Y - PHONE_CENTER_Y) * alignEase;
-        const camZ = 7.8 + (0.20 - 7.8) * easeZ;
+        const camZ = 8.0 + (0.20 - 8.0) * zoomPush;
         camera.position.set(camX, camY, camZ);
         camera.lookAt(camX, camY, 0);
 
