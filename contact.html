@@ -7,13 +7,44 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
 
-  <title>Contact — Techuilla Agency | Let's Start a Conversation</title>
+  <title>Contact — Techuilla Agency | Start a Project or Book Consultation</title>
     <!-- Favicon -->
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <meta name="description" content="Start a conversation with Techuilla Agency. Creative technology, autonomous systems, conversion architecture, and high-impact digital experiences.">
+  <meta name="description" content="Start a conversation with Techuilla Agency. Enquire about custom web development, AI automations, 3D animations, video production, and Meta or Google Ads marketing.">
+  <meta name="keywords" content="Contact Techuilla Agency, hire web developer India, book AI automation consultation, request 3D animation quote, SaaS video production enquiry, Meta and Google Ads management" />
+  <meta name="author" content="Techuilla Agency" />
+  <meta name="robots" content="index, follow, max-snippet:-1" />
+  <link rel="canonical" href="https://yathaarthj03-blip.github.io/techuilla-agency/contact.html" />
+
+  <!-- Open Graph & Social SEO -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Techuilla Agency" />
+  <meta property="og:title" content="Contact Techuilla Agency — Let's Start a Conversation" />
+  <meta property="og:description" content="Tell us what you're building across web, AI automation, 3D animation, video, or paid growth — get a tailored project roadmap." />
+  <meta property="og:url" content="https://yathaarthj03-blip.github.io/techuilla-agency/contact.html" />
+  <meta property="og:image" content="https://yathaarthj03-blip.github.io/techuilla-agency/Techuilla_logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Contact Techuilla Agency" />
+  <meta name="twitter:description" content="Start a project enquiry with Techuilla Agency." />
+
+  <!-- Structured Data (JSON-LD ContactPage) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ContactPage",
+      "name": "Contact Techuilla Agency",
+      "url": "https://yathaarthj03-blip.github.io/techuilla-agency/contact.html",
+      "mainEntity": {
+        "@type": "Organization",
+        "name": "Techuilla Agency",
+        "email": "techuilla.co@gmail.com",
+        "telephone": "+91-7700014486"
+      }
+    }
+  </script>
 
   <!-- Google Fonts: Inter, Archivo, Space Grotesk -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2662,6 +2693,16 @@
         border-radius: 6px !important;
         border: 1.5px solid rgba(17, 17, 17, 0.18) !important;
       }
+      #fullscreen-menu {
+        height: 100dvh !important;
+      }
+      #fullscreen-menu .menu-body-split {
+        grid-template-columns: 1fr !important;
+      }
+      #fullscreen-menu .reel-carousel-container,
+      #fullscreen-menu .menu-reel-left-col {
+        display: none !important;
+      }
       #fullscreen-menu .menu-nav-right-col {
         padding: 12px 20px 76px 20px !important;
         align-items: center !important;
@@ -2714,8 +2755,11 @@
         display: none !important;
       }
       .contact-hero-intro {
-        padding-top: 72px;
-        padding-bottom: 6px;
+        padding-top: 76px;
+        padding-bottom: 4px;
+      }
+      .scroll-prompt-indicator {
+        display: none !important;
       }
       .contact-title {
         font-size: clamp(1.2rem, 5.2vw, 1.8rem);
@@ -2765,6 +2809,12 @@
         gap: 16px;
         align-items: flex-start;
       }
+    }
+
+    @media (max-width: 480px) {
+      .site-nav .nav-brand-logo { height: 42px !important; }
+      .site-nav .nav-brand-text { font-size: 17.5px !important; max-width: 96px !important; }
+      .site-nav .btn-enquire { height: 44px !important; padding: 0 13px !important; font-size: 16.5px !important; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -3038,7 +3088,7 @@
                 </a>
               </li>
               <li>
-                <a href="index.html#about" class="menu-nav-link" data-section="about">
+                <a href="about.html" class="menu-nav-link" data-section="about">
                   <span class="nav-text-wrap">
                     ABOUT
                     <svg class="nav-creative-strikethrough" viewBox="0 0 620 200" preserveAspectRatio="none" aria-hidden="true">
@@ -4176,13 +4226,12 @@ Best regards,
         });
 
         const totalStackH = laidOut.reduce((acc, it) => acc + it.fullH + 16, 0);
-        const visibleChatArea = Math.max(240, H - 140);
-        const maxScrollUp = Math.max(120, (totalStackH + H * 0.34) - (H - 36));
+        const maxScrollUp = Math.max(90, (totalStackH + H * 0.22) - (H - 36));
         const feedScrollY = easeInOutCubicMobChat(clampMobChat((chatCurrentP - 0.14) / 0.78, 0, 1)) * maxScrollUp;
 
-        // Top editorial prompt ("YOUR QUESTIONS / ANSWERED") gliding upward just like reference video
+        // Top editorial prompt ("YOUR QUESTIONS / ANSWERED") moved higher up cleanly
         const titleFont = clampMobChat(Math.round(W * 0.088), 28, 42);
-        const titleY = Math.round(H * 0.25) - feedScrollY * 1.15;
+        const titleY = Math.round(H * 0.14) - feedScrollY * 1.15;
         if (titleY > -90) {
           c.save();
           c.font = `900 ${titleFont}px Inter, sans-serif`;
@@ -4195,15 +4244,15 @@ Best regards,
         }
 
         const msgWindows = [
-          { start: 0.04, end: 0.18 },
-          { start: 0.16, end: 0.34 },
-          { start: 0.32, end: 0.46 },
-          { start: 0.44, end: 0.62 },
-          { start: 0.60, end: 0.74 },
-          { start: 0.72, end: 0.92 }
+          { start: 0.01, end: 0.15 },
+          { start: 0.13, end: 0.29 },
+          { start: 0.27, end: 0.43 },
+          { start: 0.41, end: 0.57 },
+          { start: 0.55, end: 0.71 },
+          { start: 0.69, end: 0.86 }
         ];
 
-        let cursorY = Math.round(H * 0.37) - feedScrollY;
+        let cursorY = Math.round(H * 0.25) - feedScrollY;
 
         laidOut.forEach((item, idx) => {
           const { msg, lines, fullW, fullH } = item;
@@ -4853,7 +4902,10 @@ Best regards,
         const trackHeight = rect.height - window.innerHeight;
         if (trackHeight <= 0) return;
 
-        chatTargetP = Math.max(0, Math.min(1, -rect.top / trackHeight));
+        // On mobile, begin animating conversation as soon as section enters top 50% of screen!
+        const startOffset = window.innerWidth <= 768 ? window.innerHeight * 0.50 : 0;
+        const totalRange = trackHeight + startOffset;
+        chatTargetP = Math.max(0, Math.min(1, (startOffset - rect.top) / totalRange));
         if (!chatRafId) {
           chatRafId = requestAnimationFrame(tickSmoothChat);
         }
