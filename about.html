@@ -2409,7 +2409,7 @@
         font-size: clamp(48px, 16vw, 84px) !important;
       }
       .craft-arc-card {
-        width: clamp(230px, 66vw, 310px) !important;
+        width: clamp(296px, 84vw, 380px) !important;
         box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45) !important;
       }
       .craft-arc-label {
@@ -3922,13 +3922,42 @@
         const isZooming = rawZoom > 0.001;
 
         if (isMobile) {
-          // MOBILE ZERO-LAG COMPOSITOR PATH (Eliminates 10,000px scaled GPU textures & SVG <mask> repaints -> ZERO white patches!)
-          if (maskCutoutPill) {
-            setSvgRect(maskCutoutPill, 0, 0, 0, 0, 0);
+          // MOBILE STUCK-TO-WINDOW COMPOSITOR PATH:
+          // Vector SVG bezel sits at zIndex 30 right around #cbgStationaryPage's exact pill aperture (cx, cy, cw, ch, rx)!
+          // Zero 4096px+ texture bloat (no white patches!) AND 100% locked to the airplane window surface (no separate square popup!).
+          if (maskCutoutPill) setSvgRect(maskCutoutPill, 0, 0, 0, 0, 0);
+          if (middleWindowBezelGroup) middleWindowBezelGroup.setAttribute('opacity', '0');
+
+          let mobBezelSvg = document.getElementById('approachMobileBezelSvg');
+          if (!mobBezelSvg && approachWallLayer && approachWallLayer.parentElement) {
+            const svgNS = 'http://www.w3.org/2000/svg';
+            mobBezelSvg = document.createElementNS(svgNS, 'svg');
+            mobBezelSvg.id = 'approachMobileBezelSvg';
+            mobBezelSvg.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:30;pointer-events:none;';
+            mobBezelSvg.setAttribute('viewBox', `0 0 ${winW} ${winH}`);
+            mobBezelSvg.innerHTML =
+              '<rect id="mobBezelShadow" fill="none" stroke="rgba(17,17,17,0.12)" />' +
+              '<rect id="mobBezelOuter" fill="none" stroke="#EDE6DC" />' +
+              '<rect id="mobBezelInner" fill="none" stroke="#D8CFC3" />' +
+              '<rect id="mobBezelAccent" fill="none" stroke="rgba(255,102,0,0.34)" />';
+            approachWallLayer.parentElement.appendChild(mobBezelSvg);
           }
-          if (middleWindowBezelGroup) {
-            middleWindowBezelGroup.setAttribute('opacity', '0');
+          if (mobBezelSvg) {
+            mobBezelSvg.setAttribute('viewBox', `0 0 ${winW} ${winH}`);
           }
+          const mobShadowRect = document.getElementById('mobBezelShadow');
+          const mobOuterRect = document.getElementById('mobBezelOuter');
+          const mobInnerRect = document.getElementById('mobBezelInner');
+          const mobAccentRect = document.getElementById('mobBezelAccent');
+
+          const baseInnerW = Math.max(10, baseWinMetrics.w - 20);
+          const baseInnerH = Math.max(10, baseWinMetrics.h - 20);
+          const straightH = Math.max(10, baseInnerH - baseInnerW);
+          const maxClearScale = Math.max((winW * 1.14) / baseInnerW, (winH * 1.14) / straightH) * 1.08;
+          const stageScale = 1.0 + Math.pow(zoomE, 1.65) * (maxClearScale - 1.0);
+          const cwZoom = baseInnerW * stageScale;
+          const chZoom = baseInnerH * stageScale;
+          const isBezelOffscreen = isZooming && (rawZoom >= 0.99 || (cwZoom > winW * 1.06 && (chZoom - cwZoom) > winH * 1.04));
 
           let midRevealScale = 0.86;
           let midRevealYPct = 118;
@@ -3940,12 +3969,9 @@
             if (idx === 2) middleRevealP = localP;
 
             if (idx === 2 && isZooming) {
-              const mobSc = Math.min(3.6, 1.0 + zoomE * 2.6);
-              const bezelOp = clamp(1 - (zoomE - 0.10) / 0.32, 0, 1);
-              pill.style.visibility = bezelOp > 0.01 ? 'visible' : 'hidden';
-              pill.style.transformOrigin = 'center center';
-              pill.style.transform = `translate3d(0, 0, 0) scale(${mobSc.toFixed(3)})`;
-              pill.style.opacity = bezelOp.toFixed(3);
+              // Hand off seamlessly to vector mobBezelSvg so bezel NEVER rasterizes a 4096px+ texture!
+              pill.style.visibility = 'hidden';
+              pill.style.opacity = '0';
               return;
             }
 
@@ -3978,52 +4004,61 @@
               cbgStationaryPage.style.opacity = '0';
               cbgStationaryPage.style.clipPath = 'inset(50% 50% 50% 50% round 999px)';
               cbgStationaryPage.style.webkitClipPath = 'inset(50% 50% 50% 50% round 999px)';
-            } else {
+              if (mobBezelSvg) mobBezelSvg.style.opacity = '0';
+            } else if (!isZooming) {
               cbgStationaryPage.style.zIndex = '28';
               cbgStationaryPage.style.opacity = clamp(middleRevealP * 3.0, 0, 1).toFixed(3);
-              const slotLeft = baseWinMetrics.x + 11;
-              const slotTop = baseWinMetrics.y + 11;
-              const slotRight = baseWinMetrics.x + baseWinMetrics.w - 11;
-              const slotBottom = baseWinMetrics.y + baseWinMetrics.h - 11;
-              const baseInnerW = Math.max(10, slotRight - slotLeft);
-              const baseInnerH = Math.max(10, slotBottom - slotTop);
-              if (!isZooming) {
-                const cwR = baseInnerW * midRevealScale;
-                const chR = baseInnerH * midRevealScale;
-                const shiftDownPx = Math.max(0, (midRevealYPct / 100) * baseWinMetrics.h);
-                const cxR = baseWinMetrics.centerX - cwR / 2;
-                const cyR = slotTop + shiftDownPx;
-                const clippedLeft = clamp(cxR, slotLeft, slotRight);
-                const clippedRight = clamp(cxR + cwR, slotLeft, slotRight);
-                const clippedTop = clamp(cyR, slotTop, slotBottom);
-                const clippedBottom = clamp(cyR + chR, slotTop, slotBottom);
-                const topPx = clamp(clippedTop, 0, winH);
-                const leftPx = clamp(clippedLeft, 0, winW);
-                const rightPx = clamp(winW - clippedRight, 0, winW);
-                const bottomPx = clamp(winH - clippedBottom, 0, winH);
-                const visW = Math.max(0, clippedRight - clippedLeft);
-                const visH = Math.max(0, clippedBottom - clippedTop);
-                const radPx = Math.min(visW, visH) * 0.5;
-                const str = `inset(${topPx.toFixed(1)}px ${rightPx.toFixed(1)}px ${bottomPx.toFixed(1)}px ${leftPx.toFixed(1)}px round ${radPx.toFixed(1)}px)`;
-                cbgStationaryPage.style.clipPath = str;
-                cbgStationaryPage.style.webkitClipPath = str;
-              } else if (zoomE >= 0.88) {
-                cbgStationaryPage.style.clipPath = 'none';
-                cbgStationaryPage.style.webkitClipPath = 'none';
-              } else {
-                const expP = easeInOutCubic(clamp(zoomE / 0.88, 0, 1));
-                const baseTop = clamp(slotTop, 0, winH);
-                const baseLeft = clamp(slotLeft, 0, winW);
-                const baseRight = clamp(winW - slotRight, 0, winW);
-                const baseBottom = clamp(winH - slotBottom, 0, winH);
-                const topPx = lerp(baseTop, 0, expP);
-                const rightPx = lerp(baseRight, 0, expP);
-                const bottomPx = lerp(baseBottom, 0, expP);
-                const leftPx = lerp(baseLeft, 0, expP);
-                const radPx = lerp(Math.min(baseInnerW, baseInnerH) * 0.5, 0, expP);
-                const str = `inset(${topPx.toFixed(1)}px ${rightPx.toFixed(1)}px ${bottomPx.toFixed(1)}px ${leftPx.toFixed(1)}px round ${radPx.toFixed(1)}px)`;
-                cbgStationaryPage.style.clipPath = str;
-                cbgStationaryPage.style.webkitClipPath = str;
+              if (mobBezelSvg) mobBezelSvg.style.opacity = '0';
+              const slotLeft = baseWinMetrics.x + 10;
+              const slotTop = baseWinMetrics.y + 10;
+              const slotRight = baseWinMetrics.x + baseWinMetrics.w - 10;
+              const slotBottom = baseWinMetrics.y + baseWinMetrics.h - 10;
+              const cwR = Math.max(10, slotRight - slotLeft) * midRevealScale;
+              const chR = Math.max(10, slotBottom - slotTop) * midRevealScale;
+              const shiftDownPx = Math.max(0, (midRevealYPct / 100) * baseWinMetrics.h);
+              const cxR = baseWinMetrics.centerX - cwR / 2;
+              const cyR = slotTop + shiftDownPx;
+              const clippedLeft = clamp(cxR, slotLeft, slotRight);
+              const clippedRight = clamp(cxR + cwR, slotLeft, slotRight);
+              const clippedTop = clamp(cyR, slotTop, slotBottom);
+              const clippedBottom = clamp(cyR + chR, slotTop, slotBottom);
+              const topPx = clamp(clippedTop, 0, winH);
+              const leftPx = clamp(clippedLeft, 0, winW);
+              const rightPx = clamp(winW - clippedRight, 0, winW);
+              const bottomPx = clamp(winH - clippedBottom, 0, winH);
+              const radPx = Math.min(Math.max(0, clippedRight - clippedLeft), Math.max(0, clippedBottom - clippedTop)) * 0.5;
+              const str = `inset(${topPx.toFixed(1)}px ${rightPx.toFixed(1)}px ${bottomPx.toFixed(1)}px ${leftPx.toFixed(1)}px round ${radPx.toFixed(1)}px)`;
+              cbgStationaryPage.style.clipPath = str;
+              cbgStationaryPage.style.webkitClipPath = str;
+            } else if (isBezelOffscreen) {
+              cbgStationaryPage.style.zIndex = '28';
+              cbgStationaryPage.style.opacity = '1';
+              cbgStationaryPage.style.clipPath = 'none';
+              cbgStationaryPage.style.webkitClipPath = 'none';
+              if (mobBezelSvg) mobBezelSvg.style.opacity = '0';
+            } else {
+              cbgStationaryPage.style.zIndex = '28';
+              cbgStationaryPage.style.opacity = '1';
+              const cx = baseWinMetrics.centerX - cwZoom / 2;
+              const cy = baseWinMetrics.centerY - chZoom / 2;
+              const rxPill = Math.min(cwZoom, chZoom) * 0.5;
+              const topPx = Math.max(0, cy);
+              const leftPx = Math.max(0, cx);
+              const rightPx = Math.max(0, winW - (cx + cwZoom));
+              const bottomPx = Math.max(0, winH - (cy + chZoom));
+              // True pill geometry along viewport top/bottom clip (never forces a square corner as cap exits screen!)
+              const radVis = cy >= 0 ? rxPill : Math.max(0, rxPill + cy);
+              const str = `inset(${topPx.toFixed(1)}px ${rightPx.toFixed(1)}px ${bottomPx.toFixed(1)}px ${leftPx.toFixed(1)}px round ${radVis.toFixed(1)}px)`;
+              cbgStationaryPage.style.clipPath = str;
+              cbgStationaryPage.style.webkitClipPath = str;
+
+              if (mobBezelSvg) {
+                mobBezelSvg.style.opacity = '1';
+                const sw = 10 + Math.min(18, zoomE * 18);
+                setSvgRect(mobShadowRect, cx - sw * 0.4, cy - sw * 0.4, cwZoom + sw * 0.8, chZoom + sw * 0.8, rxPill + sw * 0.4, sw * 1.45);
+                setSvgRect(mobOuterRect, cx - sw * 0.35, cy - sw * 0.35, cwZoom + sw * 0.7, chZoom + sw * 0.7, rxPill + sw * 0.35, sw);
+                setSvgRect(mobInnerRect, cx - 2, cy - 2, cwZoom + 4, chZoom + 4, rxPill + 2, Math.max(3, sw * 0.35));
+                setSvgRect(mobAccentRect, cx - sw * 0.85, cy - sw * 0.85, cwZoom + sw * 1.7, chZoom + sw * 1.7, rxPill + sw * 0.85, 2.5);
               }
             }
           }
@@ -4056,6 +4091,8 @@
         }
 
         // Desktop/Laptop Original 100% Untouched Path
+        const mobBezelSvgDesk = document.getElementById('approachMobileBezelSvg');
+        if (mobBezelSvgDesk) mobBezelSvgDesk.style.opacity = '0';
         if (cbgStationaryPage) {
           cbgStationaryPage.style.zIndex = '';
           cbgStationaryPage.style.opacity = '';
@@ -4382,7 +4419,7 @@
         if (isMob) {
           // MOBILE 60FPS GALLERY PATH: Flat composited arc (zero preserve-3d layer thrash + idle-only video playback!)
           let centerVidToPlay = null;
-          const xStep = clamp(winW * 0.72, 235, 340);
+          const xStep = clamp(winW * 0.88, 305, 410);
           if (window.__mobCraftVidTimer) {
             clearTimeout(window.__mobCraftVidTimer);
             window.__mobCraftVidTimer = null;
@@ -4798,24 +4835,22 @@
           const lp = localPs[i];
           const pathEl = founderArchPaths[i];
           if (isMobFounder) {
-            // MOBILE 60FPS FOUNDER REVEAL: Pure GPU translate3d upward reveal + subtle rounded top edge (ZERO SVG clipPath tessellation!)
-            if (founderPanelClipMode[i] !== 'none') {
-              founderPanelClipMode[i] = 'none';
-              panel.style.clipPath = 'none';
-              panel.style.webkitClipPath = 'none';
-            }
+            // MOBILE EXACT UPWARD ARCH DISSOLVE (60fps Native CSS Ellipse Clip — identical arch curve, zero SVG re-tessellation!)
+            founderPanelClipMode[i] = 'ellipse';
+            panel.style.borderTopLeftRadius = '0px';
+            panel.style.borderTopRightRadius = '0px';
             if (lp >= 0.999) {
               panel.style.opacity = '1';
-              panel.style.borderTopLeftRadius = '0px';
-              panel.style.borderTopRightRadius = '0px';
-              founderPanelSlideYPct[i] = 0;
+              panel.style.clipPath = 'none';
+              panel.style.webkitClipPath = 'none';
             } else {
-              const smoothP = lerp(lp, easeInOutCubic(lp), 0.25);
-              const curvePx = Math.round(28 * Math.sin(lp * Math.PI));
+              const smoothP = lerp(lp, easeInOutCubic(lp), 0.22);
+              const apexPct = lerp(104, -14, smoothP);
+              const cyPct = apexPct + 115;
+              const ell = `ellipse(140% 115% at 50% ${cyPct.toFixed(2)}%)`;
               panel.style.opacity = clamp(lp * 4.5, 0, 1).toFixed(3);
-              panel.style.borderTopLeftRadius = `50% ${curvePx}px`;
-              panel.style.borderTopRightRadius = `50% ${curvePx}px`;
-              founderPanelSlideYPct[i] = lerp(102, 0, smoothP);
+              panel.style.clipPath = ell;
+              panel.style.webkitClipPath = ell;
             }
             if (founderPhotos[i] && founderPhotos[i].style.transform !== 'none') {
               founderPhotos[i].style.transform = 'none';

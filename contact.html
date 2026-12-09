@@ -1334,6 +1334,10 @@
       cursor: grabbing;
     }
 
+    .mobile-chat-canvas {
+      display: none;
+    }
+
     /* Center Orange CTA Button Over Laptop Screen (Pops Up After Last Message When Scrolling Down) */
     .laptop-screen-cta-overlay {
       position: absolute;
@@ -1940,28 +1944,41 @@
 
     @media (max-width: 768px) {
       .branching-tree-container {
-        transform: translate(-50%, -50%) scale(0.85);
+        transform: translate(-50%, -50%) scale(0.88);
       }
       .branching-tree-container.is-open {
-        transform: translate(-50%, -50%) scale(0.90);
+        transform: translate(-50%, -50%) scale(0.92);
+      }
+      .branch-bubble {
+        width: 110px !important;
+        height: 110px !important;
+        margin-left: -11px !important;
+        margin-top: -11px !important;
+      }
+      .bubble-num {
+        font-size: 13px !important;
+      }
+      .bubble-text {
+        font-size: 13px !important;
+        line-height: 1.18 !important;
       }
     }
 
     @media (max-width: 600px) {
       .branching-tree-container {
-        transform: translate(-50%, -50%) scale(0.68) !important;
+        transform: translate(-50%, -50%) scale(0.72) !important;
       }
       .branching-tree-container.is-open {
-        transform: translate(-50%, -50%) scale(0.74) !important;
+        transform: translate(-50%, -50%) scale(0.78) !important;
       }
     }
 
     @media (max-width: 440px) {
       .branching-tree-container {
-        transform: translate(-50%, -50%) scale(0.54) !important;
+        transform: translate(-50%, -50%) scale(0.60) !important;
       }
       .branching-tree-container.is-open {
-        transform: translate(-50%, -50%) scale(0.58) !important;
+        transform: translate(-50%, -50%) scale(0.64) !important;
       }
     }
 
@@ -2703,8 +2720,33 @@
       .contact-title {
         font-size: clamp(1.2rem, 5.2vw, 1.8rem);
       }
+      /* MOBILE-ONLY PURE SCROLL CHAT (Zero 3D Laptop, Zero Containers, Zero CTA Button Between Chat & Form) */
+      .laptop-3d-stage,
+      .conversation-progress-bar,
+      .scroll-hint-bar,
+      .laptop-screen-cta-overlay {
+        display: none !important;
+      }
+      .laptop-scroll-track,
+      .laptop-scroll-track.is-static {
+        height: 290dvh !important;
+      }
+      .laptop-sticky-viewport {
+        height: 100dvh !important;
+        overflow: hidden !important;
+        background: transparent !important;
+      }
+      .mobile-chat-canvas {
+        display: block !important;
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        pointer-events: none !important;
+        z-index: 8 !important;
+      }
       .contact-form-section {
-        padding: 48px 16px 64px 16px;
+        padding: 28px 16px 64px 16px;
       }
       .contact-form-wrapper {
         padding: 24px 18px;
@@ -3082,8 +3124,10 @@
     <!-- Section 2: Pinned 3D Laptop Conversation Experience -->
     <section class="laptop-scroll-track" id="laptopScrollTrack" aria-label="Interactive 3D Laptop Conversation">
       <div class="laptop-sticky-viewport" id="laptopStickyViewport">
-        <!-- 3D Three.js WebGL Stage (Renders LowPolyLaptop) -->
+        <!-- 3D Three.js WebGL Stage (Desktop > 768px) -->
         <div class="laptop-3d-stage" id="laptop3dStage"></div>
+        <!-- Mobile Native Scroll Chat Stage (<= 768px Only) -->
+        <canvas class="mobile-chat-canvas" id="mobileChatCanvas" aria-hidden="true"></canvas>
 
         <!-- Progress Step Dots -->
         <div class="conversation-progress-bar" id="conversationProgressBar" aria-hidden="true">
@@ -4066,8 +4110,188 @@ Best regards,
         return currentY;
       }
 
+      const mobileChatCanvas = document.getElementById('mobileChatCanvas');
+      const mobileChatCtx = mobileChatCanvas ? mobileChatCanvas.getContext('2d') : null;
+      let lastMobCanvasW = 0, lastMobCanvasH = 0, lastMobCanvasDpr = 1;
+
+      function easeOutCubicMobChat(x) { return 1 - Math.pow(1 - x, 3); }
+      function easeInOutCubicMobChat(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+      function clampMobChat(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+      function wrapMeasureLines(c, text, maxWidth) {
+        const words = text.split(' ');
+        const lines = [];
+        let line = '';
+        for (let i = 0; i < words.length; i++) {
+          const test = line + words[i] + ' ';
+          if (c.measureText(test.trim()).width > maxWidth && i > 0) {
+            lines.push(line.trim());
+            line = words[i] + ' ';
+          } else {
+            line = test;
+          }
+        }
+        if (line.trim()) lines.push(line.trim());
+        return lines;
+      }
+
+      // Clean native scroll chat for mobile (<= 768px ONLY): matches reference video dot -> bubble expand -> sharp text directly on page background
+      function renderMobileChatScreen(timestamp) {
+        if (!mobileChatCanvas || !mobileChatCtx || window.innerWidth > 768) return;
+        const rect = mobileChatCanvas.getBoundingClientRect();
+        const W = Math.max(300, Math.round(rect.width || window.innerWidth));
+        const H = Math.max(460, Math.round(rect.height || window.innerHeight));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        if (W !== lastMobCanvasW || H !== lastMobCanvasH || dpr !== lastMobCanvasDpr) {
+          lastMobCanvasW = W;
+          lastMobCanvasH = H;
+          lastMobCanvasDpr = dpr;
+          mobileChatCanvas.width = Math.round(W * dpr);
+          mobileChatCanvas.height = Math.round(H * dpr);
+        }
+
+        const c = mobileChatCtx;
+        const now = timestamp || performance.now();
+        c.save();
+        c.scale(dpr, dpr);
+        c.clearRect(0, 0, W, H);
+
+        const padX = clampMobChat(Math.round(W * 0.05), 14, 24);
+        const fontSize = clampMobChat(Math.round(W * 0.039), 14, 16.5);
+        const lineH = Math.round(fontSize * 1.40);
+        const bubblePadX = 16;
+        const bubblePadY = 13;
+        const maxBubbleW = Math.min(W - padX * 2 - 22, Math.round(W * 0.80));
+
+        // Pre-measure every bubble so all 6 scroll cleanly upward from natural upper placement
+        c.font = `600 ${fontSize}px Inter, sans-serif`;
+        const laidOut = CONVERSATION_DATA.map((msg) => {
+          const lines = wrapMeasureLines(c, msg.text, maxBubbleW - bubblePadX * 2);
+          let maxLineW = 0;
+          lines.forEach(l => { maxLineW = Math.max(maxLineW, c.measureText(l).width); });
+          const fullW = Math.min(maxBubbleW, Math.max(120, Math.ceil(maxLineW) + bubblePadX * 2));
+          const fullH = lines.length * lineH + bubblePadY * 2;
+          return { msg, lines, fullW, fullH };
+        });
+
+        const totalStackH = laidOut.reduce((acc, it) => acc + it.fullH + 16, 0);
+        const visibleChatArea = Math.max(240, H - 140);
+        const maxScrollUp = Math.max(120, (totalStackH + H * 0.34) - (H - 36));
+        const feedScrollY = easeInOutCubicMobChat(clampMobChat((chatCurrentP - 0.14) / 0.78, 0, 1)) * maxScrollUp;
+
+        // Top editorial prompt ("YOUR QUESTIONS / ANSWERED") gliding upward just like reference video
+        const titleFont = clampMobChat(Math.round(W * 0.088), 28, 42);
+        const titleY = Math.round(H * 0.25) - feedScrollY * 1.15;
+        if (titleY > -90) {
+          c.save();
+          c.font = `900 ${titleFont}px Inter, sans-serif`;
+          c.textAlign = 'center';
+          c.fillStyle = '#111111';
+          c.fillText('YOUR QUESTIONS', W / 2, titleY);
+          c.fillStyle = '#FF6600';
+          c.fillText('ANSWERED', W / 2, titleY + Math.round(titleFont * 1.05));
+          c.restore();
+        }
+
+        const msgWindows = [
+          { start: 0.04, end: 0.18 },
+          { start: 0.16, end: 0.34 },
+          { start: 0.32, end: 0.46 },
+          { start: 0.44, end: 0.62 },
+          { start: 0.60, end: 0.74 },
+          { start: 0.72, end: 0.92 }
+        ];
+
+        let cursorY = Math.round(H * 0.37) - feedScrollY;
+
+        laidOut.forEach((item, idx) => {
+          const { msg, lines, fullW, fullH } = item;
+          const win = msgWindows[idx];
+          const localT = clampMobChat((chatCurrentP - win.start) / (win.end - win.start), 0, 1);
+          const slotY = cursorY;
+          cursorY += fullH + 16;
+
+          if (localT <= 0.005 || slotY > H + 30 || (slotY + fullH) < 58) return;
+
+          const isIncoming = msg.type === 'incoming';
+          const dotPop = easeOutCubicMobChat(clampMobChat(localT / 0.28, 0, 1));
+          const expandT = easeInOutCubicMobChat(clampMobChat((localT - 0.26) / 0.42, 0, 1));
+          const textT = easeOutCubicMobChat(clampMobChat((localT - 0.58) / 0.42, 0, 1));
+
+          const dotSize = 42;
+          const curW = (dotSize + (fullW - dotSize) * expandT) * (0.45 + 0.55 * dotPop);
+          const curH = (dotSize + (fullH - dotSize) * expandT) * (0.45 + 0.55 * dotPop);
+          const curRadius = (curH / 2) * (1 - expandT) + 18 * expandT;
+
+          const bubbleX = isIncoming ? padX : (W - padX - curW);
+          const bubbleY = slotY + (1 - dotPop) * 16;
+
+          c.save();
+          // Fade softly only right beneath sticky navbar top edge
+          const topFade = clampMobChat((bubbleY - 62) / 38, 0, 1);
+          c.globalAlpha = clampMobChat(dotPop * 1.4, 0, 1) * topFade;
+
+          if (isIncoming) {
+            c.shadowColor = 'rgba(0, 0, 0, 0.07)';
+            c.shadowBlur = 12;
+            c.shadowOffsetY = 3;
+            c.fillStyle = '#FFFFFF';
+            drawRoundedRect(c, bubbleX, bubbleY, curW, curH, curRadius);
+            c.shadowColor = 'transparent';
+            c.strokeStyle = 'rgba(0, 0, 0, 0.11)';
+            c.lineWidth = 1.25;
+            c.stroke();
+          } else {
+            c.shadowColor = 'rgba(255, 102, 0, 0.22)';
+            c.shadowBlur = 14;
+            c.shadowOffsetY = 4;
+            c.fillStyle = '#FF6600';
+            drawRoundedRect(c, bubbleX, bubbleY, curW, curH, curRadius);
+            c.shadowColor = 'transparent';
+          }
+
+          // Typing indicator dots (•••)
+          const dotsAlpha = clampMobChat(dotPop * (1 - expandT * 2.2), 0, 1) * topFade;
+          if (dotsAlpha > 0.02) {
+            c.save();
+            c.globalAlpha = dotsAlpha;
+            c.fillStyle = isIncoming ? '#55555E' : '#111111';
+            const dcx = bubbleX + curW / 2;
+            const dcy = bubbleY + curH / 2;
+            [-8, 0, 8].forEach((ox, dIdx) => {
+              const bounce = Math.sin(now * 0.008 + dIdx * 0.9) * 2.4;
+              c.beginPath();
+              c.arc(dcx + ox, dcy + bounce, 2.8, 0, Math.PI * 2);
+              c.fill();
+            });
+            c.restore();
+          }
+
+          // Crisp text reveal
+          if (textT > 0.02 && expandT > 0.55) {
+            c.save();
+            c.globalAlpha = textT * topFade;
+            c.fillStyle = isIncoming ? '#111111' : '#0B0B0B';
+            c.font = `600 ${fontSize}px Inter, sans-serif`;
+            lines.forEach((line, li) => {
+              c.fillText(line, bubbleX + bubblePadX, bubbleY + bubblePadY + fontSize - 2 + li * lineH);
+            });
+            c.restore();
+          }
+
+          c.restore();
+        });
+
+        c.restore();
+      }
+
       // Render the conversation onto the creamish screen
       function renderChatScreen(timestamp) {
+        if (window.innerWidth <= 768) {
+          renderMobileChatScreen(timestamp);
+          return;
+        }
         const now = timestamp || performance.now();
         const W = chatCanvas.width;
         const H = chatCanvas.height;
@@ -4280,7 +4504,7 @@ Best regards,
       let dragStartX = 0, dragStartY = 0;
 
       function init3DLaptop() {
-        if (!stageContainer || typeof THREE === 'undefined') return;
+        if (!stageContainer || typeof THREE === 'undefined' || window.innerWidth <= 768) return;
 
         const W = stageContainer.clientWidth || window.innerWidth;
         const H = stageContainer.clientHeight || window.innerHeight;
@@ -4592,7 +4816,7 @@ Best regards,
       function makeLaptopStatic() {
         // Keep bidirectional smooth scrubbing enabled so scrolling back up replays cleanly!
         chatTargetP = 1;
-        if (laptopCtaOverlay) laptopCtaOverlay.classList.add('is-active');
+        if (laptopCtaOverlay && window.innerWidth > 768) laptopCtaOverlay.classList.add('is-active');
       }
 
       function syncChatDots(p) {
@@ -4604,7 +4828,7 @@ Best regards,
           if (dot) dot.classList.toggle('is-active', i < count);
         }
         if (laptopCtaOverlay) {
-          laptopCtaOverlay.classList.toggle('is-active', p >= 0.90);
+          laptopCtaOverlay.classList.toggle('is-active', window.innerWidth > 768 && p >= 0.90);
         }
       }
 
@@ -4617,7 +4841,7 @@ Best regards,
           chatRafId = null;
           return;
         }
-        chatCurrentP += diff * 0.11;
+        chatCurrentP += diff * (window.innerWidth <= 768 ? 0.32 : 0.11);
         syncChatDots(chatCurrentP);
         renderChatScreen(performance.now());
         chatRafId = requestAnimationFrame(tickSmoothChat);
@@ -4643,7 +4867,13 @@ Best regards,
       };
 
       window.addEventListener('scroll', updateConversationProgress, { passive: true });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 768 && !scene) init3DLaptop();
+        renderChatScreen(performance.now());
+        updateConversationProgress();
+      }, { passive: true });
       updateConversationProgress();
+      renderChatScreen(performance.now());
 
       function scrollToContactForm() {
         const formTarget = document.getElementById('contact-form');
