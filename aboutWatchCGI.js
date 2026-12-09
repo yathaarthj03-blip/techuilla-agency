@@ -496,13 +496,14 @@
   window.initAboutWatchCGI = function (canvasEl) {
     if (!canvasEl || typeof THREE === 'undefined') return null;
 
+    const isMobileViewport = window.innerWidth <= 768;
     const renderer = new THREE.WebGLRenderer({
       canvas: canvasEl,
-      antialias: true,
+      antialias: !isMobileViewport,
       alpha: false,
       powerPreference: 'high-performance'
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobileViewport ? 1.35 : 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.06;
     renderer.shadowMap.enabled = true;
@@ -531,8 +532,8 @@
     const keyLight = new THREE.DirectionalLight(0xfffaf2, 1.85);
     keyLight.position.set(-2.6, 3.8, 5.2);
     keyLight.castShadow = true;
-    keyLight.shadow.mapSize.width = 1024;
-    keyLight.shadow.mapSize.height = 1024;
+    keyLight.shadow.mapSize.width = isMobileViewport ? 512 : 1024;
+    keyLight.shadow.mapSize.height = isMobileViewport ? 512 : 1024;
     keyLight.shadow.camera.near = 1;
     keyLight.shadow.camera.far = 14;
     keyLight.shadow.camera.left = -2.6;

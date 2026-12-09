@@ -4601,21 +4601,35 @@ input, textarea, [contenteditable="true"] {
         max-width: 100vw;
       }
 
-      /* 1. MOBILE NAVBAR: +50% Logo & Brand Name, Enquire Button (+10% Font & Exact Menu Button Height) */
-      .nav-inner {
-        padding: 10px 16px !important;
+      /* 1. MOBILE NAVBAR: Exact Screenshot Match (Logo + 2-Line Techuilla/Agency + Enquire Pill + Bordered Menu) */
+      .site-nav { padding: 0 !important; background: transparent !important; }
+      .site-nav .nav-inner {
+        padding: 10px 14px !important;
+        min-height: 68px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
       }
-      .nav-brand {
-        gap: 8px !important;
+      .site-nav .nav-brand {
+        gap: 9px !important;
+        display: inline-flex !important;
+        align-items: center !important;
       }
-      .nav-brand-logo {
-        height: 56px !important;
+      .site-nav .nav-brand-logo {
+        height: 46px !important;
+        width: auto !important;
       }
-      .nav-brand-text {
-        font-size: 21px !important;
+      .site-nav .nav-brand-text {
+        font-size: 19px !important;
+        font-weight: 800 !important;
+        line-height: 1.03 !important;
+        letter-spacing: -0.025em !important;
+        max-width: 102px !important;
+        white-space: normal !important;
+        display: inline-block !important;
       }
       body.menu-open .site-nav .nav-brand-text {
-        color: #FF6600 !important;
+        color: #111111 !important;
         opacity: 1 !important;
         visibility: visible !important;
       }
@@ -4624,19 +4638,32 @@ input, textarea, [contenteditable="true"] {
         opacity: 1 !important;
         visibility: visible !important;
       }
-      .btn-enquire {
-        padding: 0 16px !important;
+      .site-nav .btn-enquire {
+        padding: 0 14px !important;
         min-height: 44px !important;
         height: 44px !important;
         line-height: 1 !important;
-        font-size: 18.5px !important;
+        font-size: 17px !important;
+        font-weight: 700 !important;
+        color: #FFFFFF !important;
+        background: #FF6600 !important;
+        border-color: #FF6600 !important;
+        border-radius: 7px !important;
         display: inline-flex !important;
         align-items: center !important;
+        justify-content: center !important;
         gap: 6px !important;
       }
-      .btn-menu {
+      .site-nav .btn-enquire svg {
+        stroke: #FFFFFF !important;
+      }
+      .site-nav .btn-menu {
         width: 44px !important;
         height: 44px !important;
+        min-width: 44px !important;
+        min-height: 44px !important;
+        border-radius: 6px !important;
+        border: 1.5px solid rgba(17, 17, 17, 0.18) !important;
       }
 
       /* 1A. MOBILE FULLSCREEN NAVPANEL: Centered Options (+15% Font) + Clean Non-Wrapping Social Links (+15% Font) */
@@ -5069,15 +5096,17 @@ input, textarea, [contenteditable="true"] {
     }
 
     @media (max-width: 480px) {
-      .nav-brand-logo {
-        height: 48px !important;
+      .site-nav .nav-brand-logo {
+        height: 42px !important;
       }
-      .nav-brand-text {
-        font-size: 18.5px !important;
+      .site-nav .nav-brand-text {
+        font-size: 17.5px !important;
+        max-width: 96px !important;
       }
-      .btn-enquire {
-        padding: 5px 12px !important;
-        font-size: 15.6px !important;
+      .site-nav .btn-enquire {
+        padding: 0 13px !important;
+        height: 44px !important;
+        font-size: 16.5px !important;
       }
       .flow-steps-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;

@@ -2239,47 +2239,91 @@
 
     @media (max-width: 768px) {
       html, body {
-        overflow-x: clip;
+        overflow-x: clip !important;
+        overflow-y: visible !important;
         max-width: 100vw;
       }
-      .nav-inner { padding: 10px 16px !important; }
-      .nav-brand { gap: 8px !important; }
-      .nav-brand-logo { height: 56px !important; }
-      .nav-brand-text { font-size: 21px !important; }
-      body.menu-open .site-nav .nav-brand-text { color: #FF6600 !important; opacity: 1 !important; visibility: visible !important; }
-      body.menu-open .site-nav .nav-brand-logo { filter: none !important; opacity: 1 !important; visibility: visible !important; }
-      .btn-enquire {
-        padding: 0 16px !important;
-        min-height: 44px !important;
-        height: 44px !important;
-        line-height: 1 !important;
-        font-size: 18.5px !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        gap: 6px !important;
+      /* 1. MOBILE LAG ELIMINATION: Drop GPU-bloating will-change & sticky track overhead on mobile */
+      .orange-veil-bar,
+      .orange-veil-content,
+      .hero-drop-card,
+      .hero-center-morph-card img,
+      .hero-word {
+        will-change: auto !important;
       }
-      .btn-menu { width: 44px !important; height: 44px !important; }
-      .menu-nav-right-col { padding: 84px 20px 32px 20px !important; align-items: center !important; justify-content: center !important; width: 100% !important; }
-      .menu-nav-link { font-size: clamp(32px, 9.4vw, 48px) !important; justify-content: center !important; }
-      .menu-socials-row { display: flex !important; flex-wrap: wrap !important; justify-content: center !important; gap: 10px 14px !important; }
-      .menu-channel-item { white-space: nowrap !important; font-size: 13.8px !important; }
-      .menu-channel-sep { display: none !important; }
+      .about-hero-track {
+        height: 290vh !important;
+      }
+      .philosophy-scatter-track {
+        height: 210vh !important;
+      }
+      .approach-scroll-track {
+        height: 390vh !important;
+      }
+      .camera-section-track {
+        height: 760vh !important;
+      }
+      .watch-section-track {
+        height: 640vh !important;
+      }
+      .founder-section-track {
+        height: 760vh !important;
+      }
       .hero-word,
       .founder-closing-word {
-        font-size: clamp(30px, 8.6vw, 56px);
+        font-size: clamp(28px, 8.2vw, 48px);
       }
       .hero-cards-band {
-        padding: 0 10px;
-        gap: 6px;
-        top: 78px;
+        display: none !important;
       }
-      .hero-drop-card-title { font-size: 10px; }
-      .hero-drop-card-tag { font-size: 8px; }
+      /* 4 & 5. REDUCED SECTION GAPS (-40% Hero -> Manifesto & -40% Manifesto -> Our Philosophy) */
       .about-manifesto-section {
-        padding: 72px 20px;
+        padding: 46px 20px !important;
       }
       .about-manifesto-text {
-        font-size: clamp(24px, 6.4vw, 40px);
+        font-size: clamp(22px, 5.9vw, 36px) !important;
+        line-height: 1.22 !important;
+      }
+      /* 6. REDUCED GAP OUR PHILOSOPHY -> "We believe in..." (-25%+) + 4 CORNER CARDS CLEAR OF TEXT */
+      .philosophy-title-section {
+        padding: 44px 20px 14px 20px !important;
+      }
+      .philosophy-main-title {
+        font-size: clamp(32px, 9.2vw, 52px) !important;
+      }
+      .philosophy-center-copy {
+        max-width: 86vw !important;
+        padding: 0 12px !important;
+      }
+      .philosophy-center-headline {
+        font-size: clamp(24px, 6.6vw, 34px) !important;
+        margin-bottom: 12px !important;
+      }
+      .philosophy-center-desc {
+        font-size: 13.5px !important;
+        line-height: 1.52 !important;
+      }
+      .philosophy-throw-card {
+        width: clamp(88px, 24vw, 118px) !important;
+        border-radius: 10px !important;
+      }
+      /* 7. CREATE · BUILD · GROW FITTED COMFORTABLY INSIDE MOBILE FRAME (ZERO CROPPING) */
+      .cbg-stationary-page {
+        padding: 0 14px !important;
+      }
+      .cbg-headline {
+        font-size: clamp(22px, 6.3vw, 34px) !important;
+        gap: 8px !important;
+        letter-spacing: -0.03em !important;
+        margin-bottom: 16px !important;
+      }
+      .cbg-dot {
+        width: 7px !important;
+        height: 7px !important;
+      }
+      .cbg-statement {
+        font-size: clamp(14.5px, 3.8vw, 19px) !important;
+        padding: 0 10px !important;
       }
       .approach-pills-stage {
         width: 96vw;
@@ -2299,10 +2343,6 @@
       }
       .pill-vertical-word.is-long-word {
         font-size: clamp(10px, 2.6vw, 15px);
-      }
-      .cbg-statement {
-        font-size: clamp(15px, 3.8vw, 20px);
-        padding: 0 18px;
       }
       .cam-text-tl,
       .cam-text-br,
@@ -2371,15 +2411,34 @@
         padding: 15px 26px;
         font-size: 13.5px;
       }
+
+      /* UNIFIED SCREENSHOT-MATCHED MOBILE NAVBAR & NAVPANEL */
+      .site-nav { padding: 0 !important; background: transparent !important; }
+      .site-nav .nav-inner { padding: 10px 14px !important; min-height: 68px !important; display: flex !important; align-items: center !important; justify-content: space-between !important; }
+      .site-nav .nav-brand { gap: 9px !important; display: inline-flex !important; align-items: center !important; }
+      .site-nav .nav-brand-logo { height: 46px !important; width: auto !important; }
+      .site-nav .nav-brand-text { font-family: var(--font-sans, "Inter", sans-serif) !important; font-size: 19px !important; font-weight: 800 !important; line-height: 1.03 !important; letter-spacing: -0.025em !important; max-width: 102px !important; white-space: normal !important; display: inline-block !important; }
+      body.menu-open .site-nav .nav-brand-text { color: #111111 !important; opacity: 1 !important; visibility: visible !important; }
+      body.menu-open .site-nav .nav-brand-logo { filter: none !important; opacity: 1 !important; visibility: visible !important; }
+      .site-nav .nav-actions { display: inline-flex !important; align-items: center !important; gap: 10px !important; }
+      .site-nav .btn-enquire { padding: 0 14px !important; min-height: 44px !important; height: 44px !important; line-height: 1 !important; font-size: 17px !important; font-weight: 700 !important; color: #FFFFFF !important; background: #FF6600 !important; border-color: #FF6600 !important; border-radius: 7px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 6px !important; }
+      .site-nav .btn-enquire svg { stroke: #FFFFFF !important; }
+      .site-nav .btn-menu { width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important; border-radius: 6px !important; border: 1.5px solid rgba(17, 17, 17, 0.18) !important; }
+      #fullscreen-menu .menu-nav-right-col { padding: 84px 20px 32px 20px !important; align-items: center !important; justify-content: center !important; width: 100% !important; }
+      #fullscreen-menu .menu-nav-inner { align-items: center !important; text-align: center !important; width: 100% !important; }
+      #fullscreen-menu .menu-nav-list { align-items: center !important; gap: 16px !important; }
+      #fullscreen-menu .menu-nav-link { font-size: clamp(32px, 9.4vw, 48px) !important; justify-content: center !important; }
+      #fullscreen-menu .menu-socials-row { display: flex !important; flex-wrap: wrap !important; align-items: center !important; justify-content: center !important; gap: 10px 14px !important; }
+      #fullscreen-menu .menu-channel-item { white-space: nowrap !important; font-size: 13.8px !important; }
+      #fullscreen-menu .menu-channel-sep { display: none !important; }
     }
 
     @media (max-width: 480px) {
-      .nav-brand-text { font-size: 15px; }
-      .nav-brand-logo { height: 30px; }
-      .hero-drop-card-tag { display: none; }
+      .site-nav .nav-brand-logo { height: 42px !important; }
+      .site-nav .nav-brand-text { font-size: 17.5px !important; max-width: 96px !important; }
       .hero-word,
       .founder-closing-word {
-        font-size: clamp(26px, 8.2vw, 40px);
+        font-size: clamp(24px, 7.6vw, 38px);
       }
     }
   </style>
@@ -3055,8 +3114,8 @@
        CLIENT-SIDE CONTROLLERS (Loaded after HTML for Instant First Paint!)
        ========================================================================== -->
   <script src="three.min.js"></script>
-  <script src="aboutCameraCGI.js?v=20261128_macro_v3"></script>
-  <script src="aboutWatchCGI.js?v=20261130_watch_v7_fontlock"></script>
+  <script src="aboutCameraCGI.js?v=20261209_mobile_phone_v4"></script>
+  <script src="aboutWatchCGI.js?v=20261209_mobile_opt"></script>
   <script>
     (function () {
       'use strict';
@@ -3424,6 +3483,7 @@
         if (!heroTrack || !centerMorphCard) return;
         const winW = window.innerWidth;
         const winH = window.innerHeight;
+        const isMobile = winW <= 768;
 
         // Fade out scroll cue quickly
         if (heroScrollCue) {
@@ -3433,23 +3493,31 @@
         // Phase 1: Image appears from exact middle between Techuilla & Agency (P: 0.02 -> 0.38)
         const p1 = easeInOutCubic(clamp((P - 0.02) / 0.36, 0, 1));
 
-        // Phase 2: Middle image grows bigger & moves into upper-center focal slot; wordmark enlarges & drops down (P: 0.38 -> 0.76)
+        // Phase 2: Middle image grows bigger & anchors cleanly; wordmark shifts below it (P: 0.38 -> 0.76)
         const p2 = easeInOutCubic(clamp((P - 0.38) / 0.38, 0, 1));
 
-        // Compute target big center card dimensions (+10% larger than before!) aligned with center column in hero-cards-band
-        const slotRect = centerSlotSpacer ? centerSlotSpacer.getBoundingClientRect() : null;
-        const smallW = clamp(winW * 0.138, 130, 215);
-        const smallH = smallW * 1.15;
-        const bigW = slotRect && slotRect.width > 120 ? slotRect.width : clamp(winW * 0.265, 265, 420);
-        const bigH = clamp(bigW * 1.18, 285, winH * 0.55);
-
-        const curW = lerp(0, smallW, p1) + lerp(0, bigW - smallW, p2);
-        const curH = lerp(0, smallH, p1) + lerp(0, bigH - smallH, p2);
-
-        // Center card vertical position: starts at exact center (50vh), then aligns cleanly under centerCardHeader in upper portion
-        const headerBottomY = slotRect ? (slotRect.top + 46) : 142;
-        const targetCenterY = headerBottomY + bigH / 2;
-        const curCenterY = lerp(winH * 0.50, targetCenterY, p2);
+        let smallW, smallH, bigW, bigH, curW, curH, curCenterY;
+        if (isMobile) {
+          smallW = clamp(winW * 0.34, 118, 156);
+          smallH = smallW * 1.12;
+          bigW = clamp(winW * 0.54, 185, 250);
+          bigH = clamp(bigW * 1.12, 200, winH * 0.33);
+          curW = lerp(0, smallW, p1) + lerp(0, bigW - smallW, p2);
+          curH = lerp(0, smallH, p1) + lerp(0, bigH - smallH, p2);
+          // Stay slightly above-center so image sits in the middle center of the page (never jammed at top!)
+          curCenterY = lerp(winH * 0.50, winH * 0.43, p2);
+        } else {
+          const slotRect = centerSlotSpacer ? centerSlotSpacer.getBoundingClientRect() : null;
+          smallW = clamp(winW * 0.138, 130, 215);
+          smallH = smallW * 1.15;
+          bigW = slotRect && slotRect.width > 120 ? slotRect.width : clamp(winW * 0.265, 265, 420);
+          bigH = clamp(bigW * 1.18, 285, winH * 0.55);
+          curW = lerp(0, smallW, p1) + lerp(0, bigW - smallW, p2);
+          curH = lerp(0, smallH, p1) + lerp(0, bigH - smallH, p2);
+          const headerBottomY = slotRect ? (slotRect.top + 46) : 142;
+          const targetCenterY = headerBottomY + bigH / 2;
+          curCenterY = lerp(winH * 0.50, targetCenterY, p2);
+        }
 
         centerMorphCard.style.opacity = p1 > 0.01 ? '1' : '0';
         centerMorphCard.style.width = `${curW.toFixed(1)}px`;
@@ -3463,40 +3531,61 @@
           centerMorphImg.style.transform = `scale(${imgScale.toFixed(3)})`;
         }
 
-        // Center card title fades in above the center card as it grows bigger
         if (centerCardHeader) {
-          const hP = easeOutCubic(clamp((P - 0.52) / 0.22, 0, 1));
+          const hP = isMobile ? 0 : easeOutCubic(clamp((P - 0.52) / 0.22, 0, 1));
           centerCardHeader.style.opacity = hP.toFixed(3);
           centerCardHeader.style.transform = `translate3d(0, ${lerp(-18, 0, hP).toFixed(1)}px, 0)`;
         }
 
         // Words "Techuilla" & "Agency":
-        // Anchored symmetrically on either side of x=50%, so splitOffset pushes Techuilla LEFT and Agency RIGHT equally!
-        const splitOffsetPhase1 = (smallW * 0.52 + 22) * p1;
-        const wordScale = lerp(1.0, clamp(winW / 860, 1.32, 1.98), p2);
-        const wordY = lerp(0, winH * 0.35, p2);
-        const splitOffsetFinal = lerp(splitOffsetPhase1, 14, p2);
+        if (isMobile) {
+          const splitOffsetPhase1 = Math.min(winW * 0.19, smallW * 0.48 + 8) * p1;
+          const wordScale = lerp(1.0, 1.06, p2);
+          // Move Techuilla Agency directly below the centered image and bring both words close again!
+          const targetWordY = curCenterY + curH * 0.5 + 38 - winH * 0.5;
+          const wordY = lerp(0, targetWordY, p2);
+          const splitOffsetFinal = lerp(splitOffsetPhase1, 4, p2);
 
-        if (heroWordStage) {
-          heroWordStage.style.transform = `translate3d(0, ${wordY.toFixed(1)}px, 0) scale(${wordScale.toFixed(3)})`;
-        }
-        if (wordTechuilla) {
-          wordTechuilla.style.transform = `translate3d(${(-splitOffsetFinal).toFixed(1)}px, -50%, 0)`;
-        }
-        if (wordAgency) {
-          wordAgency.style.transform = `translate3d(${splitOffsetFinal.toFixed(1)}px, -50%, 0)`;
-        }
+          if (heroWordStage) {
+            heroWordStage.style.transform = `translate3d(0, ${wordY.toFixed(1)}px, 0) scale(${wordScale.toFixed(3)})`;
+          }
+          if (wordTechuilla) {
+            wordTechuilla.style.transform = `translate3d(${(-splitOffsetFinal).toFixed(1)}px, -50%, 0)`;
+          }
+          if (wordAgency) {
+            wordAgency.style.transform = `translate3d(${splitOffsetFinal.toFixed(1)}px, -50%, 0)`;
+          }
+          dropCards.forEach((card) => {
+            if (card) { card.style.opacity = '0'; card.style.display = 'none'; }
+          });
+        } else {
+          const splitOffsetPhase1 = (smallW * 0.52 + 22) * p1;
+          const wordScale = lerp(1.0, clamp(winW / 860, 1.32, 1.98), p2);
+          const wordY = lerp(0, winH * 0.35, p2);
+          const splitOffsetFinal = lerp(splitOffsetPhase1, 14, p2);
 
-        // Phase 3: 4 Service Cards Drop Down from Top (2 Left, 2 Right) with smooth stagger
-        const staggers = [0.50, 0.56, 0.58, 0.64];
-        dropCards.forEach((card, idx) => {
-          if (!card) return;
-          const localP = clamp((P - staggers[idx]) / 0.26, 0, 1);
-          const e = easeOutCubic(localP);
-          const yPct = lerp(-145, 0, e);
-          card.style.transform = `translate3d(0, ${yPct.toFixed(2)}%, 0)`;
-          card.style.opacity = clamp(localP * 2.2, 0, 1).toFixed(3);
-        });
+          if (heroWordStage) {
+            heroWordStage.style.transform = `translate3d(0, ${wordY.toFixed(1)}px, 0) scale(${wordScale.toFixed(3)})`;
+          }
+          if (wordTechuilla) {
+            wordTechuilla.style.transform = `translate3d(${(-splitOffsetFinal).toFixed(1)}px, -50%, 0)`;
+          }
+          if (wordAgency) {
+            wordAgency.style.transform = `translate3d(${splitOffsetFinal.toFixed(1)}px, -50%, 0)`;
+          }
+
+          // Phase 3: 4 Service Cards Drop Down from Top (2 Left, 2 Right) with smooth stagger
+          const staggers = [0.50, 0.56, 0.58, 0.64];
+          dropCards.forEach((card, idx) => {
+            if (!card) return;
+            card.style.display = '';
+            const localP = clamp((P - staggers[idx]) / 0.26, 0, 1);
+            const e = easeOutCubic(localP);
+            const yPct = lerp(-145, 0, e);
+            card.style.transform = `translate3d(0, ${yPct.toFixed(2)}%, 0)`;
+            card.style.opacity = clamp(localP * 2.2, 0, 1).toFixed(3);
+          });
+        }
       }
 
       /* ------------------------------------------------------------------------
@@ -3539,16 +3628,24 @@
         { sx:  10, sy:  10, sr: -6, ex:  35, ey:  26, er: -4 }  // 3: Bottom-Right (Never Stand Still)
       ];
 
+      const PHIL_VECTORS_MOBILE = [
+        { sx: -22, sy: -30, sr: -7, ex: -35, ey: -31, er: -5 }, // 0: Top-Left corner
+        { sx:  22, sy: -30, sr:  6, ex:  35, ey: -31, er:  5 }, // 1: Top-Right corner
+        { sx: -22, sy:  32, sr:  5, ex: -35, ey:  33, er:  4 }, // 2: Bottom-Left corner
+        { sx:  22, sy:  32, sr: -6, ex:  35, ey:  33, er: -4 }  // 3: Bottom-Right corner
+      ];
+
       function renderPhilosophy(P) {
         if (!philTrack) return;
         const winW = window.innerWidth;
         const winH = window.innerHeight;
+        const vectors = winW <= 768 ? PHIL_VECTORS_MOBILE : PHIL_VECTORS;
         // Throw completes by P = 0.84, holding cleanly from 0.84 -> 1.00 before scrolling into OUR APPROACH
         const throwP = easeInOutCubic(clamp(P / 0.84, 0, 1));
 
         philCards.forEach((card, idx) => {
           if (!card) return;
-          const v = PHIL_VECTORS[idx];
+          const v = vectors[idx];
           // Slight individual stagger for organic radial throw
           const localP = easeInOutCubic(clamp((P - idx * 0.025) / 0.78, 0, 1));
           const curX = lerp(v.sx, v.ex, localP) * (winW / 100);
@@ -3949,13 +4046,13 @@
           cameraEnvBg.style.opacity = isCraftsFullScreen ? '0' : '1';
         }
 
-        // Surrounding texts fly TOWARD the viewer in 3D space (translateZ + scale + blur + fade)
+        // Surrounding texts fly TOWARD the viewer in 3D space (GPU scale + fade only on mobile -> zero blur() scroll lag!)
         const txtOut = easeInOutCubic(clamp((zoomP - 0.04) / 0.50, 0, 1));
         const tz = (txtOut * 420).toFixed(1);
         const tsc = lerp(1.0, 1.52, txtOut).toFixed(3);
         const tBlur = (txtOut * 10).toFixed(1);
         const tOp = clamp(1 - txtOut * 1.25, 0, 1).toFixed(3);
-        const tFilter = txtOut > 0.01 && txtOut < 0.98 ? `blur(${tBlur}px)` : 'none';
+        const tFilter = (winW > 768 && txtOut > 0.01 && txtOut < 0.98) ? `blur(${tBlur}px)` : 'none';
 
         [camTextTL, camTextBR, camTextBL].forEach(el => {
           if (!el) return;
