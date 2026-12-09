@@ -2550,10 +2550,13 @@
         top: 56vh;
         height: 36vh;
       }
+      .closing-ascii-hands {
+        align-items: center !important;
+        padding-bottom: 4dvh !important;
+      }
       .closing-ascii-hand-wrap {
-        width: 34%;
-        min-width: 115px;
-        opacity: 0.65;
+        width: 45% !important;
+        min-width: 156px !important;
       }
       .btn-closing-cta {
         padding: 15px 26px;
@@ -5117,15 +5120,37 @@
         const ASCII_CHARS = '........:::=+xX#0369';
         const HIGHLIGHT_LIFETIME = 350;
         const CLUSTER_SIZE = 12;
-        const columns = window.innerWidth < 768 ? 45 : 70;
-        const cellSize = window.innerWidth < 768 ? 14 : 18;
-        const fontSize = window.innerWidth < 768 ? 12 : 16;
+        const isMobHands = window.innerWidth <= 768;
+        const columns = isMobHands ? 32 : 70;
+        const cellSize = isMobHands ? 16 : 18;
+        const fontSize = isMobHands ? 15 : 16;
         const hoverRadius = 8;
 
-        const charColor = '#803500';
+        const charColor = isMobHands ? '#522200' : '#803500';
         const hoverColor = '#FF6600';
         const hoverCharColor = '#111111';
         const hands = [];
+
+        function drawHandNow(hand) {
+          if (!hand || !hand.cellList.length) return;
+          const now = Date.now();
+          const { ctx, cellList, cellSize: cs, baselineOffset, columns: cols, rows } = hand;
+          ctx.clearRect(0, 0, cols * cs, rows * cs);
+          ctx.font = `${isMobHands ? '700 ' : ''}${fontSize}px monospace`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          for (let i = 0; i < cellList.length; i++) {
+            const cell = cellList[i];
+            if (cell.highlightEndTime > now) {
+              ctx.fillStyle = hoverColor;
+              ctx.fillRect(cell.col * cs, cell.row * cs, cs, cs);
+              ctx.fillStyle = hoverCharColor;
+            } else {
+              ctx.fillStyle = charColor;
+            }
+            ctx.fillText(cell.char, cell.col * cs + cs / 2, cell.row * cs + cs / 2 + baselineOffset);
+          }
+        }
 
         function buildHandCells(image, cols) {
           const rows = Math.max(1, Math.round(cols / (image.naturalWidth / image.naturalHeight || 1)));
@@ -5178,6 +5203,7 @@
                 handObj.cellList.push(cell);
               });
               handObj.dirty = true;
+              drawHandNow(handObj);
             }
           } catch (e) {}
 
@@ -5192,6 +5218,7 @@
             canvas.width = columns * cellSize;
             canvas.height = rows * cellSize;
             handObj.dirty = true;
+            drawHandNow(handObj);
             try {
               sessionStorage.setItem(storageKey, JSON.stringify({
                 rows,
@@ -5205,8 +5232,9 @@
           hands.push(handObj);
         }
 
-        setupHand(closingAsciiHandLeftCanvas, 'hand-left.jpg', 'techuilla_ascii_left_70');
-        setupHand(closingAsciiHandRightCanvas, 'hand-right.jpg', 'techuilla_ascii_right_70');
+        const keySuf = isMobHands ? '_mob32' : '_70';
+        setupHand(closingAsciiHandLeftCanvas, 'hand-left.jpg', 'techuilla_ascii_left' + keySuf);
+        setupHand(closingAsciiHandRightCanvas, 'hand-right.jpg', 'techuilla_ascii_right' + keySuf);
 
         function highlightCluster(cells, startCell) {
           const now = Date.now();

@@ -2755,8 +2755,11 @@
         display: none !important;
       }
       .contact-hero-intro {
-        padding-top: 76px;
-        padding-bottom: 4px;
+        padding-top: 72px;
+        padding-bottom: 0;
+      }
+      .contact-subline {
+        margin-bottom: 2px;
       }
       .scroll-prompt-indicator {
         display: none !important;
@@ -4229,9 +4232,9 @@ Best regards,
         const maxScrollUp = Math.max(90, (totalStackH + H * 0.22) - (H - 36));
         const feedScrollY = easeInOutCubicMobChat(clampMobChat((chatCurrentP - 0.14) / 0.78, 0, 1)) * maxScrollUp;
 
-        // Top editorial prompt ("YOUR QUESTIONS / ANSWERED") moved higher up cleanly
+        // Top editorial prompt ("YOUR QUESTIONS / ANSWERED") & chat starting right near top 25% of screen
         const titleFont = clampMobChat(Math.round(W * 0.088), 28, 42);
-        const titleY = Math.round(H * 0.14) - feedScrollY * 1.15;
+        const titleY = Math.round(H * 0.115) - feedScrollY * 1.15;
         if (titleY > -90) {
           c.save();
           c.font = `900 ${titleFont}px Inter, sans-serif`;
@@ -4244,15 +4247,15 @@ Best regards,
         }
 
         const msgWindows = [
-          { start: 0.01, end: 0.15 },
-          { start: 0.13, end: 0.29 },
-          { start: 0.27, end: 0.43 },
-          { start: 0.41, end: 0.57 },
-          { start: 0.55, end: 0.71 },
-          { start: 0.69, end: 0.86 }
+          { start: 0.005, end: 0.14 },
+          { start: 0.12, end: 0.28 },
+          { start: 0.26, end: 0.42 },
+          { start: 0.40, end: 0.56 },
+          { start: 0.54, end: 0.70 },
+          { start: 0.68, end: 0.85 }
         ];
 
-        let cursorY = Math.round(H * 0.25) - feedScrollY;
+        let cursorY = Math.round(H * 0.21) - feedScrollY;
 
         laidOut.forEach((item, idx) => {
           const { msg, lines, fullW, fullH } = item;
@@ -4902,8 +4905,8 @@ Best regards,
         const trackHeight = rect.height - window.innerHeight;
         if (trackHeight <= 0) return;
 
-        // On mobile, begin animating conversation as soon as section enters top 50% of screen!
-        const startOffset = window.innerWidth <= 768 ? window.innerHeight * 0.50 : 0;
+        // On mobile, begin animating conversation as soon as section enters bottom 25% of screen!
+        const startOffset = window.innerWidth <= 768 ? window.innerHeight * 0.75 : 0;
         const totalRange = trackHeight + startOffset;
         chatTargetP = Math.max(0, Math.min(1, (startOffset - rect.top) / totalRange));
         if (!chatRafId) {
