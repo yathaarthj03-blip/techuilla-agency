@@ -5894,7 +5894,13 @@ Best regards,
 
         // Navbar theme switching
         if (siteNav) {
-          if (P >= 0.72) {
+          const footerEl = document.querySelector('.site-footer');
+          const fRect = footerEl ? footerEl.getBoundingClientRect() : null;
+          const overDarkFooter = fRect && fRect.top <= 68 && fRect.bottom >= 0 && !document.body.classList.contains('menu-open') && !document.body.classList.contains('detail-popup-open');
+          if (overDarkFooter) {
+            siteNav.classList.remove('theme-orange-bg', 'theme-cream-bg');
+            siteNav.classList.add('theme-dark-bg');
+          } else if (P >= 0.72) {
             siteNav.classList.remove('theme-dark-bg', 'theme-orange-bg');
             siteNav.classList.add('theme-cream-bg');
           } else if (P >= 0.24) {

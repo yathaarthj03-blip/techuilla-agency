@@ -341,11 +341,39 @@
     }
 
     .site-nav.theme-dark-bg .nav-brand-text {
-      color: #111111 !important; /* Keep black */
+      color: #FFFFFF !important;
     }
 
     .site-nav.theme-dark-bg .nav-brand-logo {
       filter: none !important;
+    }
+
+    .site-nav.theme-dark-bg .btn-menu {
+      background: rgba(255, 255, 255, 0.14) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.55) !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+    }
+
+    .site-nav.theme-dark-bg .btn-menu .menu-morph-stroke {
+      stroke: #FFFFFF !important;
+    }
+
+    body.menu-open .site-nav .nav-brand-text {
+      color: #111111 !important;
+    }
+
+    body.menu-open .site-nav .nav-brand-logo {
+      filter: none !important;
+    }
+
+    body.menu-open .site-nav .btn-menu {
+      background: transparent !important;
+      border-color: rgba(17, 17, 17, 0.25) !important;
+      box-shadow: none !important;
+    }
+
+    body.menu-open .site-nav .btn-menu .menu-morph-stroke {
+      stroke: #111111 !important;
     }
 
     .site-nav.theme-orange-bg .nav-brand-text {
@@ -2776,7 +2804,7 @@
       }
       .laptop-scroll-track,
       .laptop-scroll-track.is-static {
-        height: 290dvh !important;
+        height: 235dvh !important;
       }
       .laptop-sticky-viewport {
         height: 100dvh !important;
@@ -4210,79 +4238,104 @@ Best regards,
         c.scale(dpr, dpr);
         c.clearRect(0, 0, W, H);
 
-        const padX = clampMobChat(Math.round(W * 0.05), 14, 24);
-        const fontSize = clampMobChat(Math.round(W * 0.039), 14, 16.5);
-        const lineH = Math.round(fontSize * 1.40);
-        const bubblePadX = 16;
-        const bubblePadY = 13;
-        const maxBubbleW = Math.min(W - padX * 2 - 22, Math.round(W * 0.80));
+        const padX = clampMobChat(Math.round(W * 0.048), 14, 22);
+        const fontSize = clampMobChat(Math.round(W * 0.0365), 13.5, 15.5);
+        const lineH = Math.round(fontSize * 1.38);
+        const bubblePadX = 15;
+        const bubblePadY = 11;
+        const bubbleGap = 12;
+        const maxBubbleW = Math.min(W - padX * 2 - 18, Math.round(W * 0.82));
 
-        // Pre-measure every bubble so all 6 scroll cleanly upward from natural upper placement
+        // Pre-measure every bubble cleanly
         c.font = `600 ${fontSize}px Inter, sans-serif`;
         const laidOut = CONVERSATION_DATA.map((msg) => {
           const lines = wrapMeasureLines(c, msg.text, maxBubbleW - bubblePadX * 2);
           let maxLineW = 0;
           lines.forEach(l => { maxLineW = Math.max(maxLineW, c.measureText(l).width); });
-          const fullW = Math.min(maxBubbleW, Math.max(120, Math.ceil(maxLineW) + bubblePadX * 2));
+          const fullW = Math.min(maxBubbleW, Math.max(116, Math.ceil(maxLineW) + bubblePadX * 2));
           const fullH = lines.length * lineH + bubblePadY * 2;
           return { msg, lines, fullW, fullH };
         });
 
-        const totalStackH = laidOut.reduce((acc, it) => acc + it.fullH + 16, 0);
-        const maxScrollUp = Math.max(90, (totalStackH + H * 0.22) - (H - 36));
-        const feedScrollY = easeInOutCubicMobChat(clampMobChat((chatCurrentP - 0.14) / 0.78, 0, 1)) * maxScrollUp;
+        // Strict 50% middle visible bracket: from 25% below top to 25% above bottom
+        const bracketTop = Math.round(H * 0.25);
+        const bracketBottom = Math.round(H * 0.75);
+        const bracketH = Math.max(200, bracketBottom - bracketTop);
 
-        // Top editorial prompt ("YOUR QUESTIONS / ANSWERED") & chat starting right near top 25% of screen
-        const titleFont = clampMobChat(Math.round(W * 0.088), 28, 42);
-        const titleY = Math.round(H * 0.115) - feedScrollY * 1.15;
-        if (titleY > -90) {
-          c.save();
-          c.font = `900 ${titleFont}px Inter, sans-serif`;
-          c.textAlign = 'center';
-          c.fillStyle = '#111111';
-          c.fillText('YOUR QUESTIONS', W / 2, titleY);
-          c.fillStyle = '#FF6600';
-          c.fillText('ANSWERED', W / 2, titleY + Math.round(titleFont * 1.05));
-          c.restore();
-        }
+        // Top editorial prompt sits strictly above the 25% top line (never touches navbar or chat bubbles)
+        const navSafeTop = 76;
+        const titleBandH = Math.max(54, bracketTop - navSafeTop - 10);
+        const titleFont = clampMobChat(Math.round(Math.min(W * 0.072, titleBandH * 0.34)), 18, 30);
+        const titleLineH = Math.round(titleFont * 1.06);
+        const titleY = Math.round(navSafeTop + (titleBandH - titleLineH) * 0.45 + titleFont * 0.85);
+        c.save();
+        c.font = `900 ${titleFont}px Inter, sans-serif`;
+        c.textAlign = 'center';
+        c.fillStyle = '#111111';
+        c.fillText('YOUR QUESTIONS', W / 2, titleY);
+        c.fillStyle = '#FF6600';
+        c.fillText('ANSWERED', W / 2, titleY + titleLineH);
+        c.restore();
 
         const msgWindows = [
-          { start: 0.005, end: 0.14 },
-          { start: 0.12, end: 0.28 },
-          { start: 0.26, end: 0.42 },
-          { start: 0.40, end: 0.56 },
-          { start: 0.54, end: 0.70 },
-          { start: 0.68, end: 0.85 }
+          { start: 0.00, end: 0.14 },
+          { start: 0.11, end: 0.27 },
+          { start: 0.24, end: 0.40 },
+          { start: 0.37, end: 0.53 },
+          { start: 0.50, end: 0.66 },
+          { start: 0.63, end: 0.78 }
         ];
 
-        let cursorY = Math.round(H * 0.21) - feedScrollY;
+        // Dynamic feed offset: keep the active incoming message inside [25% top .. 25% bottom]
+        let curContentH = 0;
+        laidOut.forEach((item, idx) => {
+          const win = msgWindows[idx];
+          const rawT = clampMobChat((chatCurrentP - win.start) / (win.end - win.start), 0, 1);
+          const revealShift = idx === 0
+            ? (rawT > 0.001 ? 1 : 0)
+            : easeInOutCubicMobChat(clampMobChat(rawT / 0.38, 0, 1));
+          if (revealShift > 0.001) {
+            curContentH += (item.fullH + (idx > 0 ? bubbleGap : 0)) * revealShift;
+          }
+        });
+        const feedScrollY = Math.max(0, curContentH - bracketH + 6);
+
+        // Clip bubbles strictly inside the middle 50% visible bracket [25%..75%]
+        c.save();
+        c.beginPath();
+        c.rect(0, bracketTop - 26, W, bracketH + 36);
+        c.clip();
+
+        let cursorY = bracketTop + 4 - feedScrollY;
 
         laidOut.forEach((item, idx) => {
           const { msg, lines, fullW, fullH } = item;
           const win = msgWindows[idx];
           const localT = clampMobChat((chatCurrentP - win.start) / (win.end - win.start), 0, 1);
           const slotY = cursorY;
-          cursorY += fullH + 16;
+          cursorY += fullH + bubbleGap;
 
-          if (localT <= 0.005 || slotY > H + 30 || (slotY + fullH) < 58) return;
+          if (localT <= 0.005 || slotY > bracketBottom + 12 || (slotY + fullH) < (bracketTop - 26)) return;
 
           const isIncoming = msg.type === 'incoming';
-          const dotPop = easeOutCubicMobChat(clampMobChat(localT / 0.28, 0, 1));
-          const expandT = easeInOutCubicMobChat(clampMobChat((localT - 0.26) / 0.42, 0, 1));
-          const textT = easeOutCubicMobChat(clampMobChat((localT - 0.58) / 0.42, 0, 1));
+          const dotPop = easeOutCubicMobChat(clampMobChat(localT / 0.16, 0, 1));
+          const expandT = easeInOutCubicMobChat(clampMobChat((localT - 0.12) / 0.28, 0, 1));
+          const textT = easeOutCubicMobChat(clampMobChat((localT - 0.26) / 0.26, 0, 1));
 
-          const dotSize = 42;
-          const curW = (dotSize + (fullW - dotSize) * expandT) * (0.45 + 0.55 * dotPop);
-          const curH = (dotSize + (fullH - dotSize) * expandT) * (0.45 + 0.55 * dotPop);
-          const curRadius = (curH / 2) * (1 - expandT) + 18 * expandT;
+          const dotSize = 40;
+          const curW = (dotSize + (fullW - dotSize) * expandT) * (0.55 + 0.45 * dotPop);
+          const curH = (dotSize + (fullH - dotSize) * expandT) * (0.55 + 0.45 * dotPop);
+          const curRadius = (curH / 2) * (1 - expandT) + 17 * expandT;
 
           const bubbleX = isIncoming ? padX : (W - padX - curW);
-          const bubbleY = slotY + (1 - dotPop) * 16;
+          const bubbleY = slotY + (1 - dotPop) * 10;
 
           c.save();
-          // Fade softly only right beneath sticky navbar top edge
-          const topFade = clampMobChat((bubbleY - 62) / 38, 0, 1);
-          c.globalAlpha = clampMobChat(dotPop * 1.4, 0, 1) * topFade;
+          // Soft fade right at the top/bottom boundaries of the 25%-75% visible bracket
+          const topFade = clampMobChat((bubbleY - (bracketTop - 26)) / 30, 0, 1);
+          const bottomFade = clampMobChat(((bracketBottom + 10) - (bubbleY + curH)) / 22, 0, 1);
+          const bracketAlpha = Math.min(topFade, bottomFade);
+          c.globalAlpha = clampMobChat(dotPop * 1.5, 0, 1) * bracketAlpha;
 
           if (isIncoming) {
             c.shadowColor = 'rgba(0, 0, 0, 0.07)';
@@ -4304,7 +4357,7 @@ Best regards,
           }
 
           // Typing indicator dots (•••)
-          const dotsAlpha = clampMobChat(dotPop * (1 - expandT * 2.2), 0, 1) * topFade;
+          const dotsAlpha = clampMobChat(dotPop * (1 - expandT * 2.4), 0, 1) * bracketAlpha;
           if (dotsAlpha > 0.02) {
             c.save();
             c.globalAlpha = dotsAlpha;
@@ -4320,10 +4373,10 @@ Best regards,
             c.restore();
           }
 
-          // Crisp text reveal
-          if (textT > 0.02 && expandT > 0.55) {
+          // Crisp fast text reveal
+          if (textT > 0.02 && expandT > 0.45) {
             c.save();
-            c.globalAlpha = textT * topFade;
+            c.globalAlpha = textT * bracketAlpha;
             c.fillStyle = isIncoming ? '#111111' : '#0B0B0B';
             c.font = `600 ${fontSize}px Inter, sans-serif`;
             lines.forEach((line, li) => {
@@ -4335,6 +4388,7 @@ Best regards,
           c.restore();
         });
 
+        c.restore();
         c.restore();
       }
 
@@ -4893,7 +4947,7 @@ Best regards,
           chatRafId = null;
           return;
         }
-        chatCurrentP += diff * (window.innerWidth <= 768 ? 0.32 : 0.11);
+        chatCurrentP += diff * (window.innerWidth <= 768 ? 0.42 : 0.11);
         syncChatDots(chatCurrentP);
         renderChatScreen(performance.now());
         chatRafId = requestAnimationFrame(tickSmoothChat);
@@ -4905,10 +4959,13 @@ Best regards,
         const trackHeight = rect.height - window.innerHeight;
         if (trackHeight <= 0) return;
 
-        // On mobile, begin animating conversation as soon as section enters bottom 25% of screen!
-        const startOffset = window.innerWidth <= 768 ? window.innerHeight * 0.75 : 0;
-        const totalRange = trackHeight + startOffset;
-        chatTargetP = Math.max(0, Math.min(1, (startOffset - rect.top) / totalRange));
+        if (window.innerWidth <= 768) {
+          const prePinLead = Math.min(200, Math.round(window.innerHeight * 0.24));
+          const activeTravel = trackHeight * 0.82 + prePinLead;
+          chatTargetP = Math.max(0, Math.min(1, (prePinLead - rect.top) / activeTravel));
+        } else {
+          chatTargetP = Math.max(0, Math.min(1, -rect.top / trackHeight));
+        }
         if (!chatRafId) {
           chatRafId = requestAnimationFrame(tickSmoothChat);
         }
@@ -5401,6 +5458,28 @@ Best regards,
 
           stack.addEventListener('mouseleave', () => applyTransforms(null));
         });
+      })();
+
+      // Turn top fixed navbar title ("Techuilla Agency") & menu stroke white over dark footer
+      (function initContactFooterNavTheme() {
+        const siteNavEl = document.querySelector('.site-nav');
+        const footerEl = document.querySelector('.site-footer');
+        if (!siteNavEl || !footerEl) return;
+
+        function syncContactNavTheme() {
+          if (document.body.classList.contains('menu-open')) {
+            siteNavEl.classList.remove('theme-dark-bg');
+            return;
+          }
+          const fRect = footerEl.getBoundingClientRect();
+          const overFooter = fRect.top <= 68 && fRect.bottom >= 0;
+          siteNavEl.classList.toggle('theme-dark-bg', overFooter);
+        }
+
+        window.addEventListener('scroll', syncContactNavTheme, { passive: true });
+        window.addEventListener('resize', syncContactNavTheme, { passive: true });
+        window.addEventListener('pageshow', syncContactNavTheme);
+        syncContactNavTheme();
       })();
 
       /* ========================================================================
