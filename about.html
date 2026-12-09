@@ -2243,50 +2243,98 @@
         overflow-y: visible !important;
         max-width: 100vw;
       }
-      /* 1. MOBILE LAG ELIMINATION: Drop GPU-bloating will-change & sticky track overhead on mobile */
+      /* 1. MOBILE LAG ELIMINATION: Drop GPU-bloating will-change & heavy shadows/blurs on mobile */
       .orange-veil-bar,
       .orange-veil-content,
       .hero-drop-card,
       .hero-center-morph-card img,
-      .hero-word {
+      .hero-word,
+      .approach-pill-object,
+      .approach-middle-portal-window,
+      .crafts-bg-row,
+      .craft-arc-card,
+      .founder-filmstrip,
+      .founder-filmstrip-orange-veil,
+      .founder-panel {
         will-change: auto !important;
       }
       .about-hero-track {
-        height: 290vh !important;
+        height: 220vh !important;
       }
       .philosophy-scatter-track {
         height: 210vh !important;
       }
       .approach-scroll-track {
-        height: 390vh !important;
+        height: 330vh !important;
       }
       .camera-section-track {
-        height: 760vh !important;
-      }
-      .watch-section-track {
         height: 640vh !important;
       }
+      .watch-section-track {
+        height: 1080vh !important;
+      }
       .founder-section-track {
-        height: 760vh !important;
+        height: 440vh !important;
       }
       .hero-word,
       .founder-closing-word {
         font-size: clamp(28px, 8.2vw, 48px);
       }
+      /* RESTORED 4 DROPPING HERO CARDS ON MOBILE (Symmetric Flanking Corners Around Centered Brand Photo) */
       .hero-cards-band {
+        display: block !important;
+        position: absolute !important;
+        inset: 0 !important;
+        padding: 0 !important;
+        pointer-events: none !important;
+        z-index: 12 !important;
+      }
+      .hero-center-slot-spacer {
         display: none !important;
       }
-      /* 4 & 5. REDUCED SECTION GAPS (-40% Hero -> Manifesto & -40% Manifesto -> Our Philosophy) */
+      .hero-drop-card {
+        position: absolute !important;
+        width: 22vw !important;
+        max-width: 96px !important;
+        gap: 4px !important;
+      }
+      .hero-drop-card-title { font-size: 9.5px !important; }
+      .hero-drop-card-tag { font-size: 7.5px !important; }
+      .hero-drop-card-frame { aspect-ratio: 1 / 1.05 !important; border-radius: 6px !important; box-shadow: 0 10px 24px rgba(17, 17, 17, 0.12) !important; }
+      #heroDropCard0 { top: 82px !important; left: 10px !important; }
+      #heroDropCard2 { top: 82px !important; right: 10px !important; }
+      #heroDropCard1 { top: 212px !important; left: 10px !important; }
+      #heroDropCard3 { top: 212px !important; right: 10px !important; }
+
+      /* 4 & 5. REDUCED HERO -> MANIFESTO GAP (-60%) & NATURAL CONTINUOUS TEXT WRAPPING */
       .about-manifesto-section {
-        padding: 46px 20px !important;
+        padding: 18px 20px 36px 20px !important;
       }
       .about-manifesto-text {
-        font-size: clamp(22px, 5.9vw, 36px) !important;
-        line-height: 1.22 !important;
+        font-size: clamp(21px, 5.6vw, 34px) !important;
+        line-height: 1.24 !important;
+        text-align: center !important;
       }
-      /* 6. REDUCED GAP OUR PHILOSOPHY -> "We believe in..." (-25%+) + 4 CORNER CARDS CLEAR OF TEXT */
+      .about-manifesto-text .orange-veil-line {
+        display: inline !important;
+        overflow: visible !important;
+        margin-bottom: 0 !important;
+      }
+      .about-manifesto-text .orange-veil-line::after {
+        content: " ";
+      }
+      .about-manifesto-text .orange-veil-bar {
+        display: none !important;
+      }
+      .about-manifesto-text .orange-veil-content {
+        display: inline !important;
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
+      /* 6. REDUCED GAP OUR PHILOSOPHY -> "We believe in..." (-25%+) + 20% LARGER CORNER CARDS */
       .philosophy-title-section {
-        padding: 44px 20px 14px 20px !important;
+        padding: 40px 20px 14px 20px !important;
       }
       .philosophy-main-title {
         font-size: clamp(32px, 9.2vw, 52px) !important;
@@ -2304,8 +2352,27 @@
         line-height: 1.52 !important;
       }
       .philosophy-throw-card {
-        width: clamp(88px, 24vw, 118px) !important;
+        width: clamp(106px, 28.8vw, 142px) !important;
         border-radius: 10px !important;
+        box-shadow: 0 10px 24px rgba(17, 17, 17, 0.14) !important;
+      }
+      .approach-pill-object,
+      .approach-middle-portal-window {
+        box-shadow: 0 8px 20px rgba(17, 17, 17, 0.12) !important;
+      }
+      .approach-pill-object::after {
+        display: none !important;
+      }
+      .crafts-bg-row {
+        font-size: clamp(48px, 16vw, 84px) !important;
+      }
+      .craft-arc-card {
+        width: clamp(230px, 66vw, 310px) !important;
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45) !important;
+      }
+      .craft-arc-label {
+        backdrop-filter: none !important;
+        background: rgba(10, 9, 8, 0.92) !important;
       }
       /* 7. CREATE · BUILD · GROW FITTED COMFORTABLY INSIDE MOBILE FRAME (ZERO CROPPING) */
       .cbg-stationary-page {
@@ -2354,8 +2421,9 @@
       .cam-text-br { bottom: 32px; right: 16px; }
       .cam-text-bl { bottom: 32px; left: 16px; }
       .watch-manifesto-text {
-        font-size: clamp(22px, 6vw, 38px);
-        padding: 0 20px;
+        font-size: clamp(26.5px, 7.2vw, 45.5px);
+        line-height: 1.14;
+        padding: 0 18px;
       }
       .watch-left-copy {
         left: 18px;
@@ -2424,10 +2492,13 @@
       .site-nav .btn-enquire { padding: 0 14px !important; min-height: 44px !important; height: 44px !important; line-height: 1 !important; font-size: 17px !important; font-weight: 700 !important; color: #FFFFFF !important; background: #FF6600 !important; border-color: #FF6600 !important; border-radius: 7px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 6px !important; }
       .site-nav .btn-enquire svg { stroke: #FFFFFF !important; }
       .site-nav .btn-menu { width: 44px !important; height: 44px !important; min-width: 44px !important; min-height: 44px !important; border-radius: 6px !important; border: 1.5px solid rgba(17, 17, 17, 0.18) !important; }
-      #fullscreen-menu .menu-nav-right-col { padding: 84px 20px 32px 20px !important; align-items: center !important; justify-content: center !important; width: 100% !important; }
-      #fullscreen-menu .menu-nav-inner { align-items: center !important; text-align: center !important; width: 100% !important; }
-      #fullscreen-menu .menu-nav-list { align-items: center !important; gap: 16px !important; }
-      #fullscreen-menu .menu-nav-link { font-size: clamp(32px, 9.4vw, 48px) !important; justify-content: center !important; }
+      #fullscreen-menu .menu-nav-right-col { padding: 12px 20px 76px 20px !important; align-items: center !important; justify-content: center !important; width: 100% !important; }
+      #fullscreen-menu .menu-nav-inner { align-items: center !important; text-align: center !important; width: 100% !important; margin: 0 auto !important; }
+      #fullscreen-menu .menu-nav-inner > nav { width: 100% !important; display: flex !important; justify-content: center !important; }
+      #fullscreen-menu .menu-nav-list { align-items: center !important; gap: 14px !important; width: 100% !important; }
+      #fullscreen-menu .menu-nav-link { font-size: clamp(38px, 11.2vw, 58px) !important; justify-content: center !important; position: relative !important; }
+      #fullscreen-menu .menu-nav-link .nav-arrow { position: absolute !important; left: calc(100% + 10px) !important; top: 50% !important; margin-left: 0 !important; transform: translateY(-50%) !important; }
+      #fullscreen-menu .menu-nav-link:not(.is-active) .nav-arrow { display: none !important; }
       #fullscreen-menu .menu-socials-row { display: flex !important; flex-wrap: wrap !important; align-items: center !important; justify-content: center !important; gap: 10px 14px !important; }
       #fullscreen-menu .menu-channel-item { white-space: nowrap !important; font-size: 13.8px !important; }
       #fullscreen-menu .menu-channel-sep { display: none !important; }
@@ -3114,8 +3185,8 @@
        CLIENT-SIDE CONTROLLERS (Loaded after HTML for Instant First Paint!)
        ========================================================================== -->
   <script src="three.min.js"></script>
-  <script src="aboutCameraCGI.js?v=20261209_mobile_phone_v4"></script>
-  <script src="aboutWatchCGI.js?v=20261209_mobile_opt"></script>
+  <script src="aboutCameraCGI.js?v=20261210_mob_phone_v5"></script>
+  <script src="aboutWatchCGI.js?v=20261210_mob_watch_v5"></script>
   <script>
     (function () {
       'use strict';
@@ -3498,14 +3569,13 @@
 
         let smallW, smallH, bigW, bigH, curW, curH, curCenterY;
         if (isMobile) {
-          smallW = clamp(winW * 0.34, 118, 156);
+          smallW = clamp(winW * 0.30, 108, 144);
           smallH = smallW * 1.12;
-          bigW = clamp(winW * 0.54, 185, 250);
-          bigH = clamp(bigW * 1.12, 200, winH * 0.33);
+          bigW = clamp(winW * 0.45, 160, 210);
+          bigH = clamp(bigW * 1.14, 175, winH * 0.30);
           curW = lerp(0, smallW, p1) + lerp(0, bigW - smallW, p2);
           curH = lerp(0, smallH, p1) + lerp(0, bigH - smallH, p2);
-          // Stay slightly above-center so image sits in the middle center of the page (never jammed at top!)
-          curCenterY = lerp(winH * 0.50, winH * 0.43, p2);
+          curCenterY = lerp(winH * 0.50, winH * 0.48, p2);
         } else {
           const slotRect = centerSlotSpacer ? centerSlotSpacer.getBoundingClientRect() : null;
           smallW = clamp(winW * 0.138, 130, 215);
@@ -3537,12 +3607,12 @@
           centerCardHeader.style.transform = `translate3d(0, ${lerp(-18, 0, hP).toFixed(1)}px, 0)`;
         }
 
-        // Words "Techuilla" & "Agency":
+        // Words "Techuilla" & "Agency" + 4 Drop Cards:
         if (isMobile) {
           const splitOffsetPhase1 = Math.min(winW * 0.19, smallW * 0.48 + 8) * p1;
           const wordScale = lerp(1.0, 1.06, p2);
           // Move Techuilla Agency directly below the centered image and bring both words close again!
-          const targetWordY = curCenterY + curH * 0.5 + 38 - winH * 0.5;
+          const targetWordY = curCenterY + curH * 0.5 + 34 - winH * 0.5;
           const wordY = lerp(0, targetWordY, p2);
           const splitOffsetFinal = lerp(splitOffsetPhase1, 4, p2);
 
@@ -3555,8 +3625,15 @@
           if (wordAgency) {
             wordAgency.style.transform = `translate3d(${splitOffsetFinal.toFixed(1)}px, -50%, 0)`;
           }
-          dropCards.forEach((card) => {
-            if (card) { card.style.opacity = '0'; card.style.display = 'none'; }
+          const staggersMob = [0.46, 0.52, 0.54, 0.60];
+          dropCards.forEach((card, idx) => {
+            if (!card) return;
+            card.style.display = 'flex';
+            const localP = clamp((P - staggersMob[idx]) / 0.26, 0, 1);
+            const e = easeOutCubic(localP);
+            const yPct = lerp(-165, 0, e);
+            card.style.transform = `translate3d(0, ${yPct.toFixed(2)}%, 0)`;
+            card.style.opacity = clamp(localP * 2.2, 0, 1).toFixed(3);
           });
         } else {
           const splitOffsetPhase1 = (smallW * 0.52 + 22) * p1;
@@ -3629,10 +3706,10 @@
       ];
 
       const PHIL_VECTORS_MOBILE = [
-        { sx: -22, sy: -30, sr: -7, ex: -35, ey: -31, er: -5 }, // 0: Top-Left corner
-        { sx:  22, sy: -30, sr:  6, ex:  35, ey: -31, er:  5 }, // 1: Top-Right corner
-        { sx: -22, sy:  32, sr:  5, ex: -35, ey:  33, er:  4 }, // 2: Bottom-Left corner
-        { sx:  22, sy:  32, sr: -6, ex:  35, ey:  33, er: -4 }  // 3: Bottom-Right corner
+        { sx: -9,  sy: -6,  sr: -7, ex: -34, ey: -33, er: -5 }, // 0: Center -> Top-Left corner
+        { sx:  10, sy: -5,  sr:  6, ex:  34, ey: -33, er:  5 }, // 1: Center -> Top-Right corner
+        { sx: -9,  sy:  8,  sr:  5, ex: -34, ey:  34, er:  4 }, // 2: Center -> Bottom-Left corner
+        { sx:  9,  sy:  7,  sr: -6, ex:  34, ey:  34, er: -4 }  // 3: Center -> Bottom-Right corner
       ];
 
       function renderPhilosophy(P) {
@@ -3672,6 +3749,7 @@
             Camera-Style Zoom Through Middle Window with Depth-of-Field Blur on Side Windows!)
          ------------------------------------------------------------------------ */
       const approachTrack = document.getElementById('approachScrollTrack');
+      const cbgStationaryPage = document.getElementById('cbgStationaryPage');
       const approachWallLayer = document.getElementById('approachWallLayer');
       const approachFuselageSvg = document.getElementById('approachFuselageSvg');
       const maskCutoutPill = document.getElementById('maskCutoutPill');
@@ -3791,12 +3869,145 @@
 
         const winW = window.innerWidth || 1600;
         const winH = window.innerHeight || 960;
+        const isMobile = winW <= 768;
 
         // 1. Poppy 3D Bottom-to-Top Reveal for all 5 Airplane Windows (Bidirectional, 100% GPU-Cached, Zero Layout Reflow!)
         let middleRevealP = 0;
         const rawZoom = clamp((safeP - 0.52) / 0.40, 0, 1);
         const zoomE = easeInOutCubic(rawZoom);
         const isZooming = rawZoom > 0.001;
+
+        if (isMobile) {
+          // MOBILE ZERO-LAG COMPOSITOR PATH (Eliminates 10,000px scaled GPU textures & SVG <mask> repaints -> ZERO white patches!)
+          if (maskCutoutPill) {
+            setSvgRect(maskCutoutPill, 0, 0, 0, 0, 0);
+          }
+          if (middleWindowBezelGroup) {
+            middleWindowBezelGroup.setAttribute('opacity', '0');
+          }
+
+          let midRevealScale = 0.86;
+          let midRevealYPct = 118;
+
+          PILL_REVEAL_WINDOWS.forEach((win, idx) => {
+            const pill = approachPills[idx];
+            if (!pill) return;
+            const localP = clamp((safeP - win.start) / (win.end - win.start), 0, 1);
+            if (idx === 2) middleRevealP = localP;
+
+            if (idx === 2 && isZooming) {
+              const mobSc = Math.min(3.6, 1.0 + zoomE * 2.6);
+              const bezelOp = clamp(1 - (zoomE - 0.10) / 0.32, 0, 1);
+              pill.style.visibility = bezelOp > 0.01 ? 'visible' : 'hidden';
+              pill.style.transformOrigin = 'center center';
+              pill.style.transform = `translate3d(0, 0, 0) scale(${mobSc.toFixed(3)})`;
+              pill.style.opacity = bezelOp.toFixed(3);
+              return;
+            }
+
+            if (idx === 2) {
+              pill.style.visibility = 'visible';
+              pill.style.transformOrigin = 'center bottom';
+            }
+
+            if (localP <= 0.001) {
+              pill.style.transform = 'translate3d(0, 118%, 0) scale(0.86)';
+              pill.style.opacity = '0';
+              if (idx === 2) { midRevealScale = 0.86; midRevealYPct = 118; }
+            } else if (localP >= 0.999) {
+              pill.style.transform = 'translate3d(0, 0%, 0) scale(1)';
+              pill.style.opacity = '1';
+              if (idx === 2) { midRevealScale = 1; midRevealYPct = 0; }
+            } else {
+              const popE = easeOutBack(localP);
+              const yPct = lerp(115, 0, popE);
+              const sc = clamp(lerp(0.86, 1.0, popE), 0.86, 1.03);
+              pill.style.transform = `translate3d(0, ${yPct.toFixed(2)}%, 0) scale(${sc.toFixed(3)})`;
+              pill.style.opacity = clamp(localP * 2.5, 0, 1).toFixed(3);
+              if (idx === 2) { midRevealScale = sc; midRevealYPct = yPct; }
+            }
+          });
+
+          if (cbgStationaryPage) {
+            if (middleRevealP <= 0.001) {
+              cbgStationaryPage.style.zIndex = '6';
+              cbgStationaryPage.style.opacity = '0';
+              cbgStationaryPage.style.clipPath = 'inset(50% 50% 50% 50% round 999px)';
+              cbgStationaryPage.style.webkitClipPath = 'inset(50% 50% 50% 50% round 999px)';
+            } else {
+              cbgStationaryPage.style.zIndex = '28';
+              cbgStationaryPage.style.opacity = '1';
+              const baseInnerW = Math.max(10, baseWinMetrics.w - 18);
+              const baseInnerH = Math.max(10, baseWinMetrics.h - 18);
+              if (!isZooming) {
+                const cwR = baseInnerW * midRevealScale;
+                const chR = baseInnerH * midRevealScale;
+                const bottomY = baseWinMetrics.y + baseWinMetrics.h + (midRevealYPct / 100) * baseWinMetrics.h;
+                const cxR = baseWinMetrics.centerX - cwR / 2;
+                const cyR = bottomY - chR - 9 * midRevealScale;
+                const topPx = clamp(cyR, 0, winH);
+                const leftPx = clamp(cxR, 0, winW);
+                const rightPx = clamp(winW - (cxR + cwR), 0, winW);
+                const bottomPx = clamp(winH - (cyR + chR), 0, winH);
+                const radPx = Math.min(cwR, chR) * 0.5;
+                const str = `inset(${topPx.toFixed(1)}px ${rightPx.toFixed(1)}px ${bottomPx.toFixed(1)}px ${leftPx.toFixed(1)}px round ${radPx.toFixed(1)}px)`;
+                cbgStationaryPage.style.clipPath = str;
+                cbgStationaryPage.style.webkitClipPath = str;
+              } else if (zoomE >= 0.88) {
+                cbgStationaryPage.style.clipPath = 'none';
+                cbgStationaryPage.style.webkitClipPath = 'none';
+              } else {
+                const expP = easeInOutCubic(clamp(zoomE / 0.88, 0, 1));
+                const baseTop = clamp(baseWinMetrics.y + 9, 0, winH);
+                const baseLeft = clamp(baseWinMetrics.x + 9, 0, winW);
+                const baseRight = clamp(winW - (baseWinMetrics.x + baseWinMetrics.w - 9), 0, winW);
+                const baseBottom = clamp(winH - (baseWinMetrics.y + baseWinMetrics.h - 9), 0, winH);
+                const topPx = lerp(baseTop, 0, expP);
+                const rightPx = lerp(baseRight, 0, expP);
+                const bottomPx = lerp(baseBottom, 0, expP);
+                const leftPx = lerp(baseLeft, 0, expP);
+                const radPx = lerp(Math.min(baseInnerW, baseInnerH) * 0.5, 0, expP);
+                const str = `inset(${topPx.toFixed(1)}px ${rightPx.toFixed(1)}px ${bottomPx.toFixed(1)}px ${leftPx.toFixed(1)}px round ${radPx.toFixed(1)}px)`;
+                cbgStationaryPage.style.clipPath = str;
+                cbgStationaryPage.style.webkitClipPath = str;
+              }
+            }
+          }
+
+          const sideSlots = [-2, -1, 0, 1, 2];
+          approachMasks.forEach((mask, idx) => {
+            if (!mask) return;
+            if (idx === 2) { mask.style.transform = 'none'; mask.style.opacity = '1'; return; }
+            if (!isZooming) {
+              mask.style.transform = 'none';
+              mask.style.opacity = '1';
+            } else if (zoomE >= 0.48) {
+              mask.style.transform = 'none';
+              mask.style.opacity = '0';
+            } else {
+              const sideP = clamp(zoomE / 0.48, 0, 1);
+              const shiftX = sideSlots[idx] * sideP * (winW * 0.42);
+              const sideOp = clamp(1 - sideP * 1.25, 0, 1);
+              mask.style.transform = `translate3d(${shiftX.toFixed(1)}px, 0, 0)`;
+              mask.style.opacity = sideOp.toFixed(3);
+            }
+          });
+
+          if (approachHeader) {
+            approachHeader.style.filter = 'none';
+            approachHeader.style.opacity = clamp(1 - zoomE * 2.6, 0, 1).toFixed(3);
+            approachHeader.style.transform = `translate3d(-50%, ${(-zoomE * 52).toFixed(1)}px, 0)`;
+          }
+          return;
+        }
+
+        // Desktop/Laptop Original 100% Untouched Path
+        if (cbgStationaryPage) {
+          cbgStationaryPage.style.zIndex = '';
+          cbgStationaryPage.style.opacity = '';
+          cbgStationaryPage.style.clipPath = '';
+          cbgStationaryPage.style.webkitClipPath = '';
+        }
 
         // Compute zoom scale so inner straight cutout clears the entire viewport (uses cached baseWinMetrics — ZERO per-frame reflow!)
         const baseInnerW = Math.max(10, baseWinMetrics.w - 30);
@@ -4017,10 +4228,15 @@
       }
 
       let cameraTargetP = 0, cameraCurrentP = 0;
+      let lastCamRenderKey = -1;
 
       function renderCameraAndCrafts(P) {
         if (!cameraTrack) return;
         const winW = window.innerWidth;
+        const isMob = winW <= 768;
+        const camKey = Math.round(clamp(P, 0, 1) * (isMob ? 1200 : 2500));
+        if (camKey === lastCamRenderKey) return;
+        lastCamRenderKey = camKey;
 
         // Phase A (0.00 -> 0.14): Physical Shutter Pull-Up ("WHAT WE DO" lifts straight up while camera stays locked)
         const shutterP = easeInOutCubic(clamp(P / 0.14, 0, 1));
@@ -4096,32 +4312,38 @@
         craftsBgRows.forEach((row, idx) => {
           if (!row) return;
           const dir = idx % 2 === 0 ? -1 : 1;
-          const shift = dir * galleryP * 380;
-          const curveRot = (idx - 2) * 4.5;
-          row.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0) rotateX(${curveRot.toFixed(1)}deg)`;
+          const shift = dir * galleryP * (isMob ? 240 : 380);
+          if (isMob) {
+            row.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0)`;
+          } else {
+            const curveRot = (idx - 2) * 4.5;
+            row.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0) rotateX(${curveRot.toFixed(1)}deg)`;
+          }
         });
 
         const total = craftCardEls.length;
         const travelFloat = lerp(-1.2, total + 0.2, galleryP);
-        const cylRadius = clamp(winW * 0.78, 640, 1240);
+        const cylRadius = isMob ? clamp(winW * 0.88, 280, 620) : clamp(winW * 0.78, 640, 1240);
+        const visCutoff = isMob ? 1.85 : 2.6;
 
         craftCardEls.forEach((card, idx) => {
           const delta = idx - travelFloat;
-          if (Math.abs(delta) > 2.6 || P < 0.45) {
-            card.style.opacity = '0';
-            card.style.visibility = 'hidden';
-            const vid = card.querySelector('video');
-            if (vid && !vid.paused) vid.pause();
+          if (Math.abs(delta) > visCutoff || P < 0.45) {
+            if (card.style.visibility !== 'hidden') {
+              card.style.opacity = '0';
+              card.style.visibility = 'hidden';
+              const vid = card.querySelector('video');
+              if (vid && !vid.paused) vid.pause();
+            }
             return;
           }
 
           card.style.visibility = 'visible';
-          const theta = delta * 0.50;
+          const theta = delta * (isMob ? 0.58 : 0.50);
           const x = Math.sin(theta) * cylRadius;
-          const z = -(Math.cos(theta) - 1) * cylRadius * 0.85;
-          const rotY = -theta * (180 / Math.PI) * 0.92;
-          // 100% solid opacity across the entire visible cylinder arc (only fades cleanly at far offscreen edge > 2.2)
-          const op = Math.abs(delta) <= 2.2 ? 1.0 : clamp(1.0 - (Math.abs(delta) - 2.2) / 0.4, 0, 1);
+          const z = -(Math.cos(theta) - 1) * cylRadius * (isMob ? 0.65 : 0.85);
+          const rotY = -theta * (180 / Math.PI) * (isMob ? 0.80 : 0.92);
+          const op = Math.abs(delta) <= (isMob ? 1.45 : 2.2) ? 1.0 : clamp(1.0 - (Math.abs(delta) - (isMob ? 1.45 : 2.2)) / 0.4, 0, 1);
 
           card.style.opacity = op.toFixed(3);
           card.style.zIndex = String(30 - Math.round(Math.abs(delta) * 6));
@@ -4129,7 +4351,8 @@
 
           const vid = card.querySelector('video');
           if (vid) {
-            if (Math.abs(delta) < 1.15 && P > 0.47 && P < 0.98) {
+            const playThresh = isMob ? 0.48 : 1.15;
+            if (Math.abs(delta) < playThresh && P > 0.47 && P < 0.98) {
               if (vid.paused) vid.play().catch(() => {});
             } else if (!vid.paused) {
               vid.pause();
@@ -4242,7 +4465,7 @@
         const hudTz = (exitP * 260).toFixed(1);
         const hudSc = lerp(1.0, 1.28, exitP);
         const hudBlur = (exitP * 9).toFixed(1);
-        const hudFilter = exitP > 0.01 && hudOp > 0.01 ? `blur(${hudBlur}px)` : 'none';
+        const hudFilter = (window.innerWidth > 768 && exitP > 0.01 && hudOp > 0.01) ? `blur(${hudBlur}px)` : 'none';
 
         [watchLeftCopy, watchLiveStepper].forEach(el => {
           if (!el) return;
@@ -4318,12 +4541,13 @@
       const boldUnitLens = [520, 520, 520, 520, 520, 520];
       const scriptUnitLens = [480, 810, 740, 480, 740, 810];
 
+      const founderRepeatCount = window.innerWidth <= 768 ? 9 : 18;
       for (let i = 0; i < FOUNDER_PANEL_COUNT; i++) {
         if (founderBoldTPs[i]) {
-          founderBoldTPs[i].textContent = FOUNDER_BOLD_UNIT.repeat(18);
+          founderBoldTPs[i].textContent = FOUNDER_BOLD_UNIT.repeat(founderRepeatCount);
         }
         if (founderScriptTPs[i]) {
-          founderScriptTPs[i].textContent = FOUNDER_SCRIPT_UNITS[i].repeat(18);
+          founderScriptTPs[i].textContent = FOUNDER_SCRIPT_UNITS[i].repeat(founderRepeatCount);
         }
       }
 
@@ -4404,9 +4628,13 @@
         cachedFounderH = window.innerHeight || 900;
       }, { passive: true });
 
+      let lastFounderRenderKey = -1;
       function renderFounderSection(P) {
         if (!founderTrack) return;
         const safeP = clamp(P, 0, 1);
+        const fKey = Math.round(safeP * (cachedFounderW <= 768 ? 1400 : 2600));
+        if (fKey === lastFounderRenderKey) return;
+        lastFounderRenderKey = fKey;
 
         // Detect scroll direction cleanly for bidirectional curved carousel!
         const dp = safeP - prevFounderP;
@@ -4635,6 +4863,7 @@
       }
 
       // 100% Seamless Bidirectional 60fps Infinite Curved Carousel — Only updates visible panels & skips when faded out!
+      let lastMobArcPaint = 0;
       function tickFounderCarousel() {
         const now = performance.now();
         const dt = Math.min(0.05, (now - lastFounderTick) / 1000);
@@ -4644,18 +4873,22 @@
           founderBoldPx += carouselDir * dt * 135;
           founderScriptPx += carouselDir * dt * 168;
 
-          for (let i = 0; i < FOUNDER_PANEL_COUNT; i++) {
-            if (!founderPanelVisible[i]) continue;
-            const bUnit = boldUnitLens[i] || 520;
-            const sUnit = scriptUnitLens[i] || 480;
-            const bMod = ((founderBoldPx % bUnit) + bUnit) % bUnit;
-            const sMod = ((founderScriptPx % sUnit) + sUnit) % sUnit;
-            // Strictly positive startOffset in [0, unit] on extended parabola -> ZERO wrap snap or negative-offset glitch!
-            if (founderBoldTPs[i]) {
-              founderBoldTPs[i].setAttribute('startOffset', `${(bUnit - bMod).toFixed(2)}`);
-            }
-            if (founderScriptTPs[i]) {
-              founderScriptTPs[i].setAttribute('startOffset', `${(sUnit - sMod).toFixed(2)}`);
+          const isMobArc = cachedFounderW <= 768;
+          if (!isMobArc || (now - lastMobArcPaint) >= 32) {
+            lastMobArcPaint = now;
+            for (let i = 0; i < FOUNDER_PANEL_COUNT; i++) {
+              if (!founderPanelVisible[i]) continue;
+              const bUnit = boldUnitLens[i] || 520;
+              const sUnit = scriptUnitLens[i] || 480;
+              const bMod = ((founderBoldPx % bUnit) + bUnit) % bUnit;
+              const sMod = ((founderScriptPx % sUnit) + sUnit) % sUnit;
+              // Strictly positive startOffset in [0, unit] on extended parabola -> ZERO wrap snap or negative-offset glitch!
+              if (founderBoldTPs[i]) {
+                founderBoldTPs[i].setAttribute('startOffset', `${(bUnit - bMod).toFixed(2)}`);
+              }
+              if (founderScriptTPs[i]) {
+                founderScriptTPs[i].setAttribute('startOffset', `${(sUnit - sMod).toFixed(2)}`);
+              }
             }
           }
         }
@@ -4925,13 +5158,15 @@
         siteNavEl.classList.toggle('theme-orange-bg', mode === 'orange');
       }
 
+      let lastRenH = -1, lastRenP = -1, lastRenA = -1, lastRenC = -1, lastRenW = -1, lastRenF = -1;
       function renderAllSections() {
-        renderHero(heroCurrentP);
-        renderPhilosophy(philCurrentP);
-        renderApproach(approachCurrentP);
-        renderCameraAndCrafts(cameraCurrentP);
-        renderWatchTrackRecord(watchCurrentP);
-        renderFounderSection(founderCurrentP);
+        const forceAll = window.innerWidth > 768;
+        if (forceAll || Math.abs(heroCurrentP - lastRenH) > 0.0001) { lastRenH = heroCurrentP; renderHero(heroCurrentP); }
+        if (forceAll || Math.abs(philCurrentP - lastRenP) > 0.0001) { lastRenP = philCurrentP; renderPhilosophy(philCurrentP); }
+        if (forceAll || Math.abs(approachCurrentP - lastRenA) > 0.0001) { lastRenA = approachCurrentP; renderApproach(approachCurrentP); }
+        if (forceAll || Math.abs(cameraCurrentP - lastRenC) > 0.0001) { lastRenC = cameraCurrentP; renderCameraAndCrafts(cameraCurrentP); }
+        if (forceAll || Math.abs(watchCurrentP - lastRenW) > 0.0001) { lastRenW = watchCurrentP; renderWatchTrackRecord(watchCurrentP); }
+        if (forceAll || Math.abs(founderCurrentP - lastRenF) > 0.0001) { lastRenF = founderCurrentP; renderFounderSection(founderCurrentP); }
         updateAdaptiveNavbarTheme();
       }
 
@@ -4958,12 +5193,13 @@
           return;
         }
 
-        heroCurrentP += dh * 0.144;
-        philCurrentP += dp * 0.144;
-        approachCurrentP += da * 0.144;
-        cameraCurrentP += dc * 0.144;
-        watchCurrentP += dw * 0.144;
-        founderCurrentP += df * 0.144;
+        const k = window.innerWidth <= 768 ? 0.34 : 0.144;
+        heroCurrentP += dh * k;
+        philCurrentP += dp * k;
+        approachCurrentP += da * k;
+        cameraCurrentP += dc * k;
+        watchCurrentP += dw * k;
+        founderCurrentP += df * k;
 
         renderAllSections();
         masterRafId = requestAnimationFrame(tickMaster);
@@ -4985,7 +5221,12 @@
       }
 
       window.addEventListener('scroll', onScrollOrResize, { passive: true });
-      window.addEventListener('resize', onScrollOrResize, { passive: true });
+      window.addEventListener('resize', () => {
+        lastRenH = lastRenP = lastRenA = lastRenC = lastRenW = lastRenF = -1;
+        lastCamRenderKey = -1;
+        lastFounderRenderKey = -1;
+        onScrollOrResize();
+      }, { passive: true });
 
       /* ------------------------------------------------------------------------
          10. LUXURIOUS CINEMATIC SMOOTH SCROLL (Exact Match to Services Page)

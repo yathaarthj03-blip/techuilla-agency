@@ -929,165 +929,236 @@
     });
 
     // =========================================================================
-    // 4. MOBILE-ONLY 3D PRO SMARTPHONE ON TRIPOD (Shown when innerWidth <= 768)
-    //    Primary 48MP Camera Lens centered at EXACT world (0, 0, 0) for Seamless Optical Lens Zoom!
+    // 4. MOBILE-ONLY MEDIUM-POLY PRO SMARTPHONE ON TRIPOD (Shown when innerWidth <= 768)
+    //    Matches reference Pro triple-camera slate titanium phone with rounded edges,
+    //    centered upright on tripod clamp; smooth camera lock onto primary lens (LENS_X, LENS_Y)
+    //    so expanding OUR CRAFTS circle emerges dead-center from the lens bore!
     // =========================================================================
     const phoneRigGroup = new THREE.Group();
     phoneRigGroup.visible = isMobileInit;
     rigGroup.add(phoneRigGroup);
 
-    const matPhoneGlass = new THREE.MeshStandardMaterial({
-      color: 0x101115,
-      roughness: 0.34,
-      metalness: 0.35
+    function createRoundedRectShape(w, h, r) {
+      const s = new THREE.Shape();
+      const hw = w * 0.5;
+      const hh = h * 0.5;
+      const cr = Math.min(r, hw, hh);
+      s.moveTo(-hw + cr, -hh);
+      s.lineTo(hw - cr, -hh);
+      s.quadraticCurveTo(hw, -hh, hw, -hh + cr);
+      s.lineTo(hw, hh - cr);
+      s.quadraticCurveTo(hw, hh, hw - cr, hh);
+      s.lineTo(-hw + cr, hh);
+      s.quadraticCurveTo(-hw, hh, -hw, hh - cr);
+      s.lineTo(-hw, -hh + cr);
+      s.quadraticCurveTo(-hw, -hh, -hw + cr, -hh);
+      return s;
+    }
+
+    const matPhoneSlateBack = new THREE.MeshStandardMaterial({
+      color: 0x2a3140,
+      roughness: 0.54,
+      metalness: 0.16
     });
-    const matTitanium = new THREE.MeshStandardMaterial({
-      color: 0x454952,
+    const matTitaniumSlate = new THREE.MeshStandardMaterial({
+      color: 0x525d73,
       roughness: 0.26,
-      metalness: 0.90
+      metalness: 0.88
     });
-    const matCameraIsland = new THREE.MeshStandardMaterial({
-      color: 0x17191f,
-      roughness: 0.25,
-      metalness: 0.75
+    const matCameraIslandGlass = new THREE.MeshStandardMaterial({
+      color: 0x161d2b,
+      roughness: 0.18,
+      metalness: 0.58
     });
 
-    // Smartphone Chassis shifted so the Main Bottom-Left Rear Camera Lens lands at EXACT (0, 0, 0)!
+    // Centered horizontally at X = 0, positioned cleanly above tripod head at Y = -0.36
+    const PHONE_CENTER_Y = -0.36;
     const phoneBodyGroup = new THREE.Group();
-    phoneBodyGroup.position.set(-0.34, -0.82, -0.14);
+    phoneBodyGroup.position.set(0, PHONE_CENTER_Y, -0.14);
     phoneRigGroup.add(phoneBodyGroup);
 
-    // Titanium Outer Frame & Matte Frosted Obsidian Rear Backplate
-    const phoneFrame = new THREE.Mesh(new THREE.BoxGeometry(1.78, 3.58, 0.16), matTitanium);
+    // Rounded-Corner Curvy Brushed Titanium Frame (Medium-Poly Extrude)
+    const chassisGeo = new THREE.ExtrudeGeometry(createRoundedRectShape(1.80, 3.64, 0.28), {
+      depth: 0.11,
+      bevelEnabled: true,
+      bevelThickness: 0.032,
+      bevelSize: 0.030,
+      bevelSegments: 4,
+      curveSegments: 10
+    });
+    chassisGeo.translate(0, 0, -0.055);
+    const phoneFrame = new THREE.Mesh(chassisGeo, matTitaniumSlate);
     phoneBodyGroup.add(phoneFrame);
-    const phoneBack = new THREE.Mesh(new THREE.BoxGeometry(1.68, 3.48, 0.172), matPhoneGlass);
+
+    // Matte Frosted Midnight-Slate Rear Glass Backplate (Flush Curvy Panel)
+    const backGlassGeo = new THREE.ExtrudeGeometry(createRoundedRectShape(1.72, 3.54, 0.24), {
+      depth: 0.024,
+      bevelEnabled: true,
+      bevelThickness: 0.008,
+      bevelSize: 0.008,
+      bevelSegments: 2,
+      curveSegments: 10
+    });
+    const phoneBack = new THREE.Mesh(backGlassGeo, matPhoneSlateBack);
+    phoneBack.position.set(0, 0, 0.072);
     phoneBodyGroup.add(phoneBack);
 
-    // Side Action / Power Buttons
-    const btnPower = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.38, 0.08), matTitanium);
-    btnPower.position.set(0.90, 0.35, 0);
+    // Action & Volume Pill Buttons (Left & Right Edges matching reference)
+    const btnPower = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.42, 0.07), matTitaniumSlate);
+    btnPower.position.set(0.94, 0.34, 0.01);
     phoneBodyGroup.add(btnPower);
-    [-0.25, 0.20].forEach(by => {
-      const vol = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.26, 0.08), matTitanium);
-      vol.position.set(-0.90, by, 0);
-      phoneBodyGroup.add(vol);
+    [0.54, 0.14, -0.22].forEach((by, idx) => {
+      const btn = new THREE.Mesh(new THREE.BoxGeometry(0.05, idx === 0 ? 0.18 : 0.28, 0.07), matTitaniumSlate);
+      btn.position.set(-0.94, by, 0.01);
+      phoneBodyGroup.add(btn);
     });
 
-    // Subtle TECHUILLA back emblem
+    // Subtle TECHUILLA Rear Emblem Centered on Backplate
     const phoneBrandPlane = new THREE.Mesh(
       new THREE.PlaneGeometry(0.76, 0.19),
       new THREE.MeshBasicMaterial({ map: brandTex, transparent: true, opacity: 0.85 })
     );
-    phoneBrandPlane.position.set(0, -0.22, 0.092);
+    phoneBrandPlane.position.set(0, -0.20, 0.108);
     phoneBodyGroup.add(phoneBrandPlane);
 
-    // Pro Camera Island Plateau (Top-Right of back view, matching main lens offset +0.34, +0.82)
-    const camIsland = new THREE.Mesh(new THREE.BoxGeometry(0.96, 1.02, 0.07), matCameraIsland);
-    camIsland.position.set(0.32, 1.12, 0.105);
-    phoneBodyGroup.add(camIsland);
-    const camIslandRim = new THREE.Mesh(new THREE.BoxGeometry(1.00, 1.06, 0.045), matTitanium);
-    camIslandRim.position.set(0.32, 1.12, 0.095);
+    // Rounded-Square Pro Camera Island Plateau in TOP-LEFT (Exact match to attached reference!)
+    const ISLAND_X = -0.38;
+    const ISLAND_Y = 1.24;
+    const islandRimGeo = new THREE.ExtrudeGeometry(createRoundedRectShape(0.92, 0.96, 0.21), {
+      depth: 0.025,
+      bevelEnabled: true,
+      bevelThickness: 0.012,
+      bevelSize: 0.012,
+      bevelSegments: 3,
+      curveSegments: 8
+    });
+    const camIslandRim = new THREE.Mesh(islandRimGeo, matTitaniumSlate);
+    camIslandRim.position.set(ISLAND_X, ISLAND_Y, 0.095);
     phoneBodyGroup.add(camIslandRim);
 
-    // Helper for secondary smartphone lenses (Ultra-Wide + Telephoto)
+    const islandPlateauGeo = new THREE.ExtrudeGeometry(createRoundedRectShape(0.86, 0.90, 0.18), {
+      depth: 0.036,
+      bevelEnabled: true,
+      bevelThickness: 0.012,
+      bevelSize: 0.010,
+      bevelSegments: 3,
+      curveSegments: 8
+    });
+    const camIsland = new THREE.Mesh(islandPlateauGeo, matCameraIslandGlass);
+    camIsland.position.set(ISLAND_X, ISLAND_Y, 0.105);
+    phoneBodyGroup.add(camIsland);
+
+    // Helper for Top-Left & Bottom-Left Secondary Pro Lenses (Medium-Poly)
     function addSecondaryPhoneLens(lx, ly) {
-      const bezel = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.19, 0.06, 32), matTitanium);
+      const bezel = new THREE.Mesh(new THREE.CylinderGeometry(0.175, 0.185, 0.058, 32), matTitaniumSlate);
       bezel.rotation.x = Math.PI / 2;
-      bezel.position.set(lx, ly, 0.155);
+      bezel.position.set(lx, ly, 0.165);
       phoneBodyGroup.add(bezel);
-      const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.145, 0.07, 32), matBody);
+      const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.145, 0.068, 32), matBody);
       barrel.rotation.x = Math.PI / 2;
-      barrel.position.set(lx, ly, 0.16);
+      barrel.position.set(lx, ly, 0.170);
       phoneBodyGroup.add(barrel);
+      const innerRing = new THREE.Mesh(new THREE.TorusGeometry(0.105, 0.012, 8, 28), matChamferWarm);
+      innerRing.position.set(lx, ly, 0.204);
+      phoneBodyGroup.add(innerRing);
       const glass = new THREE.Mesh(
-        new THREE.CircleGeometry(0.135, 32),
+        new THREE.CircleGeometry(0.132, 32),
         new THREE.MeshBasicMaterial({ map: outerOpticalTex, transparent: true, opacity: 0.92 })
       );
-      glass.position.set(lx, ly, 0.198);
+      glass.position.set(lx, ly, 0.206);
       phoneBodyGroup.add(glass);
     }
-    // Secondary lenses around main camera (main lens is at +0.34, +0.82 in phoneBodyGroup = (0,0) world!)
-    addSecondaryPhoneLens(0.08, 1.38);  // Top-left Ultra-Wide
-    addSecondaryPhoneLens(0.56, 1.10);  // Middle-right Telephoto
+    addSecondaryPhoneLens(-0.585, 1.465); // Top-Left lens (matches reference)
+    addSecondaryPhoneLens(-0.585, 1.015); // Bottom-Left lens (matches reference)
 
-    // Flash LED + LiDAR Scanner Dots
+    // True-Tone Flash LED (Top-Right of island) + LiDAR Scanner (Bottom-Right) + Mic Pin
     const flashMesh = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.075, 0.075, 0.02, 24),
-      new THREE.MeshBasicMaterial({ color: 0xffe4b8 })
+      new THREE.CylinderGeometry(0.068, 0.068, 0.018, 24),
+      new THREE.MeshBasicMaterial({ color: 0xf4ebd9 })
     );
     flashMesh.rotation.x = Math.PI / 2;
-    flashMesh.position.set(0.56, 1.44, 0.145);
+    flashMesh.position.set(-0.165, 1.535, 0.155);
     phoneBodyGroup.add(flashMesh);
 
     const lidarMesh = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.065, 0.065, 0.02, 24),
+      new THREE.CylinderGeometry(0.064, 0.064, 0.018, 24),
       new THREE.MeshBasicMaterial({ color: 0x050608 })
     );
     lidarMesh.rotation.x = Math.PI / 2;
-    lidarMesh.position.set(0.56, 0.78, 0.145);
+    lidarMesh.position.set(-0.165, 0.955, 0.155);
     phoneBodyGroup.add(lidarMesh);
 
-    // PRIMARY 48MP OPTICAL LENS ASSEMBLY AT EXACT WORLD (0, 0, 0) (Matches Camera Iris Zoom Center!)
+    const micDot = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.018, 0.018, 0.018, 12),
+      new THREE.MeshBasicMaterial({ color: 0x040507 })
+    );
+    micDot.rotation.x = Math.PI / 2;
+    micDot.position.set(-0.04, 1.24, 0.155);
+    phoneBodyGroup.add(micDot);
+
+    // PRIMARY 48MP OPTICAL ZOOM LENS (Middle-Right of Top-Left Camera Island — Matches Reference!)
+    const PHONE_LENS_WORLD_X = -0.165;
+    const PHONE_LENS_WORLD_Y = PHONE_CENTER_Y + 1.24; // +0.88
     const phoneMainLensGroup = new THREE.Group();
-    phoneMainLensGroup.position.set(0, 0, 0.02);
+    phoneMainLensGroup.position.set(PHONE_LENS_WORLD_X, PHONE_LENS_WORLD_Y, 0.01);
     phoneRigGroup.add(phoneMainLensGroup);
 
-    const pMountCollar = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.022, 14, 48), matOrangeAccent);
-    pMountCollar.position.set(0, 0, 0.01);
+    const pMountCollar = new THREE.Mesh(new THREE.TorusGeometry(0.185, 0.018, 12, 36), matOrangeAccent);
+    pMountCollar.position.set(0, 0, 0.008);
     phoneMainLensGroup.add(pMountCollar);
 
     const pOuterRing = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.255, 0.255, 0.14, 48, 1, true),
-      matTitanium
+      new THREE.CylinderGeometry(0.195, 0.198, 0.078, 36, 1, true),
+      matTitaniumSlate
     );
     pOuterRing.rotation.x = Math.PI / 2;
-    pOuterRing.position.set(0, 0, 0.06);
+    pOuterRing.position.set(0, 0, 0.038);
     phoneMainLensGroup.add(pOuterRing);
 
     const pFocusRingGroup = new THREE.Group();
-    pFocusRingGroup.position.set(0, 0, 0.11);
+    pFocusRingGroup.position.set(0, 0, 0.068);
     phoneMainLensGroup.add(pFocusRingGroup);
 
-    const pSpinRing = new THREE.Mesh(new THREE.TorusGeometry(0.235, 0.018, 14, 48), matChamferWarm);
+    const pSpinRing = new THREE.Mesh(new THREE.TorusGeometry(0.178, 0.014, 12, 36), matChamferWarm);
     pFocusRingGroup.add(pSpinRing);
-    for (let i = 0; i < 16; i++) {
-      const ang = (i / 16) * Math.PI * 2;
+    for (let i = 0; i < 12; i++) {
+      const ang = (i / 12) * Math.PI * 2;
       const tick = new THREE.Mesh(
-        new THREE.BoxGeometry(0.012, 0.028, 0.016),
-        i % 4 === 0 ? matOrangeAccent : matChrome
+        new THREE.BoxGeometry(0.010, 0.022, 0.012),
+        i % 3 === 0 ? matOrangeAccent : matChrome
       );
-      tick.position.set(Math.cos(ang) * 0.235, Math.sin(ang) * 0.235, 0.016);
+      tick.position.set(Math.cos(ang) * 0.178, Math.sin(ang) * 0.178, 0.012);
       tick.rotation.z = ang + Math.PI / 2;
       pFocusRingGroup.add(tick);
     }
 
     const pBackPlate = new THREE.Mesh(
-      new THREE.CircleGeometry(0.21, 48),
+      new THREE.CircleGeometry(0.162, 36),
       new THREE.MeshBasicMaterial({ color: 0x020204 })
     );
-    pBackPlate.position.set(0, 0, 0.02);
+    pBackPlate.position.set(0, 0, 0.012);
     phoneMainLensGroup.add(pBackPlate);
 
     const pOuterOpticalMat = outerOpticalMat.clone();
     const pMidPrismMat = midPrismMat.clone();
     const pDeepCoreMat = deepCoreMat.clone();
 
-    const pOuterGlass = new THREE.Mesh(createCurvedOpticalDomeGeo(0.02, 0.215, 0.032, 48, 8), pOuterOpticalMat);
-    pOuterGlass.position.set(0, 0, 0.118);
+    const pOuterGlass = new THREE.Mesh(createCurvedOpticalDomeGeo(0.016, 0.165, 0.024, 36, 6), pOuterOpticalMat);
+    pOuterGlass.position.set(0, 0, 0.072);
     phoneMainLensGroup.add(pOuterGlass);
 
-    const pMidGlass = new THREE.Mesh(createCurvedOpticalDomeGeo(0.02, 0.19, -0.025, 48, 8), pMidPrismMat);
-    pMidGlass.position.set(0, 0, 0.085);
+    const pMidGlass = new THREE.Mesh(createCurvedOpticalDomeGeo(0.016, 0.145, -0.018, 36, 6), pMidPrismMat);
+    pMidGlass.position.set(0, 0, 0.048);
     phoneMainLensGroup.add(pMidGlass);
 
-    const pDeepGlass = new THREE.Mesh(createCurvedOpticalDomeGeo(0.001, 0.15, 0.015, 36, 6), pDeepCoreMat);
-    pDeepGlass.position.set(0, 0, 0.052);
+    const pDeepGlass = new THREE.Mesh(createCurvedOpticalDomeGeo(0.001, 0.115, 0.012, 28, 5), pDeepCoreMat);
+    pDeepGlass.position.set(0, 0, 0.028);
     phoneMainLensGroup.add(pDeepGlass);
 
-    // Mini 9-Blade Smartphone Optical Iris inside Primary Lens
+    // Mini 9-Blade Smartphone Optical Iris Inside Primary Lens
     const pIrisGroup = new THREE.Group();
-    pIrisGroup.position.set(0, 0, 0.068);
-    pIrisGroup.scale.setScalar(0.38);
+    pIrisGroup.position.set(0, 0, 0.036);
+    pIrisGroup.scale.setScalar(0.30);
     phoneMainLensGroup.add(pIrisGroup);
     const pIrisBlades = [];
     for (let i = 0; i < BLADE_COUNT; i++) {
@@ -1102,38 +1173,38 @@
       pIrisBlades.push({ pivot, baseRot: ang + Math.PI * 0.68 });
     }
 
-    // Spring-Loaded Smartphone Tripod Clamp & Fluid Head Mounted Directly Under Phone
+    // Spring-Loaded Smartphone Tripod Clamp & Tripod Centered Symmetrically at X = 0
     const phoneClampGroup = new THREE.Group();
-    phoneClampGroup.position.set(-0.34, -0.82, -0.14);
+    phoneClampGroup.position.set(0, PHONE_CENTER_Y - 0.18, -0.14);
     phoneRigGroup.add(phoneClampGroup);
 
-    const clampBackBar = new THREE.Mesh(new THREE.BoxGeometry(1.94, 0.36, 0.24), matMetalDark);
+    const clampBackBar = new THREE.Mesh(new THREE.BoxGeometry(1.94, 0.34, 0.22), matMetalDark);
     phoneClampGroup.add(clampBackBar);
     [-0.95, 0.95].forEach(cx => {
-      const jaw = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.44, 0.30), matOrangeAccent);
+      const jaw = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.42, 0.28), matOrangeAccent);
       jaw.position.set(cx, 0, 0.01);
       phoneClampGroup.add(jaw);
     });
 
     const pTripodStem = new THREE.Group();
-    pTripodStem.position.set(-0.34, -2.62, -0.14);
+    pTripodStem.position.set(0, PHONE_CENTER_Y - 1.90, -0.14);
     phoneRigGroup.add(pTripodStem);
-    const ballHead = new THREE.Mesh(new THREE.SphereGeometry(0.24, 24, 24), matTitanium);
-    ballHead.position.set(0, -0.12, 0);
+    const ballHead = new THREE.Mesh(new THREE.SphereGeometry(0.22, 20, 20), matTitaniumSlate);
+    ballHead.position.set(0, -0.10, 0);
     pTripodStem.add(ballHead);
-    const pCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 0.16, 24), matRedRing);
-    pCollar.position.set(0, -0.36, 0);
+    const pCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.34, 0.14, 24), matRedRing);
+    pCollar.position.set(0, -0.34, 0);
     pTripodStem.add(pCollar);
-    const pSpider = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 0.24, 24), matMetalDark);
-    pSpider.position.set(0, -0.54, 0);
+    const pSpider = new THREE.Mesh(new THREE.CylinderGeometry(0.40, 0.46, 0.22, 20), matMetalDark);
+    pSpider.position.set(0, -0.52, 0);
     pTripodStem.add(pSpider);
     [
       { x: -0.45, z: 0.16, rz: -0.22, rx: 0.07 },
       { x:  0.45, z: 0.16, rz:  0.22, rx: 0.07 },
       { x:  0.00, z: -0.42, rz: 0.00, rx: -0.22 }
     ].forEach(lc => {
-      const pLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.075, 2.2, 16), matMetalBrushed);
-      pLeg.position.set(lc.x, -1.55, lc.z);
+      const pLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.07, 2.2, 14), matMetalBrushed);
+      pLeg.position.set(lc.x, -1.52, lc.z);
       pLeg.rotation.z = lc.rz;
       pLeg.rotation.x = lc.rx;
       pTripodStem.add(pLeg);
@@ -1158,7 +1229,7 @@
       const h = canvasEl.clientHeight || window.innerHeight;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
-      camera.fov = isMobileMode && camera.aspect < 0.85 ? 46 : 36;
+      camera.fov = isMobileMode && camera.aspect < 0.85 ? 50 : 36;
       camera.updateProjectionMatrix();
     }
     resize();
@@ -1170,15 +1241,15 @@
       const easeZ = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
 
       if (isMobileMode) {
-        // Mobile Portrait Smartphone-on-Tripod Framing -> Zooms straight into the Main Smartphone Lens (exact 50%,50% center!)
-        const startX = -0.28;
-        const startY = -0.86;
-        const startZ = 7.4;
-        const camX = startX * (1 - easeZ);
-        const camY = startY * (1 - easeZ);
-        const camZ = startZ + (0.28 - startZ) * easeZ;
+        // Smartphone stands DEAD-CENTER horizontally at p=0 (0, PHONE_CENTER_Y), then aligns dead-on
+        // (PHONE_LENS_WORLD_X, PHONE_LENS_WORLD_Y) by zoomP = 0.32 (BEFORE the 50%/50% circular portal opens!)
+        const alignT = Math.max(0, Math.min(1, p / 0.32));
+        const alignEase = 1 - Math.pow(1 - alignT, 3);
+        const camX = PHONE_LENS_WORLD_X * alignEase;
+        const camY = PHONE_CENTER_Y + (PHONE_LENS_WORLD_Y - PHONE_CENTER_Y) * alignEase;
+        const camZ = 7.8 + (0.20 - 7.8) * easeZ;
         camera.position.set(camX, camY, camZ);
-        camera.lookAt(startX * (1 - easeZ) * 0.45, startY * (1 - easeZ) * 0.45, 0);
+        camera.lookAt(camX, camY, 0);
 
         pFocusRingGroup.rotation.z = -p * Math.PI * 1.5;
 

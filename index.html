@@ -4601,7 +4601,10 @@ input, textarea, [contenteditable="true"] {
         max-width: 100vw;
       }
 
-      /* 1. MOBILE NAVBAR: Exact Screenshot Match (Logo + 2-Line Techuilla/Agency + Enquire Pill + Bordered Menu) */
+      /* 1. MOBILE NAVBAR & HERO ACCENT FIX */
+      .global-grid-lines .grid-line-orange-h {
+        display: none !important;
+      }
       .site-nav { padding: 0 !important; background: transparent !important; }
       .site-nav .nav-inner {
         padding: 10px 14px !important;
@@ -4666,25 +4669,43 @@ input, textarea, [contenteditable="true"] {
         border: 1.5px solid rgba(17, 17, 17, 0.18) !important;
       }
 
-      /* 1A. MOBILE FULLSCREEN NAVPANEL: Centered Options (+15% Font) + Clean Non-Wrapping Social Links (+15% Font) */
-      .menu-nav-right-col {
-        padding: 84px 20px 32px 20px !important;
+      /* 1A. MOBILE FULLSCREEN NAVPANEL: Dead-Center & Shifted Upward (+20% Font) + Clean Non-Wrapping Social Links */
+      #fullscreen-menu .menu-nav-right-col {
+        padding: 12px 20px 76px 20px !important;
         align-items: center !important;
         justify-content: center !important;
         width: 100% !important;
       }
-      .menu-nav-inner {
+      #fullscreen-menu .menu-nav-inner {
         align-items: center !important;
         text-align: center !important;
         width: 100% !important;
+        margin: 0 auto !important;
       }
-      .menu-nav-list {
-        align-items: center !important;
-        gap: 16px !important;
-      }
-      .menu-nav-link {
-        font-size: clamp(32px, 9.4vw, 48px) !important;
+      #fullscreen-menu .menu-nav-inner > nav {
+        width: 100% !important;
+        display: flex !important;
         justify-content: center !important;
+      }
+      #fullscreen-menu .menu-nav-list {
+        align-items: center !important;
+        gap: 14px !important;
+        width: 100% !important;
+      }
+      #fullscreen-menu .menu-nav-link {
+        font-size: clamp(38px, 11.2vw, 58px) !important;
+        justify-content: center !important;
+        position: relative !important;
+      }
+      #fullscreen-menu .menu-nav-link .nav-arrow {
+        position: absolute !important;
+        left: calc(100% + 10px) !important;
+        top: 50% !important;
+        margin-left: 0 !important;
+        transform: translateY(-50%) !important;
+      }
+      #fullscreen-menu .menu-nav-link:not(.is-active) .nav-arrow {
+        display: none !important;
       }
       .menu-socials-row {
         display: flex !important;

@@ -930,10 +930,13 @@
       let lookX = 0, lookY = 0, lookZ = 0;
       let camRoll = 0;
 
+      const mobZoomOutZ = (window.innerWidth <= 768 && camera.aspect < 0.85) ? 0.55 : 0;
+      const mobHeroZ = (window.innerWidth <= 768 && camera.aspect < 0.85) ? 1.55 : 0;
+
       if (currentWatchP <= 0.12) {
         // Gentle slow breathing push-in on hero watch so camera is always alive
         const t = clamp(currentWatchP / 0.12, 0, 1);
-        camX = 0; camY = 0; camZ = lerp(9.7, 9.2, t);
+        camX = 0; camY = 0; camZ = lerp(9.7 + mobHeroZ, 9.2 + mobHeroZ, t);
         lookX = 0; lookY = 0; lookZ = 0;
       } else if (currentWatchP <= 0.34) {
         // Continuous non-stop zoom & subtle orbital angle drift around 9 o'clock Stepper ("150 + / clients") — NEVER stops!
@@ -942,7 +945,7 @@
         const orbitT = rawT; // Keeps drifting smoothly through the entire 0.12 -> 0.34 window!
         camX = lerp(0, -1.16, zoomT) + orbitT * 0.22;
         camY = lerp(0, 0.14, zoomT) - orbitT * 0.44;
-        camZ = lerp(9.2, 2.26, zoomT) - orbitT * 0.22;
+        camZ = lerp(9.2 + mobHeroZ, 2.26 + mobZoomOutZ, zoomT) - orbitT * 0.22;
         lookX = lerp(0, -0.96, zoomT) + orbitT * 0.10;
         lookY = lerp(0, 0.0, zoomT) + orbitT * 0.04;
         lookZ = lerp(0, 0.02, zoomT);
@@ -953,7 +956,7 @@
         const glideT = easeInOutCubic(t);
         camX = lerp(-0.94, 0.56, glideT);
         camY = lerp(-0.30, -1.44, glideT) + Math.sin(t * Math.PI) * 0.12;
-        camZ = lerp(2.04, 1.32, glideT);
+        camZ = lerp(2.04 + mobZoomOutZ, 1.32 + mobZoomOutZ, glideT);
         lookX = lerp(-0.86, 0.56, glideT);
         lookY = lerp(0.04, 0.54, glideT);
         lookZ = lerp(0.02, 0.06, glideT);
@@ -964,10 +967,10 @@
         const tip = dialXY(curHourRad, 0.98);
         const trackCamX = tip.x * 0.72;
         const trackCamY = tip.y * 0.72 - 0.52;
-        const trackCamZ = 2.48;
+        const trackCamZ = 2.48 + mobZoomOutZ;
         camX = lerp(0.56, trackCamX, t);
         camY = lerp(-1.44, trackCamY, t);
-        camZ = lerp(1.32, trackCamZ, t);
+        camZ = lerp(1.32 + mobZoomOutZ, trackCamZ, t);
         lookX = lerp(0.56, tip.x * 0.88, t);
         lookY = lerp(0.54, tip.y * 0.88, t);
         lookZ = 0.04;
@@ -981,7 +984,7 @@
         const baseTrackY = (tip.y * 0.72 - 0.52) * (1 - t * 0.78) + t * 0.22;
         camX = baseTrackX + Math.sin(rotAngle) * 0.45 * (1 - t * 0.55);
         camY = baseTrackY;
-        camZ = lerp(2.48, 6.2, t);
+        camZ = lerp(2.48 + mobZoomOutZ, 6.2 + mobHeroZ * 0.65, t);
         lookX = lerp(tip.x * 0.88, 0.0, t);
         lookY = lerp(tip.y * 0.88, 0.08, t);
         lookZ = 0.02;
@@ -991,7 +994,7 @@
         const t = easeInOutCubic(clamp((currentWatchP - 0.84) / 0.14, 0, 1));
         camX = lerp(0.16, 0, t);
         camY = lerp(0.22, 0.0, t);
-        camZ = lerp(6.2, 9.6, t);
+        camZ = lerp(6.2 + mobHeroZ * 0.65, 9.6 + mobHeroZ, t);
         lookX = 0;
         lookY = lerp(0.08, 0.0, t);
         lookZ = 0;
@@ -1012,6 +1015,7 @@
       const h = canvasEl.clientHeight || window.innerHeight;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
+      camera.fov = (window.innerWidth <= 768 && camera.aspect < 0.85) ? 52 : 31;
       camera.updateProjectionMatrix();
       updateScene(currentWatchP, 0);
     }
