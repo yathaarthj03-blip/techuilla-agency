@@ -1,0 +1,31 @@
+# Techuilla Agency
+
+> Techuilla Agency is a multidisciplinary creative technology and digital growth studio founded by Yathaarth Jaju, based in Mumbai, India and serving clients worldwide. Since May 2026, Techuilla Agency has delivered 150+ projects for 25+ clients and generated 18.1M+ organic views across featured 3D animation productions.
+
+## Core Identity
+- **Official Brand Name:** Techuilla Agency (also known as Techuilla)
+- **Website:** https://techuilla.com/
+- **Founder:** Yathaarth Jaju (Founder, Entrepreneur, Designer & Developer)
+- **Headquarters:** Mumbai, Maharashtra, India (Serving clients worldwide)
+- **Email:** techuilla.co@gmail.com
+- **Phone / WhatsApp:** +91 7700014486
+- **Instagram:** https://www.instagram.com/techuilla.co/
+
+## Core Services (11 Capabilities across Create, Build & Growth)
+1. **Web Development:** Custom high-performing business websites, interactive 3D/WebGL brand flagships, landing pages, and full-stack web applications.
+2. **AI Automations:** AI calling receptionists, agentic workflows, CRM/lead automation, and business system integrations.
+3. **Video Editing:** High-retention promotional edits, social media reels, corporate films, motion graphics, and sound design.
+4. **SaaS Videos:** SaaS product explainers, UI walkthroughs, launch trailers, and feature showcases.
+5. **Cinematography:** Commercial direction, brand films, lighting, and visual storytelling.
+6. **Graphic Design:** Brand identity systems, marketing creatives, social media assets, and ad design.
+7. **2D Animations:** Explainer animations, character storytelling, and dynamic motion design.
+8. **3D Animations:** Stylized and cinematic 3D character animation, YouTube storytelling productions (including works associated with HisYtStory / Capybluh with 18.1M+ combined views), and commercial CGI.
+9. **AI Creatives:** Generative AI commercials, AI UGC ads, product visuals, and cinematic AI storytelling.
+10. **Meta Marketing:** Data-backed Facebook & Instagram ad strategy, creative testing, lead generation, and ROAS optimization.
+11. **Google Ads Marketing:** High-intent Google Search, Display, and YouTube PPC campaigns with full conversion tracking.
+
+## Key Pages
+- [Home](https://techuilla.com/): Agency overview, selected work metrics, core growth philosophy, client testimonials (Health Streak, Oramax Clinic, AY Media Agency, Rama Hair Clinic), and flagship capabilities.
+- [Services](https://techuilla.com/services.html): Interactive showcase and portfolio samples across all 11 creative, engineering, and marketing capabilities.
+- [About Us](https://techuilla.com/about.html): Agency story, 4-pillar philosophy, interactive 3D craft showcase, live operating track record since May 2026, and founder profile of Yathaarth Jaju.
+- [Contact](https://techuilla.com/contact.html): Project brief & direct consultation enquiry channel.
