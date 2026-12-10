@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yathaarthj03-blip.github.io/techuilla-agency/sitemap.xml
+Sitemap: https://techuilla.com/sitemap.xml
