@@ -14,7 +14,7 @@ PORT = int(os.environ.get('PORT', 8080))
 DIRECTORY = os.path.dirname(os.path.abspath(__file__))
 
 YT_STATS_CACHE = {'ts': 0, 'data': None}
-YT_VIDEO_IDS = ['CKjlKvKTz0s', 'Y09ReaDyEuw', 'JXiwxn6VpwM', 'gFy3TamJNkg', 'Tf3wVEpn8wU', 'fSxOiu9bHzY', 'qDA1nR9kjjI']
+YT_VIDEO_IDS = ['CKjlKvKTz0s', 'Y09ReaDyEuw', 'JXiwxn6VpwM', 'gFy3TamJNkg', 'Tf3wVEpn8wU', 'fSxOiu9bHzY', 'qDA1nR9kjjI', 'EdC23bUM3G4']
 
 def fetch_single_yt_stat(vid):
     try:
@@ -41,7 +41,7 @@ def get_live_yt_stats():
     if YT_STATS_CACHE['data'] and (now - YT_STATS_CACHE['ts'] < 300):
         return YT_STATS_CACHE['data']
     results = {}
-    with ThreadPoolExecutor(max_workers=7) as ex:
+    with ThreadPoolExecutor(max_workers=8) as ex:
         for vid, stat in ex.map(fetch_single_yt_stat, YT_VIDEO_IDS):
             if stat and stat['views'] > 0:
                 results[vid] = stat
